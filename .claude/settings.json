@@ -30,14 +30,21 @@
         "~/.gnupg",
         "**/.env",
         "**/.env.*",
-        "**/*secret*",
-        "**/*credential*",
-        "**/*token*"
+        "**/*.pem",
+        "**/*.key",
+        "**/*.p12",
+        "**/*.pfx",
+        "**/credentials*.json",
+        "**/secrets.*",
+        "**/*.token",
+        "**/token.json"
       ]
     },
     "autoAllowBashIfSandboxed": true,
     "excludedCommands": [
-      "gh *"
+      "gh *",
+      "git push origin feature/*",
+      "git push -u origin feature/*"
     ]
   },
   "permissions": {
