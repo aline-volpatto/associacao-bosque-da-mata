@@ -1,0 +1,16 @@
+/* O estilo do .skip-link é global e fica em src/styles/base.css (AB-004). */
+
+.layout__main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+/* O <main> e o <h1> recebem foco por script (tabIndex -1): sem contorno nesse caso,
+   mas o :focus-visible global continua valendo quando o navegador o indicar. */
+.layout__main:focus:not(:focus-visible),
+.layout__main h1:focus:not(:focus-visible) {
+  outline: none;
+}
