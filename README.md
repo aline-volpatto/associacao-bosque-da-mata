@@ -1,5 +1,7 @@
 # Associação de Moradores — Bosque da Mata
 
+[![CI](https://github.com/aline-volpatto/associacao-bosque-da-mata/actions/workflows/ci.yml/badge.svg)](https://github.com/aline-volpatto/associacao-bosque-da-mata/actions/workflows/ci.yml)
+
 Plataforma da Associação de Moradores do Parque Residencial Bosque da Mata (Tijucas/SC), evolução do catálogo [Serviços do Bosque](https://servicosbosquedamata.netlify.app). Projeto construído por agentes de IA, com planejamento, issues e PRs revisados pela responsável.
 
 > Em desenvolvimento — Entrega 1. Planejamento em [`docs/PLANEJAMENTO.md`](docs/PLANEJAMENTO.md).
