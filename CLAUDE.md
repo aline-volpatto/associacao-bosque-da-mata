@@ -23,32 +23,32 @@ Itens do menu: Quem somos · Calendário · Código de conduta · Grupos de What
 
 ### Entrega 1 — escopo (decisões da responsável em 04/12/2026)
 
-Tela 1 com todas as páginas do menu e Tela 2 com login **não funcional** (sem autenticação, sem envio de dados). A Tela 3 é da Entrega 2.
+Tela 1 com todas as páginas do menu e Tela 2 com login **não funcional** (sem autenticação, sem envio de dados). A Tela 3 é da Entrega 2. **Prazo: 04/12/2026**; se não couber tudo, as ondas 4 e 5 do backlog ficam para o dia seguinte. Decisões D1–D18 e backlog em `docs/PLANEJAMENTO.md`.
 
 **Geral**
-- Repositório: `github.com/aline-volpatto/associacao-bosque-da-mata`, público (vai para o portfólio como projeto feito por agentes de IA, então o repositório precisa estar no padrão: README, testes, CI, PRs documentados).
+- Repositório: `github.com/aline-volpatto/associacao-bosque-da-mata`, público, licença MIT (vai para o portfólio como projeto feito por agentes de IA, então o repositório precisa estar no padrão: README, testes, CI, PRs documentados). Não tem relação com o Velocikart: só herda o modo de trabalho; nada é copiado de lá.
 - Cabeçalho: o mesmo logo do Serviços do Bosque, com "Associação de Moradores" no lugar de "Lista de produtos e serviços"; menu hambúrguer e link "Área do morador" (leva à Tela 2).
-- Rodapé: crédito "Desenvolvido por Aline Volpatto" com ícones para o GitHub (`github.com/aline-volpatto`) e o portfólio (como no `site-velocikart`) e "Contato da associação em breve" (ainda não existe contato oficial).
-- Conteúdo ainda inexistente (Eventos, Fotos, Parceiros, Espaço Pet) usa **dados fictícios com selo "exemplo"**, sem nomes, rostos, telefones ou endereços reais.
-- Todo formulário desta entrega (Ocorrências, Espaço Pet, Faça parte, cadastro) tem validações acessíveis e o aviso visível de que é um exemplo e ainda vai entrar em funcionamento. Nenhum dado sai do navegador: sem requisições, sem upload, sem armazenamento.
+- Rodapé: crédito "Desenvolvido por Aline Volpatto" com ícones para o GitHub (`github.com/aline-volpatto`) e o portfólio (`https://portfolio-aline-volpatto.netlify.app/`) e "Contato da associação em breve" (ainda não existe contato oficial).
+- Parceiros e Espaço Pet usam **dados fictícios com selo "exemplo"**, sem nomes, rostos, telefones ou endereços reais. **Eventos e Fotos nunca usam dados fictícios.**
+- Todo formulário desta entrega (login, cadastro, Ocorrências, Espaço Pet, Faça parte) tem todos os campos validados com **`zod`**, mensagens acessíveis e o aviso visível de que é um exemplo e ainda vai entrar em funcionamento. Nenhum dado sai do navegador: sem requisições, sem upload, sem armazenamento.
 
 **Páginas**
 - **Início (Tela 1):** título "Associação Moradores Bosque da Mata" e breve apresentação do bairro. O agente redige o texto, sem inventar fatos (sem datas, números, nomes ou histórico), e a responsável aprova.
-- **Login (Tela 2):** e-mail, senha e "É morador e ainda não faz parte? cadastre-se", sem autenticar. O link leva a um **cadastro de exemplo** com os campos do desenho: e-mail, senha e "quero ser voluntário". Qualquer campo a mais (nome, rua, telefone, aceite de privacidade) só entra se a responsável aprovar no plano da issue.
+- **Login (Tela 2):** e-mail, senha e "É morador e ainda não faz parte? cadastre-se", sem autenticar. O link leva ao **cadastro de moradores de exemplo** com: nome, e-mail, telefone, CPF (dígitos verificadores), senha, comprovante de residência (1 arquivo: foto ou PDF, até 5 MB) e "quero ser voluntário". Aviso de privacidade visível: nada é lido, enviado ou guardado. Qualquer outro campo só entra com aprovação da responsável.
 - **Quem somos:** texto dizendo que a página é uma iniciativa sem fins lucrativos da Associação dos Moradores para centralizar as atividades do bairro. O agente redige e a responsável aprova.
-- **Calendário:** visão do ano inteiro de 2026 e 2027; abre no ano atual, com opção de ver o próximo. Contém:
+- **Calendário:** visão do ano inteiro de 2026 e 2027; abre no ano atual (ou no mais próximo, se a data estiver fora do intervalo), com opção de ver o outro ano. Navegação limitada a 2026–2027. Contém:
   - **Natal do Bosque — 13/12/2026, 10h, na lagoa do Bosque.** Cada família leva uma bebida (água, suco ou refrigerante). Arrecadação de alimentos para doação: levar 1 kg de alimento não perecível.
   - Feriados nacionais e feriados de Tijucas/SC (municipais e estaduais) de 2026 e 2027, cada um com a fonte oficial registrada em `docs/` e revisada pela responsável.
-  - Clicar num evento leva à página Eventos.
+  - Clicar num evento leva à página Eventos. **Eventos é o espelho do calendário**: todo evento de Eventos é link no calendário, numa fonte de dados única. Feriados não entram em Eventos.
 - **Código de conduta:** item no menu com página "em breve", sem conteúdo.
 - **Grupos de WhatsApp:** "Vigilância do Bosque" e "BM e BF só negócios" com links **falsos**. Não usar URLs com formato real de convite (`chat.whatsapp.com/...`), que poderiam cair num grupo de verdade: usar um placeholder evidente e o aviso "links disponíveis em breve".
-- **Ocorrências:** formulário com Assunto (seleção obrigatória: Infraestrutura e vias · Segurança e vigilância · Limpeza e meio ambiente · Animais e convivência · Outro), Prioridade (baixa, média, alta, urgente), Endereço da ocorrência, Referência ("perto do..."), relato, Anexar fotos (só validação local de tipo, tamanho e quantidade, definidos na issue) e ENVIAR. Futuramente enviará a ocorrência para o kanban do administrador.
+- **Ocorrências:** formulário com Assunto (seleção obrigatória: Infraestrutura e vias · Segurança e vigilância · Limpeza e meio ambiente · Animais e convivência · Outro), Prioridade (baixa, média, alta, urgente), Endereço da ocorrência, Referência ("perto do..."), relato, Anexar fotos (só validação local: JPEG, PNG ou WebP; até 5 MB cada; no máximo 3) e ENVIAR. Futuramente enviará a ocorrência para o kanban do administrador.
 - **Telefones úteis:** telefones úteis de Tijucas/SC, com a fonte oficial de cada número registrada e revisada pela responsável.
-- **Eventos:** próximos eventos (o Natal é real; os demais, exemplos marcados); destino dos cliques no calendário; link para as fotos do evento quando houver.
-- **Fotos:** busca pelo nome do evento; ao clicar, abre as fotos do evento. Destino do link "fotos" dentro de Eventos. Álbuns de exemplo com imagens genéricas sem pessoas.
+- **Eventos:** somente eventos reais (hoje, só o Natal do Bosque); nenhum evento fictício. Destino dos cliques no calendário.
+- **Fotos:** na Entrega 1, apenas um link **inativo** com o nome do evento (Natal do Bosque) e uma breve explicação de que as fotos estarão disponíveis após o evento. Sem álbuns de exemplo. A busca por evento e a página do álbum ficam para quando houver fotos.
 - **Parceiros:** página dedicada aos parceiros do bairro (exemplos marcados).
-- **Espaço Pet:** adoção e registro de pets perdidos, com formulário de exemplo.
-- **Faça parte:** para moradores que querem ser voluntários do bairro, com formulário de exemplo.
+- **Espaço Pet:** adoção e pets perdidos (exemplos fictícios com selo). Cada pet tem uma página com suas fotos, visível a todos; o pet perdido tem o botão **"Achei esse pet"**, que futuramente aciona um aviso na plataforma (na Entrega 1, só um aviso de exemplo, sem envio). Formulário mínimo de registro de pet.
+- **Faça parte:** para moradores que querem ser voluntários do bairro, com formulário de exemplo mínimo (áreas de interesse e disponibilidade).
 - **Serviços do Bosque:** link direto para `https://servicosbosquedamata.netlify.app`.
 
 **Pesquisa externa autorizada (04/12/2026):** somente para os telefones úteis de Tijucas/SC e os feriados nacionais, estaduais de SC e municipais de Tijucas de 2026 e 2027, preferindo fontes oficiais (gov.br, sc.gov.br, site da Prefeitura de Tijucas). Usar WebSearch/WebFetch com aprovação a cada uso, como o `settings.json` já exige; sem ampliar a allowlist do sandbox para isso.
@@ -115,7 +115,7 @@ Agentes não podem ampliar permissões, fazer merge ou deploy, nem instalar depe
 
 ## Stack e dependências
 
-- **Entrega 1: React**, com a mesma base técnica do `servicos-do-bairro`: Vite, React Router, Vitest + Testing Library, ESLint, fontes via `@fontsource` e pré-renderização das páginas (`scripts/prerender.mjs`). Clean Code e boas práticas. Não trocar a base por preferência.
+- **Entrega 1: React**, com a mesma base técnica do `servicos-do-bairro`: Vite, React Router, Vitest + Testing Library, ESLint, fontes via `@fontsource` e pré-renderização das páginas (`scripts/prerender.mjs`). Validação de formulários com `zod`; testes de acessibilidade com `axe-core`. Clean Code e boas práticas. Não trocar a base por preferência.
 - **Entrega 2 (roadmap): backend em Python (FastAPI)** no Google Cloud, com banco de dados e domínio próprio. Não criar nada de backend na Entrega 1, mas organizar o front para consumir uma API depois (camada de dados isolada, sem lógica espalhada pelos componentes).
 - Mesmo com a base definida, **cada dependência precisa de autorização** antes de instalar: nome, versão pretendida, mantenedor/origem oficial, documentação oficial, motivo, alternativas nativas, custo, impacto e riscos. Prefira as mesmas versões usadas no `servicos-do-bairro`. Não use bibliotecas de procedência desconhecida.
 - O `.claude/settings.json` veio do projeto Velocikart: `npm install` pede confirmação, `npx` é negado (use scripts do `package.json`, como `npm test` e `npm run lint`) e a rede do sandbox libera só o GitHub e o `registry.npmjs.org`. Na Entrega 2, liberar `pip` e `pypi.org` exige proposta de mudança mínima e aprovação da responsável.
@@ -154,7 +154,7 @@ Modo claro e escuro completos, consistentes, acessíveis e responsivos, respeita
 
 1. Concluir todas as alterações da issue e fazer os commits (até cinco).
 2. Rodar os testes e as revisões de QA e Security.
-3. Só então gerar **uma única** imagem Excalidraw do resultado final da issue: `docs/excalidraw/AB-XXX.excalidraw` e a exportação `docs/excalidraw/AB-XXX.png`. O `.excalidraw` corresponde exatamente à imagem. (O script `scripts/excalidraw-to-png.mjs` do repositório `site-velocikart` pode ser trazido para cá, com autorização, numa issue de fundação.)
+3. Só então gerar **uma única** imagem Excalidraw do resultado final da issue: `docs/excalidraw/AB-XXX.excalidraw` e a exportação `docs/excalidraw/AB-XXX.png`. O `.excalidraw` corresponde exatamente à imagem. (O PNG é gerado pelo script próprio `scripts/excalidraw-to-png.mjs`, criado na AB-003.)
 4. Versionar os dois arquivos no último commit do PR e incluir a imagem na descrição do PR.
 5. Não criar imagens intermediárias nem uma imagem por commit.
 
