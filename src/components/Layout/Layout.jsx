@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import Header from '../Header/Header.jsx';
 import './Layout.css';
 
 // Move o foco para o <h1> da nova página a cada navegação (não na primeira carga),
@@ -24,8 +25,7 @@ export default function Layout() {
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
-      {/* Cabeçalho e menu: AB-010 e AB-011 */}
-      <header className="layout__header" />
+      <Header />
       <main id="conteudo" className="layout__main" tabIndex={-1} ref={mainRef}>
         <Outlet />
       </main>

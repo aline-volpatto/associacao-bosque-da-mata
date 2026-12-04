@@ -1,0 +1,70 @@
+/* Cabeçalho (celular primeiro). Barra superior no mesmo padrão do .topbar da referência. */
+.header {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 0;
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Lugar reservado para o botão do menu (AB-011): mesmo tamanho mínimo de alvo de toque. */
+.header__menu {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.header__member-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  border-radius: 999px;
+}
+
+.header__member-link:hover,
+.header__member-link[aria-current='page'] {
+  background: var(--color-primary-soft);
+}
+
+.header__member-link[aria-current='page'] {
+  text-decoration-thickness: 2px;
+}
+
+/* Logo + "Associação de Moradores", no lugar do título da home da referência (.hero). */
+.header__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.5rem auto 0;
+  padding: 0.5rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.header__tagline {
+  font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+  line-height: 1.2;
+  color: var(--color-text);
+}
