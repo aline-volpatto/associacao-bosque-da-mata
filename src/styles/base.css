@@ -1,0 +1,124 @@
+/* Identidade visual do Serviços do Bosque (brand/referencia/styles.css): mesmos tokens e valores. */
+@import '@fontsource/marcellus/400.css';
+@import '@fontsource/cinzel/500.css';
+@import '@fontsource/cinzel/600.css';
+
+:root,
+[data-theme='claro'] {
+  /* Paleta tirada do logo do Bosque da Mata */
+  --color-bg: #f6f8f4;
+  --color-surface: #ffffff;
+  --color-text: #17301f;
+  --color-muted: #4f6155;
+  --color-primary: #275a36;
+  --color-primary-strong: #1d4428;
+  --color-primary-soft: #e6f0dc;
+  --color-accent: #7fa83f;
+  --color-focus: #7fa83f;
+  --color-border: #dbe5d5;
+  --color-input-border: #7d8f82;
+  --color-error: #b3261e;
+  --color-whatsapp: #1a7f45;
+  --color-whatsapp-hover: #146638;
+  --color-on-primary: #ffffff;
+  --shadow: 0 1px 2px rgb(23 48 31 / 6%), 0 4px 14px rgb(23 48 31 / 7%);
+  --radius: 14px;
+  --font: 'Marcellus', Georgia, 'Times New Roman', serif;
+  --font-brand: 'Cinzel', 'Marcellus', Georgia, serif;
+  --color-brand-kicker: #66736a;
+  --tree-mark-lines: var(--color-bg);
+  color-scheme: light;
+}
+
+[data-theme='escuro'] {
+  --color-bg: #10251a;
+  --color-surface: #173324;
+  --color-text: #f2f6ef;
+  --color-muted: #b9cbbd;
+  --color-primary: #a9d16a;
+  --color-primary-strong: #c4e293;
+  --color-primary-soft: #21432f;
+  --color-accent: #a9d16a;
+  --color-focus: #c4e293;
+  --color-border: #2a4c37;
+  --color-input-border: #7c9a85;
+  --color-error: #ffb4ab;
+  --color-whatsapp: #1a7f45;
+  --color-whatsapp-hover: #23944f;
+  --color-on-primary: #10251a;
+  --color-brand-kicker: #b9cbbd;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 14px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-synthesis-weight: none; /* Marcellus tem um peso só: evita negrito "falso" borrado */
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transform: translateY(-200%);
+  padding: 0.5rem 1rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
