@@ -33,9 +33,11 @@ describe('Página Quem somos', () => {
     renderPage();
 
     expect(
-      screen.getByText(/iniciativa sem fins lucrativos da Associação de Moradores/),
+      screen.getByText(
+        /^Este site é uma iniciativa sem fins lucrativos da Associação de Moradores .* para centralizar as atividades do bairro\.$/,
+      ),
     ).toBeInTheDocument();
-    expect(screen.getByText(/reunir em um só lugar as atividades do bairro/)).toBeInTheDocument();
+    expect(screen.getByText(/algumas dessas partes ainda estão em preparação/i)).toBeInTheDocument();
     for (const paragraph of quemSomos.paragraphs) {
       expect(screen.getByText(paragraph)).toBeInTheDocument();
     }
@@ -44,7 +46,9 @@ describe('Página Quem somos', () => {
   it('mostra a marca visível de texto provisório', () => {
     renderPage();
 
-    expect(screen.getByText('Texto provisório')).toBeVisible();
+    expect(
+      screen.getByText('Texto provisório: a versão definitiva será enviada pela Associação.'),
+    ).toBeVisible();
   });
 
   it('não inventa fatos: o texto não traz números, datas, telefones, e-mails nem links', () => {
