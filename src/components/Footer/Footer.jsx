@@ -3,7 +3,8 @@ import './Footer.css';
 const AUTHOR = 'Aline Volpatto';
 
 function GitHubIcon() {
-  // Marca do GitHub (traçado do ícone "mark-github" do Octicons, licença MIT).
+  // Marca do GitHub: traçado do ícone "mark-github" do Octicons.
+  // Octicons — Copyright (c) GitHub, Inc. — MIT License — https://github.com/primer/octicons/blob/main/LICENSE
   return (
     <svg className="footer__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
       <path
