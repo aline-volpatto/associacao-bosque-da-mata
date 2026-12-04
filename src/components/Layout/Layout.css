@@ -1,0 +1,31 @@
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transform: translateY(-200%);
+  padding: 0.5rem 1rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.layout__main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+/* O <main> e o <h1> recebem foco só por script (tabIndex -1), nunca pelo Tab: sem contorno. */
+.layout__main:focus,
+.layout__main h1:focus {
+  outline: none;
+}
