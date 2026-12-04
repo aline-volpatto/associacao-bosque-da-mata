@@ -37,7 +37,7 @@ O site não é indexado por buscadores (`noindex, nofollow`).
 
 ## Acessibilidade
 
-A meta é WCAG 2.2 AA. Nos testes, `expectNoA11yViolations(container)` (`src/test/a11y.js`) roda o axe-core com as regras WCAG 2.0, 2.1 e 2.2 níveis A e AA e falha listando cada violação (regra, impacto, ajuda e elementos). O contraste de cores depende de layout real, que o jsdom não calcula: essa regra fica desligada nos testes e é verificada manualmente nos temas claro e escuro.
+A meta é WCAG 2.2 AA. Nos testes, `expectNoA11yViolations(container)` (`src/test/a11y.js`) roda o axe-core com as regras WCAG 2.0, 2.1 e 2.2 níveis A e AA e falha listando cada violação (regra, impacto, ajuda e elementos). O contraste de cores depende de layout real, que o jsdom não calcula: essa regra fica desligada nos testes e é verificada manualmente nos temas claro e escuro. Um teste só pode desligar outra regra informando o motivo (`{ rules: { 'id-da-regra': { enabled: false, reason: '...' } } }`), e os resultados "incomplete" do axe (casos que ele não consegue decidir) são ignorados.
 
 ## Imagens Excalidraw
 

@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../App.jsx';
 import { expectNoA11yViolations } from './a11y.js';
@@ -35,6 +35,39 @@ describe('expectNoA11yViolations', () => {
     await expect(expectNoA11yViolations(container)).resolves.toBeUndefined();
   });
 
+  it('ignora runOnly de quem chama e mantém as regras WCAG', async () => {
+    const { container } = render(
+      <main>
+        <img src="/arvore.png" />
+      </main>,
+    );
+
+    await expect(
+      expectNoA11yViolations(container, { runOnly: { type: 'rule', values: ['region'] } }),
+    ).rejects.toThrow(/image-alt/);
+  });
+
+  it('recusa desligar uma regra sem motivo', async () => {
+    const { container } = render(<main />);
+
+    await expect(
+      expectNoA11yViolations(container, { rules: { 'image-alt': { enabled: false } } }),
+    ).rejects.toThrow('a regra "image-alt" foi desligada sem motivo');
+  });
+
+  it('aceita desligar uma regra quando o motivo é informado', async () => {
+    const { container } = render(
+      <main>
+        <img src="/arvore.png" />
+      </main>,
+    );
+
+    await expect(
+      expectNoA11yViolations(container, {
+        rules: { 'image-alt': { enabled: false, reason: 'exemplo de exceção documentada' } },
+      }),
+    ).resolves.toBeUndefined();
+  });
 });
 
 describe('App', () => {
@@ -45,6 +78,7 @@ describe('App', () => {
       </MemoryRouter>,
     );
 
+    await screen.findByRole('heading', { level: 1 });
     await expectNoA11yViolations(container);
   });
 });
