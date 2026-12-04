@@ -27,12 +27,23 @@ npm run dev     # servidor local em http://localhost:5173
 | `npm run test:coverage` | Testes com cobertura |
 | `npm run lint` | ESLint |
 | `npm run check` | Lint, testes e build em sequência |
+| `npm run excalidraw:png -- <arquivo>` | Exporta um `.excalidraw` para PNG |
 
 ## Stack
 
 React, Vite, React Router, zod (validação de formulários), Vitest, Testing Library, axe-core (acessibilidade) e ESLint.
 
 O site não é indexado por buscadores (`noindex, nofollow`).
+
+## Imagens Excalidraw
+
+Cada PR traz uma imagem do resultado em `docs/excalidraw/AB-XXX.excalidraw` e o PNG correspondente, gerado por um script próprio do projeto (`scripts/excalidraw-to-png.mjs`):
+
+```bash
+npm run excalidraw:png -- docs/excalidraw/AB-001.excalidraw
+```
+
+O script converte retângulos, elipses, losangos, linhas, setas e textos em SVG e exporta o PNG com `@resvg/resvg-js`, sem navegador. Elementos não suportados (desenho à mão livre, imagens) geram aviso.
 
 ## Licença
 
