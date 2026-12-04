@@ -1,0 +1,6 @@
+# O site não deve aparecer nos buscadores, mas o rastreamento fica liberado
+# de propósito: o bloqueio vem da meta robots (noindex, nofollow) em cada página
+# e do cabeçalho X-Robots-Tag enviado pelo Netlify. Se o rastreamento fosse
+# bloqueado aqui, o buscador não leria o noindex e poderia listar o endereço.
+User-agent: *
+Allow: /

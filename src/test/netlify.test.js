@@ -1,0 +1,84 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+// O Vitest roda a partir da raiz do projeto (onde está o package.json).
+const lerArquivo = (caminho) => readFileSync(resolve(process.cwd(), caminho), 'utf8');
+
+// Ignora comentários para que os testes olhem só a configuração efetiva.
+const semComentarios = (texto) =>
+  texto
+    .split('\n')
+    .filter((linha) => !linha.trim().startsWith('#'))
+    .join('\n');
+
+const configuracao = semComentarios(lerArquivo('netlify.toml'));
+const robotsTxt = semComentarios(lerArquivo('public/robots.txt'));
+
+// Devolve as tabelas [[nome]] do toml, cada uma até a próxima tabela de topo.
+const tabelas = (nome) =>
+  configuracao
+    .split(/^\[\[/m)
+    .filter((trecho) => trecho.startsWith(`${nome}]]`));
+
+const cabecalhosDeTodasAsPaginas = tabelas('headers').find((bloco) => /for\s*=\s*"\/\*"/.test(bloco)) ?? '';
+
+const valorDoCabecalho = (nome) =>
+  cabecalhosDeTodasAsPaginas.match(new RegExp(`^\\s*${nome}\\s*=\\s*"([^"]*)"`, 'm'))?.[1];
+
+describe('netlify.toml', () => {
+  it('publica a pasta dist com o build do projeto e o Node do .nvmrc', () => {
+    expect(configuracao).toMatch(/command\s*=\s*"npm run build"/);
+    expect(configuracao).toMatch(/publish\s*=\s*"dist"/);
+    const versaoNvmrc = lerArquivo('.nvmrc').trim();
+    expect(configuracao).toMatch(new RegExp(`NODE_VERSION\\s*=\\s*"${versaoNvmrc}"`));
+  });
+
+  it('tem um bloco de cabeçalhos para todas as páginas', () => {
+    expect(cabecalhosDeTodasAsPaginas).not.toBe('');
+  });
+
+  it('envia X-Robots-Tag noindex, nofollow para todas as páginas', () => {
+    expect(valorDoCabecalho('X-Robots-Tag')).toBe('noindex, nofollow');
+  });
+
+  it('define uma CSP sem inline, sem envio de formulários e sem enquadramento', () => {
+    const csp = valorDoCabecalho('Content-Security-Policy');
+    expect(csp).toBeDefined();
+    expect(csp).not.toContain('unsafe-inline');
+    expect(csp).not.toContain('unsafe-eval');
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("script-src 'self'");
+    expect(csp).toContain("style-src 'self'");
+    expect(csp).toContain("object-src 'none'");
+    expect(csp).toContain("form-action 'none'");
+    expect(csp).toContain("frame-ancestors 'none'");
+  });
+
+  it('inclui os demais cabeçalhos de segurança', () => {
+    expect(valorDoCabecalho('X-Content-Type-Options')).toBe('nosniff');
+    expect(valorDoCabecalho('Referrer-Policy')).toBe('strict-origin-when-cross-origin');
+    expect(valorDoCabecalho('X-Frame-Options')).toBe('DENY');
+    expect(valorDoCabecalho('Cross-Origin-Opener-Policy')).toBe('same-origin');
+    expect(valorDoCabecalho('Cross-Origin-Resource-Policy')).toBe('same-origin');
+    const permissoes = valorDoCabecalho('Permissions-Policy');
+    for (const recurso of ['camera', 'microphone', 'geolocation', 'payment', 'usb']) {
+      expect(permissoes).toContain(`${recurso}=()`);
+    }
+  });
+
+  it('tem fallback de rotas do SPA para o index.html sem forçar', () => {
+    const [redirect = ''] = tabelas('redirects');
+    expect(redirect).toMatch(/from\s*=\s*"\/\*"/);
+    expect(redirect).toMatch(/to\s*=\s*"\/index\.html"/);
+    expect(redirect).toMatch(/status\s*=\s*200/);
+    expect(redirect).not.toMatch(/force\s*=\s*true/);
+  });
+});
+
+describe('robots.txt', () => {
+  it('não bloqueia o rastreamento, para o buscador conseguir ler o noindex', () => {
+    expect(robotsTxt).not.toMatch(/^\s*Disallow:\s*\/\*?\s*$/im);
+    expect(robotsTxt).toMatch(/^User-agent:\s*\*$/m);
+    expect(robotsTxt).toMatch(/^Allow:\s*\/$/m);
+  });
+});
