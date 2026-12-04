@@ -1,0 +1,187 @@
+/* Campos de formulário: mesmos tokens do Serviços do Bosque (base.css), claro e escuro. */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-field__label {
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.form-field__required {
+  color: var(--color-muted);
+}
+
+.form-field__hint {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+.form-field__error {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-error);
+}
+
+.form-field__control,
+.form-field__file {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  font: inherit;
+  font-size: 1rem; /* 16px evita zoom automático no iOS */
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-input-border);
+  border-radius: calc(var(--radius) / 2);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+textarea.form-field__control {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+.form-field__control:focus-visible,
+.form-field__file:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-soft);
+}
+
+.form-field__control--invalid {
+  border-color: var(--color-error);
+}
+
+/* Caixa de seleção: alvo de 44px somando caixa e rótulo clicável. */
+.form-field__checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+}
+
+.form-field__checkbox {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+}
+
+.form-field__label--inline {
+  padding: 0.6rem 0;
+  cursor: pointer;
+}
+
+/* Arquivos */
+.form-field__file {
+  padding: 0.4rem;
+  cursor: pointer;
+}
+
+.form-field__file::file-selector-button {
+  min-height: 36px;
+  margin-right: 0.75rem;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.form-field__file-count {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+.form-field__file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.form-field__file-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.85rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) / 2);
+}
+
+.form-field__file-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.form-field__file-size {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.form-field__file-remove {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.form-field__file-remove:hover {
+  background: var(--color-primary-soft);
+}
+
+/* Sumário de erros */
+.error-summary {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-error);
+  border-left-width: 6px;
+  border-radius: var(--radius);
+}
+
+.error-summary:focus-visible,
+.error-summary:focus {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.error-summary__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.error-summary__list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.error-summary__list a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.6rem 0;
+  color: var(--color-error);
+  text-decoration: underline;
+}
