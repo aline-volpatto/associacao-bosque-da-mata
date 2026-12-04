@@ -1,0 +1,39 @@
+# Configuração de publicação no Netlify (Entrega 1).
+# O deploy é feito pela responsável; o passo a passo está em docs/PUBLICACAO.md.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Fallback do SPA: rotas internas (ex.: /calendario) recarregadas no navegador
+# devolvem o index.html. Arquivos que existem em dist/ (incluindo as páginas
+# pré-renderizadas da AB-009) têm precedência, porque o redirect não é forçado.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Mantém o site fora dos buscadores (junto com a meta robots do HTML).
+    X-Robots-Tag = "noindex, nofollow"
+    # Sem 'unsafe-inline': o tema é aplicado por /theme-init.js (arquivo externo)
+    # e as fontes (@fontsource) saem do bundle do Vite como arquivos em /assets.
+    # img-src aceita data: para imagens pequenas que o Vite possa embutir.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # interest-cohort foi omitido: o recurso foi descontinuado e o Chrome registra
+    # aviso de "recurso não reconhecido" no console; browsing-topics é o sucessor.
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+    X-Frame-Options = "DENY"
+
+# Arquivos com hash no nome gerados pelo Vite: podem ficar em cache por 1 ano.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
