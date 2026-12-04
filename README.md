@@ -21,6 +21,7 @@ npm run dev     # servidor local em http://localhost:5173
 | `npm run build` | Build de produção em `dist/` |
 | `npm run preview` | Serve o build localmente |
 | `npm test` | Testes (Vitest + Testing Library) |
+| `npm run test:watch` | Testes em modo observação |
 | `npm run test:coverage` | Testes com cobertura |
 | `npm run lint` | ESLint |
 | `npm run check` | Lint, testes e build em sequência |

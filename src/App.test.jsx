@@ -16,7 +16,10 @@ describe('index.html', () => {
   const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
 
   it('impede a indexação por buscadores', () => {
-    expect(html).toContain('<meta name="robots" content="noindex, nofollow" />');
+    const robots = new DOMParser()
+      .parseFromString(html, 'text/html')
+      .querySelector('meta[name="robots"]');
+    expect(robots?.getAttribute('content')).toBe('noindex, nofollow');
   });
 
   it('não tem script inline (a CSP vai bloqueá-los)', () => {
