@@ -1,0 +1,112 @@
+/* Calendário anual (AB-018). Só tokens de src/styles/base.css. */
+
+.calendar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.calendar-nav__year {
+  margin: 0;
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: 1.6rem;
+}
+
+.calendar-nav__button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.4rem 1rem;
+  font: inherit;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.calendar-nav__button:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+}
+
+.calendar-nav__button:disabled {
+  color: var(--color-muted);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.calendar__hint {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+/* Celular: um mês por linha. Telas mais largas: grade de 2 e depois 3 meses. */
+.calendar__months {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .calendar__months {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 56rem) {
+  .calendar__months {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.calendar-month {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+  table-layout: fixed;
+  padding: 0.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.calendar-month__caption {
+  padding: 0.5rem 0;
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  text-align: center;
+}
+
+.calendar-month__weekday {
+  padding: 0.25rem 0;
+  font-weight: normal;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.calendar-month__day {
+  height: 2.5rem;
+  padding: 0.15rem 0;
+  text-align: center;
+  vertical-align: middle;
+  border-radius: 8px;
+}
+
+.calendar-month__day--today {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.calendar-month__today-label {
+  display: block;
+  font-size: 0.7rem;
+  line-height: 1.1;
+}
