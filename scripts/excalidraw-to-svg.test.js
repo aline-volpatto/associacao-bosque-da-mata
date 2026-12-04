@@ -6,7 +6,7 @@ const doc = (elements, appState = {}) => ({ type: 'excalidraw', elements, appSta
 describe('elementToSvg', () => {
   it('converte retângulo com cantos arredondados e cores', () => {
     const svg = elementToSvg({ ...base, type: 'rectangle', roundness: { type: 3 } });
-    expect(svg).toContain('<rect x="10" y="20" width="100" height="50" rx="5"');
+    expect(svg).toContain('<rect x="10" y="20" width="100" height="50" rx="12.5"');
     expect(svg).toContain('fill="#e6f0dc"');
     expect(svg).toContain('stroke="#1d4428"');
   });
@@ -34,6 +34,27 @@ describe('elementToSvg', () => {
     expect(svg.match(/<tspan/g)).toHaveLength(2);
   });
 
+  it('usa o raio adaptativo do Excalidraw (32 px em lados grandes)', () => {
+    const svg = elementToSvg({ ...base, type: 'rectangle', width: 400, height: 300, roundness: { type: 3 } });
+    expect(svg).toContain('rx="32"');
+  });
+
+  it('aplica a opacidade também à ponta da seta', () => {
+    const svg = elementToSvg({ ...base, type: 'arrow', opacity: 50, points: [[0, 0], [50, 0]], endArrowhead: 'arrow' });
+    expect(svg.match(/opacity="0.5"/g)).toHaveLength(2);
+  });
+
+  it('recusa valor numérico que não é número (impede injeção no SVG)', () => {
+    expect(() => elementToSvg({ ...base, id: 'mal', type: 'rectangle', x: '1" onload="x' })).toThrow(
+      'Elemento "mal": "x" precisa ser um número',
+    );
+    expect(() => elementToSvg({ ...base, id: 'p', type: 'line', points: [[0, '1"/><script>']] })).toThrow(/points\[0\]\[1\]/);
+  });
+
+  it('recusa elemento sem dimensões', () => {
+    expect(() => elementToSvg({ id: 'r', type: 'rectangle', x: 0, y: 0 })).toThrow('"width" precisa ser um número');
+  });
+
   it('devolve null para tipo não suportado', () => {
     expect(elementToSvg({ ...base, type: 'freedraw' })).toBeNull();
   });
@@ -46,6 +67,11 @@ describe('getBounds', () => {
       { ...base, type: 'arrow', x: 200, y: 0, points: [[0, 0], [30, 100]] },
     ]);
     expect(bounds).toEqual({ x: 10, y: 0, width: 220, height: 100 });
+  });
+
+  it('considera a rotação do elemento', () => {
+    const bounds = getBounds([{ ...base, type: 'rectangle', x: 0, y: 0, width: 100, height: 100, angle: Math.PI / 4 }]);
+    expect(bounds.width).toBeCloseTo(100 * Math.SQRT2);
   });
 });
 
