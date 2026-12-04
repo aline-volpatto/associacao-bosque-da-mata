@@ -6,6 +6,7 @@
   publish = "dist"
 
 [build.environment]
+  # Deve ficar igual ao .nvmrc (e ao "engines" do package.json).
   NODE_VERSION = "22"
 
 # Fallback do SPA: rotas internas (ex.: /calendario) recarregadas no navegador
@@ -24,13 +25,18 @@
     # Sem 'unsafe-inline': o tema é aplicado por /theme-init.js (arquivo externo)
     # e as fontes (@fontsource) saem do bundle do Vite como arquivos em /assets.
     # img-src aceita data: para imagens pequenas que o Vite possa embutir.
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    # form-action 'none': nenhum formulário da Entrega 1 envia dados, então um
+    # envio acidental é bloqueado pelo navegador. A Entrega 2 (com API) revisa isso.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     # interest-cohort foi omitido: o recurso foi descontinuado e o Chrome registra
     # aviso de "recurso não reconhecido" no console; browsing-topics é o sucessor.
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
     X-Frame-Options = "DENY"
+    # Isola a janela e os recursos do site de outras origens.
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
 
 # Arquivos com hash no nome gerados pelo Vite: podem ficar em cache por 1 ano.
 [[headers]]
