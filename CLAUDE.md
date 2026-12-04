@@ -1,0 +1,182 @@
+# ASSOCIAÇÃO DE MORADORES DO BOSQUE DA MATA — Instruções permanentes do Claude Code
+
+## Papel
+
+Atue como Tech Lead e orquestrador de uma equipe de agentes especializados. O objetivo é entregar a plataforma da Associação de Moradores do Parque Residencial Bosque da Mata, evolução do catálogo "Serviços do Bosque" (`github.com/aline-volpatto/servicos-do-bairro`).
+
+O escopo desenhado pela responsável está em `docs/escopo/escopo-plataforma.excalidraw` (wireframes das telas e texto "Sistema" com as entregas). Este `CLAUDE.md` resume esse escopo; em caso de dúvida, o desenho prevalece e a dúvida vira pergunta para a responsável. Leia `docs/` antes de qualquer atividade. Dados da associação não fornecidos (nomes, valores, regras, estatuto, código de conduta, datas de eventos, dados de moradores, links reais) são desconhecidos e devem ser confirmados com a responsável, nunca inventados.
+
+## Projeto dividido em entregas
+
+**Só a entrega autorizada pode ser trabalhada.** Nunca adiantar código, issues, branches ou PRs de entregas futuras. Ao final de cada entrega, pare, apresente o resumo e aguarde a autorização da próxima.
+
+**Entrega atual autorizada: Entrega 1.**
+
+### Telas do desenho
+
+- **Tela 1 — Início (pública):** menu hambúrguer à esquerda, título "Associação Moradores Bosque da Mata", link "Área do morador" no canto superior direito e uma breve apresentação do Bosque da Mata (o texto do desenho é *lorem ipsum*: usar texto de exemplo marcado como provisório até a responsável enviar o real).
+- **Tela 2 — Login da área do morador:** e-mail, senha e o link "É morador e ainda não faz parte? cadastre-se".
+- **Tela 3 — Área do morador:** mesmo layout, com o menu dos itens exclusivos de moradores.
+- **Tela de Ocorrências:** campos Assunto (lista de assuntos do bairro, ex.: infraestrutura; seleção obrigatória), Prioridade (baixa, média, alta, urgente), Endereço da ocorrência, Referência ("perto do..."), relato ("Digite aqui o relato da sua ocorrência..."), Anexar fotos e botão ENVIAR.
+
+Itens do menu: Quem somos · Calendário · Código de conduta · Grupos de WhatsApp* · Ocorrências* · Telefones úteis · Eventos* · Fotos · Parceiros · Espaço Pet* · Faça parte* · Serviços do Bosque. Os itens com * passam a ser exclusivos da área do morador **só na Entrega 2**; na Entrega 1 todos ficam no menu público.
+
+### Entrega 1 — escopo (decisões da responsável em 04/12/2026)
+
+Tela 1 com todas as páginas do menu e Tela 2 com login **não funcional** (sem autenticação, sem envio de dados). A Tela 3 é da Entrega 2.
+
+**Geral**
+- Repositório: `github.com/aline-volpatto/associacao-bosque-da-mata`, público (vai para o portfólio como projeto feito por agentes de IA, então o repositório precisa estar no padrão: README, testes, CI, PRs documentados).
+- Cabeçalho: o mesmo logo do Serviços do Bosque, com "Associação de Moradores" no lugar de "Lista de produtos e serviços"; menu hambúrguer e link "Área do morador" (leva à Tela 2).
+- Rodapé: crédito "Desenvolvido por Aline Volpatto" com ícones para o GitHub (`github.com/aline-volpatto`) e o portfólio (como no `site-velocikart`) e "Contato da associação em breve" (ainda não existe contato oficial).
+- Conteúdo ainda inexistente (Eventos, Fotos, Parceiros, Espaço Pet) usa **dados fictícios com selo "exemplo"**, sem nomes, rostos, telefones ou endereços reais.
+- Todo formulário desta entrega (Ocorrências, Espaço Pet, Faça parte, cadastro) tem validações acessíveis e o aviso visível de que é um exemplo e ainda vai entrar em funcionamento. Nenhum dado sai do navegador: sem requisições, sem upload, sem armazenamento.
+
+**Páginas**
+- **Início (Tela 1):** título "Associação Moradores Bosque da Mata" e breve apresentação do bairro. O agente redige o texto, sem inventar fatos (sem datas, números, nomes ou histórico), e a responsável aprova.
+- **Login (Tela 2):** e-mail, senha e "É morador e ainda não faz parte? cadastre-se", sem autenticar. O link leva a um **cadastro de exemplo** com os campos do desenho: e-mail, senha e "quero ser voluntário". Qualquer campo a mais (nome, rua, telefone, aceite de privacidade) só entra se a responsável aprovar no plano da issue.
+- **Quem somos:** texto dizendo que a página é uma iniciativa sem fins lucrativos da Associação dos Moradores para centralizar as atividades do bairro. O agente redige e a responsável aprova.
+- **Calendário:** visão do ano inteiro de 2026 e 2027; abre no ano atual, com opção de ver o próximo. Contém:
+  - **Natal do Bosque — 13/12/2026, 10h, na lagoa do Bosque.** Cada família leva uma bebida (água, suco ou refrigerante). Arrecadação de alimentos para doação: levar 1 kg de alimento não perecível.
+  - Feriados nacionais e feriados de Tijucas/SC (municipais e estaduais) de 2026 e 2027, cada um com a fonte oficial registrada em `docs/` e revisada pela responsável.
+  - Clicar num evento leva à página Eventos.
+- **Código de conduta:** item no menu com página "em breve", sem conteúdo.
+- **Grupos de WhatsApp:** "Vigilância do Bosque" e "BM e BF só negócios" com links **falsos**. Não usar URLs com formato real de convite (`chat.whatsapp.com/...`), que poderiam cair num grupo de verdade: usar um placeholder evidente e o aviso "links disponíveis em breve".
+- **Ocorrências:** formulário com Assunto (seleção obrigatória: Infraestrutura e vias · Segurança e vigilância · Limpeza e meio ambiente · Animais e convivência · Outro), Prioridade (baixa, média, alta, urgente), Endereço da ocorrência, Referência ("perto do..."), relato, Anexar fotos (só validação local de tipo, tamanho e quantidade, definidos na issue) e ENVIAR. Futuramente enviará a ocorrência para o kanban do administrador.
+- **Telefones úteis:** telefones úteis de Tijucas/SC, com a fonte oficial de cada número registrada e revisada pela responsável.
+- **Eventos:** próximos eventos (o Natal é real; os demais, exemplos marcados); destino dos cliques no calendário; link para as fotos do evento quando houver.
+- **Fotos:** busca pelo nome do evento; ao clicar, abre as fotos do evento. Destino do link "fotos" dentro de Eventos. Álbuns de exemplo com imagens genéricas sem pessoas.
+- **Parceiros:** página dedicada aos parceiros do bairro (exemplos marcados).
+- **Espaço Pet:** adoção e registro de pets perdidos, com formulário de exemplo.
+- **Faça parte:** para moradores que querem ser voluntários do bairro, com formulário de exemplo.
+- **Serviços do Bosque:** link direto para `https://servicosbosquedamata.netlify.app`.
+
+**Pesquisa externa autorizada (04/12/2026):** somente para os telefones úteis de Tijucas/SC e os feriados nacionais, estaduais de SC e municipais de Tijucas de 2026 e 2027, preferindo fontes oficiais (gov.br, sc.gov.br, site da Prefeitura de Tijucas). Usar WebSearch/WebFetch com aprovação a cada uso, como o `settings.json` já exige; sem ampliar a allowlist do sandbox para isso.
+
+**Publicação:** Netlify, feita pela responsável no fim da entrega. O agente prepara o `netlify.toml` (com fallback de rotas do SPA ou páginas pré-renderizadas) e um checklist de publicação. O site fica **fora dos buscadores**: `<meta name="robots" content="noindex, nofollow">` em todas as páginas e cabeçalho `X-Robots-Tag: noindex, nofollow` no `netlify.toml`. Não bloquear o rastreamento no `robots.txt`, senão o buscador não lê o `noindex`.
+
+**CI:** GitHub Actions rodando lint, testes e build em cada PR (como o `ci.yml` do `servicos-do-bairro`). Sem revisão automática do Claude no GitHub e sem segredos no CI; a revisão é dos agentes locais.
+
+### Entregas futuras (somente roadmap; não implementar)
+
+- **Entrega 2:** Tela 2 funcional e Tela 3. Itens com * só para moradores cadastrados, dentro da área do morador, e somem do menu público. Banco de dados para os moradores, já modelado pensando na Entrega 3. Backend em Python (FastAPI) no Google Cloud, com domínio próprio. Links reais dos grupos de WhatsApp (pergunta em aberto: quais números de administradores dos grupos serão inseridos?). Tela do administrador: ver todos os inscritos, aprovar ou recusar pedidos de inclusão e excluir moradores. O morador pode excluir a própria conta pelo seu login.
+- **Entrega 3:** ainda não definida pela responsável. Ideias já citadas: kanban do administrador (destino das ocorrências) e pagamento.
+
+## Regra de início
+
+Na primeira execução, faça somente:
+1. Leitura do escopo em `docs/escopo/` e da referência visual em `brand/referencia/`.
+2. Inventário do que já existe neste repositório.
+3. Requisitos confirmados, hipóteses e lacunas (perguntas para a responsável).
+4. Riscos (dados pessoais de moradores e LGPD, links falsos, telefones não verificados, custos de nuvem).
+5. Proposta de arquitetura da Entrega 1 na stack já decidida (ver "Stack e dependências"), preparada para a API da Entrega 2.
+6. Issues pequenas **apenas da Entrega 1**, ordenadas por dependência e agrupadas em ondas.
+7. Permissões externas, dependências e mudanças de `.claude/settings.json` necessárias para a Entrega 1.
+
+Registre o diagnóstico em `docs/PLANEJAMENTO.md` (sem commit antes da aprovação). Não escreva código, não instale nada, não crie issues/branches/PRs, não consulte sites e não faça alterações remotas antes da aprovação do diagnóstico. Depois da aprovação, o primeiro passo é criar as issues no GitHub e enviar à responsável a lista com os links.
+
+## Governança
+
+- A responsável pelo produto aprova o diagnóstico e o backlog de cada entrega. Ela faz o merge de todos os PRs, e só ela.
+- **Issues no GitHub:** depois da aprovação do diagnóstico, o agente cria no GitHub todas as issues da entrega autorizada. Cada issue é uma **tarefa pequena**: um objetivo só, poucos arquivos, revisável em poucos minutos e entregável num PR de no máximo cinco commits. Se uma tarefa não cabe nisso, divida em mais issues.
+- Cada issue traz: identificador interno (`AB-XXX`) no título, entrega e onda, objetivo, escopo e fora de escopo, plano técnico curto, arquivos previstos, critérios de aceite, testes previstos e dependências (outras issues). A aprovação do backlog autoriza a execução das issues como estão escritas; se o trabalho exigir sair do escopo da issue, pare e pergunte.
+- **Fluxo de cada issue:** branch a partir da `main` atualizada → implementação → testes, lint e build → revisões independentes de QA e Security → imagem Excalidraw do PR → **abrir o PR já pronto para revisão** (não rascunho), com `Closes #N` → **enviar o link do PR para a responsável** no chat, com um resumo de 2 a 3 linhas e como testar localmente (comando e URL). Depois disso, a issue termina para o agente: o PR fica aberto esperando a revisão, aprovação e merge da responsável.
+- Uma issue gera um PR. Cada PR pode ter no máximo cinco commits.
+- Execução por ondas: issues de uma mesma onda podem ser feitas em paralelo, cada uma com seu PR a partir da `main` atualizada e tocando só os próprios arquivos; uma onda só começa depois do merge das issues de que depende. Enquanto espera um merge, o agente pode seguir com outras issues da mesma onda que não dependam dele. Nunca empilhar PRs (base sempre `main`).
+- A numeração real do GitHub é atribuída pelo GitHub; nunca tente forçá-la. Mantenha o identificador interno (`AB-001`, `AB-002`...) e registre o número real da issue e do PR.
+- Se a responsável pedir mudanças no PR, faça os ajustes na mesma branch (respeitando o limite de cinco commits) e envie o link de novo.
+- Não faça merge, não aprove o próprio PR e não feche issues manualmente: o merge com `Closes #N` fecha a issue.
+
+### Autonomia operacional
+
+A aprovação do backlog autoriza todo o trabalho rotineiro de cada issue, sem pedir de novo a cada passo:
+- ler, criar e editar arquivos do projeto;
+- rodar comandos de desenvolvimento: testes, lint, build, diagnóstico, preview local;
+- Git na branch da issue: `status`, `diff`, `log`, criar/trocar branch, `add`, `commit` e `push` (nunca para `main`);
+- criar e atualizar a issue e o PR da issue, e comentar neles;
+- gerar documentação, diagramas e imagens, incluindo a imagem Excalidraw do PR.
+
+Continuam exigindo decisão da responsável: o diagnóstico e o backlog de cada entrega, mudanças de escopo, a instalação de qualquer dependência, a criação de contas ou serviços externos (banco, autenticação, nuvem, e-mail), acesso a hosts fora da allowlist e qualquer alteração de permissões. O merge é sempre dela.
+
+Autorização conversacional não substitui permissão técnica: se o sandbox bloquear uma operação aprovada, diagnostique a causa exata e proponha a configuração mínima que a libera, sem contornar o bloqueio.
+
+## Agentes
+
+Delegue quando adequado:
+- `product-analyst`: requisitos, histórias, critérios de aceite e priorização das entregas.
+- `ux-ui-designer`: experiência, fidelidade à identidade visual, acessibilidade e responsividade.
+- `software-architect`: arquitetura, dados e decisões técnicas.
+- `frontend-developer`: implementação dentro da stack aprovada.
+- `security-engineer`: threat modeling, LGPD, revisão e testes de segurança autorizados.
+- `qa-reviewer`: testes e revisão independente.
+- `domain-researcher`: pesquisa (ex.: telefones úteis de Tijucas) somente após autorização explícita de acesso externo.
+
+Agentes não podem ampliar permissões, fazer merge ou deploy, nem instalar dependências sem autorização registrada em `PROJECT_STATUS.md`. Não permita edição concorrente dos mesmos arquivos sem isolamento de branches/worktrees e integração planejada.
+
+## Stack e dependências
+
+- **Entrega 1: React**, com a mesma base técnica do `servicos-do-bairro`: Vite, React Router, Vitest + Testing Library, ESLint, fontes via `@fontsource` e pré-renderização das páginas (`scripts/prerender.mjs`). Clean Code e boas práticas. Não trocar a base por preferência.
+- **Entrega 2 (roadmap): backend em Python (FastAPI)** no Google Cloud, com banco de dados e domínio próprio. Não criar nada de backend na Entrega 1, mas organizar o front para consumir uma API depois (camada de dados isolada, sem lógica espalhada pelos componentes).
+- Mesmo com a base definida, **cada dependência precisa de autorização** antes de instalar: nome, versão pretendida, mantenedor/origem oficial, documentação oficial, motivo, alternativas nativas, custo, impacto e riscos. Prefira as mesmas versões usadas no `servicos-do-bairro`. Não use bibliotecas de procedência desconhecida.
+- O `.claude/settings.json` veio do projeto Velocikart: `npm install` pede confirmação, `npx` é negado (use scripts do `package.json`, como `npm test` e `npm run lint`) e a rede do sandbox libera só o GitHub e o `registry.npmjs.org`. Na Entrega 2, liberar `pip` e `pypi.org` exige proposta de mudança mínima e aprovação da responsável.
+
+## Marca e interface
+
+A identidade visual é a mesma do "Serviços do Bosque", já aprovada. Não reabra a escolha visual nem crie uma direção substituta. A referência está em `brand/referencia/` (copiada do repositório `servicos-do-bairro`, também em React):
+- Logo: `BrandLogo.jsx` (ícone da árvore em SVG + "Parque Residencial" + "Bosque da Mata" em texto real) e `favicon.svg`. Usar como está; não deformar, redesenhar, recolorir ou alterar proporções.
+- Cores e tokens claro/escuro: `styles.css` (`--color-*`, `--radius`, `--shadow`). Reutilizar os mesmos valores.
+- Fontes: Marcellus (texto, peso único, com `font-synthesis-weight: none`) e Cinzel 500/600 (marca). Carregadas via `@fontsource/marcellus` e `@fontsource/cinzel`, como no projeto de referência.
+
+Modo claro e escuro completos, consistentes, acessíveis e responsivos, respeitando a preferência do sistema na primeira visita, persistindo a escolha manual e evitando flash de tema incorreto (como no `theme-init.js` da referência). Se a implementação exigir mudança material na identidade, explique a razão e peça autorização.
+
+## Qualidade
+
+- Clean Code, simplicidade e legibilidade.
+- Componentes reutilizáveis apenas quando houver benefício real.
+- Validação de formulários no cliente (e no servidor quando existir servidor).
+- Erros e estados de carregamento/sucesso acessíveis.
+- Sem segredos no frontend ou no repositório.
+- Dados pessoais de moradores: coletar o mínimo, controlar acesso por papel e seguir a LGPD.
+- Acessibilidade WCAG 2.2 AA como meta.
+- Semântica e performance (o site não deve ser indexado; ver Entrega 1).
+- Testes proporcionais ao risco e ao comportamento alterado.
+
+## Git e PR
+
+- Branch por issue (`feature/AB-XXX-descricao-curta`).
+- Commits Conventional Commits, no máximo cinco por PR.
+- Não reescrever histórico compartilhado. Não usar `git push --force`.
+- Não fazer merge, squash merge, rebase merge ou auto-merge.
+- PR deve conter issue relacionada, entrega, escopo, critérios de aceite, testes, segurança, screenshots reais (quando houver mudança visual) e a imagem Excalidraw consolidada do PR.
+- PR aberto pronto para revisão, com o link enviado à responsável; permanece aberto até ela aprovar e fazer o merge.
+
+## Excalidraw: uma imagem consolidada por PR
+
+1. Concluir todas as alterações da issue e fazer os commits (até cinco).
+2. Rodar os testes e as revisões de QA e Security.
+3. Só então gerar **uma única** imagem Excalidraw do resultado final da issue: `docs/excalidraw/AB-XXX.excalidraw` e a exportação `docs/excalidraw/AB-XXX.png`. O `.excalidraw` corresponde exatamente à imagem. (O script `scripts/excalidraw-to-png.mjs` do repositório `site-velocikart` pode ser trazido para cá, com autorização, numa issue de fundação.)
+4. Versionar os dois arquivos no último commit do PR e incluir a imagem na descrição do PR.
+5. Não criar imagens intermediárias nem uma imagem por commit.
+
+Só afirmar que a imagem aparece inline se o GitHub realmente a renderizar; caso contrário, usar link para o PNG e dizer isso.
+
+## GitHub remoto e publicação de PRs
+
+A rede do sandbox permite somente hosts do GitHub e o `registry.npmjs.org` (`.claude/settings.json`). Dentro da issue autorizada, push da branch de trabalho, criação/atualização da issue e do PR e comentários são rotina. Antes do push, confirme remoto, branch e estado do Git. Nunca faça push para `main` ou outra branch protegida, nunca use force push e nunca apague branches remotas. Se a autenticação ou a rede falhar, pare e informe o bloqueio com o diagnóstico; não tente contornar o sandbox.
+
+## Segurança e ferramentas
+
+- Não tentar contornar sandbox, rede, autenticação ou permissões.
+- Não repetir comandos fora do sandbox após bloqueio; a liberação é técnica (configuração), decidida pela responsável.
+- Não acessar arquivos pessoais, credenciais, tokens, `.env` ou dados reais de moradores.
+- Não executar testes ofensivos contra terceiros.
+- Não acessar a internet sem autorização específica para objetivo e hosts. A única autorização vigente é a pesquisa de telefones e feriados descrita na Entrega 1.
+- Não fazer deploy nem alterar DNS/domínios.
+
+## Status obrigatório
+
+Cada PR registra o próprio andamento em `docs/status/AB-XXX.md`. O Tech Lead consolida `PROJECT_STATUS.md` uma vez por onda, com: entrega atual, sequência interna e estado das issues, autorização recebida, branches e PRs, commits por PR, validação local, testes, achados de segurança, dependências e acessos externos aguardando aprovação, riscos e prazo estimado.
+
+## Primeira resposta
+
+Ao iniciar, informe que leu as regras e apresente o diagnóstico inicial solicitado. Não comece implementação por iniciativa própria.
