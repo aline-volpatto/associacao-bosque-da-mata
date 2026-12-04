@@ -1,3 +1,4 @@
+import { StrictMode } from 'react';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { render, screen } from '@testing-library/react';
@@ -17,7 +18,27 @@ function renderAt(path) {
 const PAGINA_NAO_ENCONTRADA = 'Página não encontrada';
 
 describe('App: rotas', () => {
-  const esperado = [
+  const pathsDeclarados = [
+    '/',
+    '/area-do-morador',
+    '/cadastro',
+    '/quem-somos',
+    '/calendario',
+    '/codigo-de-conduta',
+    '/grupos-de-whatsapp',
+    '/ocorrencias',
+    '/telefones-uteis',
+    '/eventos',
+    '/fotos',
+    '/parceiros',
+    '/espaco-pet',
+    '/espaco-pet/registrar',
+    '/espaco-pet/:pet',
+    '/faca-parte',
+  ];
+
+  // Endereços acessados de fato: o :pet vira um valor concreto.
+  const paginas = [
     ['/', 'Associação Moradores Bosque da Mata', SITE_TITLE],
     ['/area-do-morador', 'Área do morador'],
     ['/cadastro', 'Cadastro'],
@@ -37,12 +58,16 @@ describe('App: rotas', () => {
   ];
 
   it('declara exatamente as rotas da Entrega 1', () => {
-    expect(routes.map((route) => route.path)).toEqual(
-      esperado.map(([path]) => path.replace('/espaco-pet/exemplo', '/espaco-pet/:pet')),
-    );
+    expect(routes.map((route) => route.path)).toEqual(pathsDeclarados);
   });
 
-  it.each(esperado)('%s mostra o h1 e o título do documento', (path, h1, documentTitle) => {
+  it('marca só /espaco-pet/:pet como rota dinâmica', () => {
+    expect(routes.filter((route) => route.dynamic).map((route) => route.path)).toEqual([
+      '/espaco-pet/:pet',
+    ]);
+  });
+
+  it.each(paginas)('%s mostra o h1 e o título do documento', (path, h1, documentTitle) => {
     renderAt(path);
     expect(screen.getByRole('heading', { level: 1, name: h1 })).toBeInTheDocument();
     expect(document.title).toBe(documentTitle ?? `${h1} · ${SITE_TITLE}`);
@@ -72,8 +97,15 @@ describe('App: layout acessível', () => {
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
 
-  it('não move o foco na primeira carga', () => {
-    renderAt('/quem-somos');
+  it('não move o foco na primeira carga, mesmo em StrictMode', () => {
+    render(
+      <StrictMode>
+        <MemoryRouter initialEntries={['/quem-somos']}>
+          <App />
+        </MemoryRouter>
+      </StrictMode>,
+    );
+    expect(screen.getByRole('heading', { level: 1, name: 'Quem somos' })).toBeInTheDocument();
     expect(document.body).toHaveFocus();
   });
 

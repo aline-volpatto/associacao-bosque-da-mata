@@ -1,20 +1,4 @@
-.skip-link {
-  position: absolute;
-  left: 0.5rem;
-  top: 0.5rem;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  transform: translateY(-200%);
-  padding: 0.5rem 1rem;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  z-index: 10;
-}
-
-.skip-link:focus {
-  transform: none;
-}
+/* O estilo do .skip-link é global e fica em src/styles/base.css (AB-004). */
 
 .layout__main {
   flex: 1;
@@ -24,8 +8,9 @@
   padding: 1.25rem 1rem 3rem;
 }
 
-/* O <main> e o <h1> recebem foco só por script (tabIndex -1), nunca pelo Tab: sem contorno. */
-.layout__main:focus,
-.layout__main h1:focus {
+/* O <main> e o <h1> recebem foco por script (tabIndex -1): sem contorno nesse caso,
+   mas o :focus-visible global continua valendo quando o navegador o indicar. */
+.layout__main:focus:not(:focus-visible),
+.layout__main h1:focus:not(:focus-visible) {
   outline: none;
 }
