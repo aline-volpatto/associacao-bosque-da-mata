@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import Footer from '../Footer/Footer.jsx';
 import './Layout.css';
 
 // Move o foco para o <h1> da nova página a cada navegação (não na primeira carga),
@@ -29,8 +30,7 @@ export default function Layout() {
       <main id="conteudo" className="layout__main" tabIndex={-1} ref={mainRef}>
         <Outlet />
       </main>
-      {/* Rodapé: AB-012 */}
-      <footer className="layout__footer" />
+      <Footer />
     </>
   );
 }
