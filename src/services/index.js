@@ -1,0 +1,7 @@
+// Único ponto de acesso a dados das páginas. Na Entrega 2, estes serviços chamam a API.
+export { getEventos, getEvento } from './eventos.js';
+export { getFeriados } from './feriados.js';
+export { getTelefones } from './telefones.js';
+export { getParceiros } from './parceiros.js';
+export { getPets, getPet } from './pets.js';
+export { submitExemplo } from './formularios.js';
