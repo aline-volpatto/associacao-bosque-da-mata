@@ -6,6 +6,7 @@
  * @property {string} data    Data no formato AAAA-MM-DD.
  * @property {string} nome
  * @property {'nacional' | 'estadual' | 'municipal'} esfera
+ * @property {string} fonte   URL da fonte oficial (lei, decreto ou calendário oficial).
  */
 
 /** @type {Feriado[]} */

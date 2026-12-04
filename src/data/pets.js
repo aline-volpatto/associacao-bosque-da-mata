@@ -7,7 +7,7 @@
  * @property {string} especie
  * @property {string} descricao
  * @property {string} [local]   Onde foi visto pela última vez (só perdido).
- * @property {string[]} fotos   Caminhos das ilustrações.
+ * @property {{ src: string, alt: string }[]} fotos  Ilustrações com texto alternativo.
  * @property {boolean} exemplo  true para conteúdo fictício.
  */
 

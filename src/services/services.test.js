@@ -25,11 +25,8 @@ describe('eventos', () => {
     });
   });
 
-  it('lista só eventos reais, ordenados por data e hora', async () => {
-    const lista = await getEventos();
-    expect(lista.map((e) => e.slug)).toEqual(['natal-do-bosque-2026']);
-    const chaves = lista.map((e) => `${e.data}T${e.hora}`);
-    expect(chaves).toEqual([...chaves].sort());
+  it('lista só os eventos reais aprovados', async () => {
+    expect((await getEventos()).map((e) => e.slug)).toEqual(['natal-do-bosque-2026']);
   });
 
   it('cada evento tem slug único e data e hora válidas', async () => {
@@ -67,12 +64,29 @@ describe('demais serviços', () => {
 describe('submitExemplo', () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it('não envia nem guarda nada e informa que o envio está indisponível', async () => {
-    const fetchSpy = vi.spyOn(globalThis, 'fetch');
-    const setItemSpy = vi.spyOn(Storage.prototype, 'setItem');
+  it('não lê os dados recebidos', async () => {
+    const dados = {
+      get email() {
+        throw new Error('o dado foi lido');
+      },
+    };
+    expect(await submitExemplo(dados)).toEqual({ status: 'indisponivel' });
+  });
+
+  it('não usa nenhum canal de saída (rede, armazenamento, log)', async () => {
+    const beacon = vi.fn();
+    vi.stubGlobal('navigator', { ...navigator, sendBeacon: beacon });
+    const spies = [
+      vi.spyOn(globalThis, 'fetch'),
+      vi.spyOn(XMLHttpRequest.prototype, 'open'),
+      vi.spyOn(XMLHttpRequest.prototype, 'send'),
+      vi.spyOn(Storage.prototype, 'setItem'),
+      ...['log', 'info', 'warn', 'error'].map((m) => vi.spyOn(console, m)),
+    ];
     expect(await submitExemplo({ email: 'teste@exemplo.com' })).toEqual({ status: 'indisponivel' });
-    expect(fetchSpy).not.toHaveBeenCalled();
-    expect(setItemSpy).not.toHaveBeenCalled();
+    spies.forEach((spy) => expect(spy).not.toHaveBeenCalled());
+    expect(beacon).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
   });
 });
 
@@ -90,6 +104,6 @@ describe('getToday', () => {
     setClock(() => new Date('2027-03-01T12:00:00'));
     expect(getToday().getFullYear()).toBe(2027);
     setClock();
-    expect(getToday().getFullYear()).toBeGreaterThanOrEqual(2026);
+    expect(Math.abs(getToday().getTime() - Date.now())).toBeLessThan(1000);
   });
 });

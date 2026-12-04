@@ -4,6 +4,6 @@ import { feriados } from '../data/feriados.js';
 export async function getFeriados(ano) {
   return feriados
     .filter((feriado) => feriado.data.startsWith(`${ano}-`))
-    .map((feriado) => ({ ...feriado }))
+    .map((feriado) => structuredClone(feriado))
     .sort((a, b) => a.data.localeCompare(b.data));
 }
