@@ -34,7 +34,7 @@ Tela 1 com todas as páginas do menu e Tela 2 com login **não funcional** (sem 
 
 **Páginas**
 - **Início (Tela 1):** título "Associação Moradores Bosque da Mata" e breve apresentação do bairro. O agente redige o texto, sem inventar fatos (sem datas, números, nomes ou histórico), e a responsável aprova.
-- **Login (Tela 2):** e-mail, senha e "É morador e ainda não faz parte? cadastre-se", sem autenticar. O link leva ao **cadastro de moradores de exemplo** com: nome, e-mail, telefone, CPF (dígitos verificadores), senha, comprovante de residência (1 arquivo: foto ou PDF, até 5 MB) e "quero ser voluntário". Aviso de privacidade visível: nada é lido, enviado ou guardado. Qualquer outro campo só entra com aprovação da responsável.
+- **Login (Tela 2):** e-mail, senha e "É morador e ainda não faz parte? cadastre-se", sem autenticar. O link leva ao **cadastro de moradores de exemplo** com: nome, e-mail, telefone, CPF (dígitos verificadores), senha, comprovante de residência (1 arquivo: foto ou PDF, até 5 MB) e "quero ser voluntário". Aviso visível de exemplo: nada é lido, enviado ou guardado. Qualquer outro campo só entra com aprovação da responsável.
 - **Quem somos:** texto dizendo que a página é uma iniciativa sem fins lucrativos da Associação dos Moradores para centralizar as atividades do bairro. O agente redige e a responsável aprova.
 - **Calendário:** visão do ano inteiro de 2026 e 2027; abre no ano atual (ou no mais próximo, se a data estiver fora do intervalo), com opção de ver o outro ano. Navegação limitada a 2026–2027. Contém:
   - **Natal do Bosque — 13/12/2026, 10h, na lagoa do Bosque.** Cada família leva uma bebida (água, suco ou refrigerante). Arrecadação de alimentos para doação: levar 1 kg de alimento não perecível.
@@ -47,7 +47,7 @@ Tela 1 com todas as páginas do menu e Tela 2 com login **não funcional** (sem 
 - **Eventos:** somente eventos reais (hoje, só o Natal do Bosque); nenhum evento fictício. Destino dos cliques no calendário.
 - **Fotos:** na Entrega 1, apenas um link **inativo** com o nome do evento (Natal do Bosque) e uma breve explicação de que as fotos estarão disponíveis após o evento. Sem álbuns de exemplo. A busca por evento e a página do álbum ficam para quando houver fotos.
 - **Parceiros:** página dedicada aos parceiros do bairro (exemplos marcados).
-- **Espaço Pet:** adoção e pets perdidos (exemplos fictícios com selo). Cada pet tem uma página com suas fotos, visível a todos; o pet perdido tem o botão **"Achei esse pet"**, que futuramente aciona um aviso na plataforma (na Entrega 1, só um aviso de exemplo, sem envio). Formulário mínimo de registro de pet.
+- **Espaço Pet:** adoção e pets perdidos (exemplos fictícios com selo). Cada pet tem uma página com suas fotos (ilustrações de exemplo), visível a todos; o pet perdido tem o botão **"Achei esse pet"**, que futuramente aciona um aviso na plataforma (na Entrega 1, só um aviso de exemplo, sem envio). Formulário mínimo de registro de pet.
 - **Faça parte:** para moradores que querem ser voluntários do bairro, com formulário de exemplo mínimo (áreas de interesse e disponibilidade).
 - **Serviços do Bosque:** link direto para `https://servicosbosquedamata.netlify.app`.
 
@@ -118,7 +118,7 @@ Agentes não podem ampliar permissões, fazer merge ou deploy, nem instalar depe
 - **Entrega 1: React**, com a mesma base técnica do `servicos-do-bairro`: Vite, React Router, Vitest + Testing Library, ESLint, fontes via `@fontsource` e pré-renderização das páginas (`scripts/prerender.mjs`). Validação de formulários com `zod`; testes de acessibilidade com `axe-core`. Clean Code e boas práticas. Não trocar a base por preferência.
 - **Entrega 2 (roadmap): backend em Python (FastAPI)** no Google Cloud, com banco de dados e domínio próprio. Não criar nada de backend na Entrega 1, mas organizar o front para consumir uma API depois (camada de dados isolada, sem lógica espalhada pelos componentes).
 - Mesmo com a base definida, **cada dependência precisa de autorização** antes de instalar: nome, versão pretendida, mantenedor/origem oficial, documentação oficial, motivo, alternativas nativas, custo, impacto e riscos. Prefira as mesmas versões usadas no `servicos-do-bairro`. Não use bibliotecas de procedência desconhecida.
-- O `.claude/settings.json` veio do projeto Velocikart: `npm install` pede confirmação, `npx` é negado (use scripts do `package.json`, como `npm test` e `npm run lint`) e a rede do sandbox libera só o GitHub e o `registry.npmjs.org`. Na Entrega 2, liberar `pip` e `pypi.org` exige proposta de mudança mínima e aprovação da responsável.
+- O `.claude/settings.json` foi herdado do Velocikart e ajustado em 04/12/2026 (AB-037: `denyRead` específico e push de `feature/*` fora do sandbox): `npm install` pede confirmação, `npx` é negado (use scripts do `package.json`, como `npm test` e `npm run lint`) e a rede do sandbox libera só o GitHub e o `registry.npmjs.org`. Na Entrega 2, liberar `pip` e `pypi.org` exige proposta de mudança mínima e aprovação da responsável.
 
 ## Marca e interface
 
