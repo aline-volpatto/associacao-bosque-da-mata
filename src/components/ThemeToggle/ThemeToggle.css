@@ -17,6 +17,17 @@
   cursor: pointer;
 }
 
+.theme-toggle__icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .theme-toggle:hover {
   background: var(--color-primary-soft);
 }

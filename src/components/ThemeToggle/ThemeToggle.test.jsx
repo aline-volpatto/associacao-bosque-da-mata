@@ -83,7 +83,10 @@ describe('ThemeToggle', () => {
     const button = getToggle();
     expect(button).toHaveAttribute('type', 'button');
     expect(button).toHaveAttribute('aria-pressed', 'false');
-    expect(button.querySelector('[aria-hidden="true"]')).not.toBeNull();
+    const icon = button.querySelector('svg');
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+    expect(icon).toHaveAttribute('focusable', 'false');
+    expect(icon).not.toHaveAttribute('style');
   });
 
   it('sem preferência salva, segue prefers-color-scheme', () => {

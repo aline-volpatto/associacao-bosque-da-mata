@@ -19,7 +19,9 @@ function systemTheme() {
   return prefersDark ? THEMES.dark : THEMES.light;
 }
 
-function initialTheme() {
+// Fora do navegador (pré-renderização em Node) não há document/window: devolve o tema claro, neutro.
+export function initialTheme() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return THEMES.light;
   const applied = document.documentElement.dataset.theme;
   if (isTheme(applied)) return applied;
   const stored = readStoredTheme();
