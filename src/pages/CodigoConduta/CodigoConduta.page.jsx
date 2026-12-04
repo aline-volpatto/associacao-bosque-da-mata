@@ -13,7 +13,7 @@ export default function CodigoConduta({ title, documentTitle }) {
       <h1 tabIndex={-1}>{title}</h1>
       <p>Em breve. O código de conduta da associação será publicado nesta página.</p>
       <p>
-        <Link to="/">Voltar para o início</Link>
+        <Link to="/">Voltar para o Início</Link>
       </p>
     </>
   );

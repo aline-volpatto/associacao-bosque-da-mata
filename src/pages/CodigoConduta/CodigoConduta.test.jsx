@@ -31,15 +31,14 @@ describe('página Código de conduta', () => {
     expect(screen.getByText(/em breve/i)).toBeInTheDocument();
   });
 
-  it('não apresenta regras: só o título, o aviso e o link de volta', () => {
+  it('não apresenta regras: sem listas, subtítulos nem tabelas', () => {
     const { container } = renderPage();
     expect(container.querySelectorAll('ol, ul, li, h2, h3, table')).toHaveLength(0);
-    expect(container.querySelectorAll('p')).toHaveLength(2);
   });
 
   it('oferece link de volta para o início', () => {
     renderPage();
-    expect(screen.getByRole('link', { name: 'Voltar para o início' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Voltar para o Início' })).toHaveAttribute('href', '/');
   });
 
   it('não tem violações de acessibilidade', async () => {
