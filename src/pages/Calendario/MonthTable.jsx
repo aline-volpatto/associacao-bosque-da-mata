@@ -1,6 +1,7 @@
 import { WEEKDAYS, isSameDay } from '../../lib/calendar.js';
 
 // Um mês como tabela: legenda com mês e ano, colunas de domingo a sábado.
+// `today` é null antes de o navegador assumir (pré-renderização): nenhum dia marcado.
 export default function MonthTable({ year, month, name, weeks, today }) {
   return (
     <table className="calendar-month">
@@ -24,7 +25,7 @@ export default function MonthTable({ year, month, name, weeks, today }) {
               <DayCell
                 key={day ?? `vazio-${index}`}
                 day={day}
-                isToday={day !== null && isSameDay(year, month, day, today)}
+                isToday={day !== null && today !== null && isSameDay(year, month, day, today)}
               />
             ))}
           </tr>
@@ -42,7 +43,10 @@ function DayCell({ day, isToday }) {
   return (
     <td className="calendar-month__day calendar-month__day--today" aria-current="date">
       {day}
-      <span className="calendar-month__today-label">hoje</span>
+      {/* O aria-current="date" já anuncia "hoje" aos leitores de tela; o rótulo é só visual. */}
+      <span className="calendar-month__today-label" aria-hidden="true">
+        hoje
+      </span>
     </td>
   );
 }

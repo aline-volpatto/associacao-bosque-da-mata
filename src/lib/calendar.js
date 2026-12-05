@@ -35,9 +35,25 @@ export function clampYear(year) {
   return Math.min(LAST_YEAR, Math.max(FIRST_YEAR, year));
 }
 
-/** Ano em que o calendário abre: o ano de `today`, ou o mais próximo do intervalo. */
+/**
+ * Ano em que o calendário abre: o ano de `today`, ou o mais próximo do intervalo.
+ * Sem data (pré-renderização, antes de o navegador assumir), abre no primeiro ano.
+ */
 export function initialYear(today) {
-  return clampYear(today.getFullYear());
+  return today ? clampYear(today.getFullYear()) : FIRST_YEAR;
+}
+
+/** Data local como texto "AAAA-MM-DD" (valor estável, comparável com ===). */
+export function toDayKey(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+/** Inverso de toDayKey: "AAAA-MM-DD" vira a data local, à meia-noite. */
+export function parseDayKey(key) {
+  const [year, month, day] = key.split('-').map(Number);
+  return new Date(year, month - 1, day);
 }
 
 /** Lê o ?ano= da URL. Devolve o ano só se for exatamente um ano do intervalo; senão, null. */

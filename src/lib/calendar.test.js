@@ -7,7 +7,9 @@ import {
   initialYear,
   isSameDay,
   monthWeeks,
+  parseDayKey,
   parseYearParam,
+  toDayKey,
   yearMonths,
 } from './calendar.js';
 
@@ -107,6 +109,10 @@ describe('ano inicial e intervalo', () => {
     expect(initialYear(new Date(2030, 0, 1))).toBe(2027);
   });
 
+  it('sem data (pré-renderização), abre no primeiro ano', () => {
+    expect(initialYear(null)).toBe(2026);
+  });
+
   it('clampYear limita qualquer ano ao intervalo', () => {
     expect(clampYear(1999)).toBe(2026);
     expect(clampYear(2026)).toBe(2026);
@@ -136,5 +142,13 @@ describe('isSameDay', () => {
     expect(isSameDay(2026, 11, 14, today)).toBe(false);
     expect(isSameDay(2027, 11, 13, today)).toBe(false);
     expect(isSameDay(2026, 10, 13, today)).toBe(false);
+  });
+});
+
+describe('toDayKey e parseDayKey', () => {
+  it('representa o dia local como "AAAA-MM-DD" e volta para a mesma data', () => {
+    const date = new Date(2027, 0, 5, 23, 30);
+    expect(toDayKey(date)).toBe('2027-01-05');
+    expect(isSameDay(2027, 0, 5, parseDayKey('2027-01-05'))).toBe(true);
   });
 });
