@@ -10,6 +10,8 @@ import './Form.css';
  * - `type`: tipo do input ('text', 'email', 'tel', 'password').
  * - `options`: [{ value, label }] quando `as="select"`; `placeholder` vira a opção vazia inicial.
  * Demais props (autoComplete, rows, maxLength, inputMode...) vão direto para o elemento.
+ * Senha: sem `autoComplete` explícito, usa 'current-password' (login). O cadastro passa
+ * `autoComplete="new-password"`.
  */
 export default function FormField({
   id,
@@ -24,12 +26,14 @@ export default function FormField({
   className = '',
   ...controlProps
 }) {
+  const autoComplete = controlProps.autoComplete ?? (type === 'password' ? 'current-password' : undefined);
   const sharedProps = {
     id,
     name: id,
     className: `form-field__control${error ? ' form-field__control--invalid' : ''}`,
     ...fieldAriaProps(id, { hint, error, required }),
     ...controlProps,
+    autoComplete,
   };
 
   return (

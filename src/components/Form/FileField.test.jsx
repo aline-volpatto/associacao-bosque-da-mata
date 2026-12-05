@@ -11,6 +11,9 @@ function makeFile(name, size, type = 'image/jpeg') {
   return new File(['x'.repeat(size)], name, { type, lastModified: 1 });
 }
 
+// O rótulo inclui o botão visual (aria-hidden); o nome acessível continua só "Anexar fotos".
+const getInput = () => screen.getByLabelText(/^Anexar fotos/);
+
 function ControlledFileField(props) {
   const [files, setFiles] = useState([]);
   return <FileField id="fotos" label="Anexar fotos" files={files} onChange={setFiles} hint={HINT} {...props} />;
@@ -20,18 +23,29 @@ describe('FileField', () => {
   it('liga rótulo e dica ao campo de arquivo', () => {
     render(<ControlledFileField accept="image/jpeg,image/png" multiple />);
 
-    const input = screen.getByLabelText('Anexar fotos');
+    const input = getInput();
     expect(input).toHaveAttribute('type', 'file');
     expect(input).toHaveAttribute('accept', 'image/jpeg,image/png');
     expect(input).toHaveAttribute('multiple');
+    expect(input).toHaveAccessibleName('Anexar fotos');
     expect(input).toHaveAccessibleDescription(HINT);
+    expect(input).toHaveClass('sr-only');
+    expect(screen.getByText('Escolher arquivos')).toHaveAttribute('aria-hidden', 'true');
     expect(screen.getByRole('status')).toHaveTextContent('Nenhum arquivo escolhido.');
+  });
+
+  it('o campo escondido continua alcançável pelo teclado', async () => {
+    const user = userEvent.setup();
+    render(<ControlledFileField />);
+
+    await user.tab();
+    expect(getInput()).toHaveFocus();
   });
 
   it('lista nome e tamanho dos arquivos escolhidos, somando novas escolhas sem repetir', async () => {
     const user = userEvent.setup();
     render(<ControlledFileField multiple />);
-    const input = screen.getByLabelText('Anexar fotos');
+    const input = getInput();
 
     await user.upload(input, [makeFile('rua.jpg', 2048), makeFile('poste.png', 512, 'image/png')]);
     await user.upload(input, [makeFile('rua.jpg', 2048)]);
@@ -47,7 +61,7 @@ describe('FileField', () => {
   it('sem `multiple`, uma nova escolha substitui a anterior', async () => {
     const user = userEvent.setup();
     render(<ControlledFileField />);
-    const input = screen.getByLabelText('Anexar fotos');
+    const input = getInput();
 
     await user.upload(input, makeFile('a.jpg', 10));
     await user.upload(input, makeFile('b.jpg', 10));
@@ -59,7 +73,7 @@ describe('FileField', () => {
   it('remove um arquivo pelo teclado e devolve o foco ao campo', async () => {
     const user = userEvent.setup();
     render(<ControlledFileField multiple />);
-    const input = screen.getByLabelText('Anexar fotos');
+    const input = getInput();
     await user.upload(input, [makeFile('rua.jpg', 100), makeFile('poste.jpg', 100)]);
 
     const remove = screen.getByRole('button', { name: 'Remover rua.jpg' });
@@ -77,17 +91,21 @@ describe('FileField', () => {
   it('não lê nem pré-visualiza o conteúdo dos arquivos', async () => {
     const user = userEvent.setup();
     const readSpy = vi.spyOn(FileReader.prototype, 'readAsDataURL');
+    const original = URL.createObjectURL; // o jsdom não implementa: costuma ser undefined
     const urlSpy = vi.fn();
     URL.createObjectURL = urlSpy;
-    render(<ControlledFileField multiple />);
+    try {
+      render(<ControlledFileField multiple />);
+      await user.upload(getInput(), makeFile('rua.jpg', 100));
 
-    await user.upload(screen.getByLabelText('Anexar fotos'), makeFile('rua.jpg', 100));
-
-    expect(readSpy).not.toHaveBeenCalled();
-    expect(urlSpy).not.toHaveBeenCalled();
-    expect(screen.queryByRole('img')).not.toBeInTheDocument();
-    readSpy.mockRestore();
-    delete URL.createObjectURL;
+      expect(readSpy).not.toHaveBeenCalled();
+      expect(urlSpy).not.toHaveBeenCalled();
+      expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    } finally {
+      readSpy.mockRestore();
+      if (original === undefined) delete URL.createObjectURL;
+      else URL.createObjectURL = original;
+    }
   });
 
   it('associa o erro ao campo e não tem violações de acessibilidade, com e sem erro', async () => {
@@ -110,9 +128,9 @@ describe('FileField', () => {
       );
     }
     rerender(<WithError />);
-    await user.upload(screen.getByLabelText('Anexar fotos'), makeFile('rua.jpg', 100));
+    await user.upload(getInput(), makeFile('rua.jpg', 100));
 
-    const input = screen.getByLabelText('Anexar fotos');
+    const input = getInput();
     expect(input).toHaveAttribute('aria-invalid', 'true');
     expect(input).toHaveAccessibleDescription(`${HINT} Erro: Envie no máximo 3 fotos.`);
     await expectNoA11yViolations(container);

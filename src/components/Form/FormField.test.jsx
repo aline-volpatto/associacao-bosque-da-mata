@@ -53,6 +53,20 @@ describe('FormField', () => {
     expect(input).toHaveValue('perto da lagoa');
   });
 
+  it('senha usa current-password por padrão e aceita new-password no cadastro', () => {
+    render(
+      <>
+        <ControlledField id="senha-login" label="Senha" type="password" />
+        <ControlledField id="senha-cadastro" label="Nova senha" type="password" autoComplete="new-password" />
+        <ControlledField id="nome" label="Nome" />
+      </>,
+    );
+
+    expect(screen.getByLabelText('Senha')).toHaveAttribute('autocomplete', 'current-password');
+    expect(screen.getByLabelText('Nova senha')).toHaveAttribute('autocomplete', 'new-password');
+    expect(screen.getByLabelText('Nome')).not.toHaveAttribute('autocomplete');
+  });
+
   it('renderiza área de texto', async () => {
     const user = userEvent.setup();
     render(<ControlledField id="relato" label="Relato" as="textarea" />);

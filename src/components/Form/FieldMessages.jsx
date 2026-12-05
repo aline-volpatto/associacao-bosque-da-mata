@@ -1,11 +1,20 @@
 import { errorId, hintId } from './fieldIds.js';
 
-/** Rótulo com a indicação de obrigatório em texto (não só por cor ou asterisco). */
+/** Texto do rótulo com a indicação de obrigatório em texto (não só por cor ou asterisco). */
+export function LabelText({ required, children }) {
+  return (
+    <>
+      {children}
+      {required && <> <span className="form-field__required">(obrigatório)</span></>}
+    </>
+  );
+}
+
+/** Rótulo visível ligado ao campo. */
 export function FieldLabel({ htmlFor, required, children, className = 'form-field__label' }) {
   return (
     <label htmlFor={htmlFor} className={className}>
-      {children}
-      {required && <> <span className="form-field__required">(obrigatório)</span></>}
+      <LabelText required={required}>{children}</LabelText>
     </label>
   );
 }

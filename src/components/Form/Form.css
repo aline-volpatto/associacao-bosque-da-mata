@@ -27,8 +27,7 @@
   color: var(--color-error);
 }
 
-.form-field__control,
-.form-field__file {
+.form-field__control {
   width: 100%;
   min-height: 44px;
   padding: 0.6rem 0.85rem;
@@ -46,8 +45,7 @@ textarea.form-field__control {
   min-height: 8rem;
 }
 
-.form-field__control:focus-visible,
-.form-field__file:focus-visible {
+.form-field__control:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
   border-color: var(--color-primary);
@@ -79,22 +77,41 @@ textarea.form-field__control {
   cursor: pointer;
 }
 
-/* Arquivos */
-.form-field__file {
-  padding: 0.4rem;
+/* Arquivos: o input nativo fica em .sr-only; o botão visual faz parte do rótulo. */
+.form-field__file-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
   cursor: pointer;
 }
 
-.form-field__file::file-selector-button {
-  min-height: 36px;
-  margin-right: 0.75rem;
-  padding: 0.4rem 0.9rem;
-  font: inherit;
+.form-field__file-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  font-size: 1rem;
   color: var(--color-on-primary);
   background: var(--color-primary);
-  border: 0;
+  border: 2px solid var(--color-primary);
   border-radius: 999px;
-  cursor: pointer;
+}
+
+.form-field__file-label:hover .form-field__file-button {
+  background: var(--color-primary-strong);
+}
+
+.form-field__file-button--invalid {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 2px var(--color-error);
+}
+
+/* O foco está no input escondido: o destaque aparece no botão visual. */
+.form-field--file:has(.form-field__file:focus-visible) .form-field__file-button {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--color-primary-soft);
 }
 
 .form-field__file-count {
@@ -151,6 +168,34 @@ textarea.form-field__control {
   background: var(--color-primary-soft);
 }
 
+/* Grupo de caixas de seleção */
+.form-group {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.form-group__legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.form-group__options {
+  display: flex;
+  flex-direction: column;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.form-group--invalid .form-field__checkbox {
+  outline: 2px solid var(--color-error);
+  outline-offset: 1px;
+}
+
 /* Sumário de erros */
 .error-summary {
   margin-bottom: 1.5rem;
@@ -184,4 +229,10 @@ textarea.form-field__control {
   padding: 0.6rem 0;
   color: var(--color-error);
   text-decoration: underline;
+}
+
+.error-summary__text {
+  display: inline-block;
+  padding: 0.6rem 0;
+  color: var(--color-error);
 }
