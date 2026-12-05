@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import App, { buildPageMap } from './App.jsx';
+import App from './App.jsx';
 import { SITE_TITLE, menuItems, routes } from './routes.js';
 
 const EM_CONSTRUCAO = 'Em construção. Esta página estará disponível em breve.';
@@ -88,61 +88,8 @@ describe('App: rotas', () => {
 describe('App: descoberta de páginas', () => {
   it('mostra a página real do Início, e não o "Em construção"', () => {
     renderAt('/');
-    expect(screen.getByText('Texto provisório')).toBeInTheDocument();
+    expect(screen.getByText(/^Texto provisório/)).toBeInTheDocument();
     expect(screen.queryByText(EM_CONSTRUCAO)).not.toBeInTheDocument();
-  });
-
-  it('mantém o "Em construção" em rota que ainda não tem página', () => {
-    // /espaco-pet/registrar não tem página prevista nesta onda.
-    renderAt('/espaco-pet/registrar');
-    expect(screen.getByRole('heading', { level: 1, name: 'Registrar pet' })).toBeInTheDocument();
-    expect(screen.getByText(EM_CONSTRUCAO)).toBeInTheDocument();
-  });
-});
-
-describe('buildPageMap', () => {
-  const Pagina = () => null;
-  const OutraPagina = () => null;
-  const routePaths = ['/', '/quem-somos'];
-
-  it('mapeia o path de cada página para o seu componente', () => {
-    const pages = buildPageMap(
-      {
-        './pages/Inicio/Inicio.page.jsx': { path: '/', default: Pagina },
-        './pages/QuemSomos/QuemSomos.page.jsx': { path: '/quem-somos', default: OutraPagina },
-      },
-      routePaths,
-    );
-    expect(pages.get('/')).toBe(Pagina);
-    expect(pages.get('/quem-somos')).toBe(OutraPagina);
-    expect(pages.size).toBe(2);
-  });
-
-  it('falha se duas páginas declaram o mesmo path, citando os dois arquivos', () => {
-    expect(() =>
-      buildPageMap(
-        {
-          './pages/A/A.page.jsx': { path: '/', default: Pagina },
-          './pages/B/B.page.jsx': { path: '/', default: OutraPagina },
-        },
-        routePaths,
-      ),
-    ).toThrow('Páginas ./pages/A/A.page.jsx e ./pages/B/B.page.jsx declaram o mesmo path "/".');
-  });
-
-  it('falha se uma página declara um path que não existe em routes.js', () => {
-    expect(() =>
-      buildPageMap({ './pages/A/A.page.jsx': { path: '/inexistente', default: Pagina } }, routePaths),
-    ).toThrow('Página ./pages/A/A.page.jsx: o path "/inexistente" não existe em src/routes.js.');
-  });
-
-  it('falha se a página não exporta path ou componente', () => {
-    expect(() =>
-      buildPageMap({ './pages/A/A.page.jsx': { default: Pagina } }, routePaths),
-    ).toThrow('Página ./pages/A/A.page.jsx: exporte "path" (string) e o componente como default.');
-    expect(() =>
-      buildPageMap({ './pages/A/A.page.jsx': { path: '/' } }, routePaths),
-    ).toThrow('exporte "path" (string) e o componente como default.');
   });
 });
 

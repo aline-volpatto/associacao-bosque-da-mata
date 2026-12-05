@@ -5,10 +5,6 @@
 }
 
 .inicio__provisorio {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
   margin: 0 0 1.25rem;
   color: var(--color-muted);
   font-size: 0.9375rem;
@@ -16,12 +12,14 @@
 
 .inicio__selo {
   display: inline-block;
+  margin-right: 0.25rem;
   padding: 0.125rem 0.625rem;
   border: 1px solid var(--color-primary);
   border-radius: 999px;
   background: var(--color-primary-soft);
   color: var(--color-text);
   font-size: 0.875rem;
+  font-weight: inherit;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }

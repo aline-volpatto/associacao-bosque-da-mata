@@ -30,8 +30,11 @@ describe('Página Início', () => {
 
   it('mostra a apresentação com o selo visível de texto provisório', () => {
     renderInicio();
-    expect(screen.getByText('Texto provisório')).toBeVisible();
-    expect(screen.getByText('A versão definitiva será enviada pela Associação.')).toBeVisible();
+    const selo = screen.getByText('Texto provisório:');
+    expect(selo).toBeVisible();
+    expect(selo.closest('p')).toHaveTextContent(
+      /^Texto provisório: o texto definitivo ainda será definido\.$/,
+    );
     inicio.paragrafos.forEach((paragrafo) => {
       expect(screen.getByText(paragrafo)).toBeInTheDocument();
     });

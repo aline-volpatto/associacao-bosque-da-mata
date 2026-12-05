@@ -1,45 +1,14 @@
 import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout/Layout.jsx';
+import { buildPageMap, pageFor } from './lib/pages.js';
 import NotFound from './pages/NotFound/NotFound.jsx';
-import Placeholder from './pages/Placeholder/Placeholder.jsx';
 import { notFoundRoute, routes } from './routes.js';
 
-// Cada página vive em src/pages/<Nome>/<Nome>.page.jsx e exporta `path` (um path de
-// routes.js) e o componente como default. Rota sem página mostra o Placeholder.
-const pageModules = import.meta.glob('./pages/*/*.page.jsx', { eager: true });
-
-/**
- * Monta o mapa path → componente a partir dos módulos de página.
- * Falha cedo (no carregamento do App, logo no teste e no build) se uma página não
- * exportar `path` e o componente, declarar um path fora de routes.js ou repetir um path.
- */
-// eslint-disable-next-line react-refresh/only-export-components -- função pura exportada só para teste
-export function buildPageMap(modules, routePaths) {
-  const knownPaths = new Set(routePaths);
-  const fileByPath = new Map();
-  const pages = new Map();
-
-  for (const [file, { path, default: Component }] of Object.entries(modules)) {
-    if (typeof path !== 'string' || typeof Component !== 'function') {
-      throw new Error(`Página ${file}: exporte "path" (string) e o componente como default.`);
-    }
-    if (!knownPaths.has(path)) {
-      throw new Error(`Página ${file}: o path "${path}" não existe em src/routes.js.`);
-    }
-    if (fileByPath.has(path)) {
-      throw new Error(
-        `Páginas ${fileByPath.get(path)} e ${file} declaram o mesmo path "${path}".`,
-      );
-    }
-    fileByPath.set(path, file);
-    pages.set(path, Component);
-  }
-
-  return pages;
-}
-
+// Páginas descobertas pela convenção src/pages/<Nome>/<Nome>.page.jsx (ver src/lib/pages.js).
+// Erro de convenção (path repetido ou fora de routes.js) faz o import do App falhar: aparece
+// no teste do App e na pré-renderização, que também importa o App.
 const pages = buildPageMap(
-  pageModules,
+  import.meta.glob('./pages/*/*.page.jsx', { eager: true }),
   routes.map((route) => route.path),
 );
 
@@ -49,7 +18,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         {routes.map(({ path, title, documentTitle }) => {
-          const Page = pages.get(path) ?? Placeholder;
+          const Page = pageFor(pages, path);
           return (
             <Route
               key={path}
