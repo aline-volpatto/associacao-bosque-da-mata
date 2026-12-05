@@ -14,7 +14,7 @@ export function collectErrors(result) {
     const field = issue.path.length > 0 ? String(issue.path[0]) : '_form';
     if (field in errors) continue;
     errors[field] = issue.message;
-    errorList.push({ field, message: issue.message });
+    errorList.push({ field, fieldId: field, message: issue.message });
   }
   return { errors, errorList };
 }
@@ -41,11 +41,18 @@ export function readFieldValue(target, currentValue) {
  *
  * - `values`: valores atuais; `setValue(name, value)` e `handleChange(event)` os atualizam.
  * - `errors`: primeira mensagem por campo; `errorList`: as mesmas mensagens, em ordem,
- *   para o resumo de erros. Os erros só aparecem depois da primeira tentativa de envio
- *   e, a partir daí, acompanham cada alteração.
+ *   como `{ field, fieldId, message }` (`fieldId` = `field`), para o resumo de erros.
+ *   Os erros só aparecem depois da primeira tentativa de envio e, a partir daí,
+ *   acompanham cada alteração.
  * - `handleSubmit(onValid)`: impede o envio nativo, valida com `safeParse` e só chama
  *   `onValid(dadosValidados, event)` se tudo estiver certo. Devolve `true` ou `false`.
- * - `submitCount`: tentativas de envio; os componentes (AB-015) usam para focar o resumo.
+ * - `submitCount`: tentativas de envio.
+ *
+ * Convenções com os componentes de formulário (AB-015):
+ * - o `name` e o `id` de cada campo são iguais à chave do esquema, para que o resumo
+ *   possa apontar o campo com erro (`#${fieldId}`);
+ * - o foco no resumo de erros é responsabilidade do ErrorSummary, que observa `submitCount`;
+ * - o FileField chama `setValue(nome, arquivos)` com a lista de arquivos escolhidos.
  *
  * Nada é enviado nem guardado aqui: o que fazer com os dados é decisão de `onValid`.
  */

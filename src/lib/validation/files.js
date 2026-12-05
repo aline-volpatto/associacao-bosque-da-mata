@@ -54,6 +54,14 @@ function extensionOf(name) {
   return match ? match[1].toLowerCase() : '';
 }
 
+export const FILE_NAME_MAX = 60;
+
+/** Nome do arquivo para mensagens: no máximo 60 caracteres, seguidos de "…" se cortado. */
+export function shortName(name) {
+  const chars = Array.from(String(name));
+  return chars.length > FILE_NAME_MAX ? `${chars.slice(0, FILE_NAME_MAX).join('')}…` : chars.join('');
+}
+
 function formatSize(bytes) {
   return `${Math.round(bytes / MB)} MB`;
 }
@@ -68,14 +76,15 @@ export function fileProblems(file, rules) {
   if (!isFileLike) return ['Arquivo inválido. Escolha o arquivo novamente.'];
 
   const problems = [];
+  const name = shortName(file.name);
   const extensions = rules.types[file.type];
   if (!extensions || !extensions.includes(extensionOf(file.name))) {
-    problems.push(`O arquivo "${file.name}" não é aceito. Envie ${rules.typesText}.`);
+    problems.push(`O arquivo "${name}" não é aceito. Envie ${rules.typesText}.`);
   }
   if (file.size === 0) {
-    problems.push(`O arquivo "${file.name}" está vazio. Escolha outro arquivo.`);
+    problems.push(`O arquivo "${name}" está vazio. Escolha outro arquivo.`);
   } else if (file.size > rules.maxSize) {
-    problems.push(`O arquivo "${file.name}" passa de ${formatSize(rules.maxSize)}. Escolha um arquivo menor.`);
+    problems.push(`O arquivo "${name}" passa de ${formatSize(rules.maxSize)}. Escolha um arquivo menor.`);
   }
   return problems;
 }

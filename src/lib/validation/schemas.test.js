@@ -9,6 +9,10 @@ import {
   petSchema,
 } from './schemas.js';
 import { MB } from './files.js';
+import { maskCpf, syntheticCpf, withWrongCheckDigit } from './test-cpf.js';
+
+// CPF sintético (dígitos verificadores calculados no teste), não pertence a ninguém.
+const CPF = syntheticCpf('123456789');
 
 const photo = (name = 'foto.jpg', type = 'image/jpeg', size = MB) => ({ name, type, size });
 const pdf = { name: 'conta-de-luz.pdf', type: 'application/pdf', size: MB };
@@ -50,7 +54,7 @@ describe('cadastroSchema (D12)', () => {
     nome: 'Maria da Silva',
     email: 'maria@exemplo.com',
     telefone: '(48) 99999-0000',
-    cpf: '529.982.247-25',
+    cpf: maskCpf(CPF),
     senha: 'bosque2026',
     comprovante: [pdf],
     voluntario: true,
@@ -60,7 +64,7 @@ describe('cadastroSchema (D12)', () => {
     const result = cadastroSchema.safeParse(valido);
     expect(result.success).toBe(true);
     expect(result.data.telefone).toBe('48999990000');
-    expect(result.data.cpf).toBe('52998224725');
+    expect(result.data.cpf).toBe(CPF);
     expect(result.data.voluntario).toBe(true);
   });
 
@@ -82,7 +86,7 @@ describe('cadastroSchema (D12)', () => {
   });
 
   it('rejeita CPF com dígitos errados e telefone sem DDD', () => {
-    const errors = errorsOf(cadastroSchema, { ...valido, cpf: '529.982.247-26', telefone: '99999-0000' });
+    const errors = errorsOf(cadastroSchema, { ...valido, cpf: withWrongCheckDigit(CPF), telefone: '99999-0000' });
     expect(errors.cpf).toBe('CPF inválido. Confira os números digitados.');
     expect(errors.telefone).toMatch(/DDD/);
   });
@@ -203,6 +207,17 @@ describe('facaParteSchema (H9)', () => {
       dias: 'Marque pelo menos um dia disponível.',
       turnos: 'Marque pelo menos um turno disponível.',
     });
+  });
+
+  it('rejeita opções repetidas', () => {
+    expect(
+      errorsOf(facaParteSchema, { areas: ['eventos', 'eventos'], dias: ['dias-uteis'], turnos: ['tarde'] }).areas,
+    ).toBe('Marque pelo menos uma área de interesse.');
+  });
+
+  it('rejeita mais itens do que opções existentes', () => {
+    const turnos = ['manha', 'tarde', 'noite', 'manha'];
+    expect(errorsOf(facaParteSchema, { areas: ['outro'], dias: ['dias-uteis'], turnos }).turnos).toBeDefined();
   });
 
   it('rejeita opção fora da lista', () => {

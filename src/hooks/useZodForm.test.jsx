@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { z } from 'zod';
-import { useZodForm } from './useZodForm.js';
+import { collectErrors, useZodForm } from './useZodForm.js';
 import { facaParteSchema, loginSchema, ocorrenciaSchema } from '../lib/validation/schemas.js';
 
 /** Formulário mínimo de teste: mostra erros por campo e o resumo, sem a UI da AB-015. */
@@ -52,6 +52,15 @@ describe('useZodForm', () => {
     const items = screen.getAllByRole('listitem').map((li) => li.textContent);
     expect(items).toEqual(['Preencha o e-mail.', 'Preencha a senha.']);
     expect(screen.getByTestId('tentativas')).toHaveTextContent('1');
+  });
+
+  it('collectErrors devolve field e fieldId iguais à chave do esquema', () => {
+    const { errorList, errors } = collectErrors(loginSchema.safeParse({ email: '', senha: '' }));
+    expect(errorList).toEqual([
+      { field: 'email', fieldId: 'email', message: 'Preencha o e-mail.' },
+      { field: 'senha', fieldId: 'senha', message: 'Preencha a senha.' },
+    ]);
+    expect(errors).toEqual({ email: 'Preencha o e-mail.', senha: 'Preencha a senha.' });
   });
 
   it('depois da tentativa, os erros acompanham a digitação', async () => {

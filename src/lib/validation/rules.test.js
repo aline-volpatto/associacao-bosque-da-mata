@@ -11,6 +11,7 @@ import {
   phoneField,
   requiredText,
 } from './rules.js';
+import { maskCpf, syntheticCpf, withWrongCheckDigit } from './test-cpf.js';
 
 const messageOf = (schema, value) => schema.safeParse(value).error?.issues[0].message;
 
@@ -21,22 +22,29 @@ describe('onlyDigits', () => {
   });
 });
 
+// CPFs sintéticos: gerados no próprio teste a partir de bases arbitrárias, com os
+// dígitos verificadores calculados. Não são documentos de pessoas.
+const CPF_A = syntheticCpf('123456789');
+const CPF_B = syntheticCpf('987654321');
+// Base cuja primeira soma dá resto 10, para cobrir o dígito que vira 0.
+const CPF_RESTO_10 = syntheticCpf('100000001');
+
 describe('isValidCpf (H6)', () => {
   it('aceita CPF válido com e sem máscara', () => {
-    expect(isValidCpf('529.982.247-25')).toBe(true);
-    expect(isValidCpf('52998224725')).toBe(true);
-    expect(isValidCpf('111.444.777-35')).toBe(true);
+    expect(isValidCpf(maskCpf(CPF_A))).toBe(true);
+    expect(isValidCpf(CPF_A)).toBe(true);
+    expect(isValidCpf(maskCpf(CPF_B))).toBe(true);
   });
 
   it('aceita CPF cujo primeiro dígito verificador vem do resto 10 (vira 0)', () => {
-    // 100.000.001: soma 12, (12 × 10) mod 11 = 10, então o primeiro dígito é 0; o segundo dá 8.
-    expect(isValidCpf('100.000.001-08')).toBe(true);
-    expect(isValidCpf('100.000.001-18')).toBe(false);
+    expect(CPF_RESTO_10[9]).toBe('0');
+    expect(isValidCpf(CPF_RESTO_10)).toBe(true);
   });
 
   it('rejeita dígitos verificadores errados', () => {
-    expect(isValidCpf('529.982.247-26')).toBe(false);
-    expect(isValidCpf('529.982.247-15')).toBe(false);
+    expect(isValidCpf(withWrongCheckDigit(CPF_A))).toBe(false);
+    const firstWrong = CPF_A.slice(0, 9) + String((Number(CPF_A[9]) + 1) % 10) + CPF_A[10];
+    expect(isValidCpf(firstWrong)).toBe(false);
   });
 
   it('rejeita sequências repetidas, mesmo com dígitos que "fecham" a conta', () => {
@@ -47,8 +55,8 @@ describe('isValidCpf (H6)', () => {
   });
 
   it('rejeita tamanho errado e vazio', () => {
-    expect(isValidCpf('5299822472')).toBe(false);
-    expect(isValidCpf('529982247250')).toBe(false);
+    expect(isValidCpf(CPF_A.slice(0, 10))).toBe(false);
+    expect(isValidCpf(`${CPF_A}0`)).toBe(false);
     expect(isValidCpf('')).toBe(false);
     expect(isValidCpf(null)).toBe(false);
   });
@@ -56,13 +64,14 @@ describe('isValidCpf (H6)', () => {
 
 describe('cpfField', () => {
   it('devolve só os dígitos quando válido', () => {
-    expect(cpfField.parse(' 529.982.247-25 ')).toBe('52998224725');
+    expect(cpfField.parse(` ${maskCpf(CPF_A)} `)).toBe(CPF_A);
   });
 
   it('dá mensagens diferentes para vazio, tamanho e dígito errado', () => {
     expect(messageOf(cpfField, '')).toBe('Preencha o CPF.');
-    expect(messageOf(cpfField, '123.456')).toMatch(/11 dígitos/);
-    expect(messageOf(cpfField, '529.982.247-26')).toBe('CPF inválido. Confira os números digitados.');
+    expect(messageOf(cpfField, '123.456')).toBe('O CPF precisa ter 11 dígitos, no formato 000.000.000-00.');
+    expect(messageOf(cpfField, '1'.repeat(15))).toMatch(/11 dígitos/);
+    expect(messageOf(cpfField, withWrongCheckDigit(CPF_A))).toBe('CPF inválido. Confira os números digitados.');
     expect(messageOf(cpfField, '000.000.000-00')).toBe('CPF inválido. Confira os números digitados.');
   });
 });
@@ -71,8 +80,8 @@ describe('isValidPhone (H6)', () => {
   it('aceita celular com 11 dígitos e fixo com 10, com ou sem máscara', () => {
     expect(isValidPhone('(48) 99999-0000')).toBe(true);
     expect(isValidPhone('48999990000')).toBe(true);
-    expect(isValidPhone('(48) 3263-0000')).toBe(true);
-    expect(isValidPhone('4832630000')).toBe(true);
+    expect(isValidPhone('(48) 3000-0000')).toBe(true);
+    expect(isValidPhone('4830000000')).toBe(true);
   });
 
   it('rejeita telefone sem DDD ou com DDD inválido', () => {
@@ -83,7 +92,7 @@ describe('isValidPhone (H6)', () => {
 
   it('rejeita celular sem o 9 e fixo começando por número inválido', () => {
     expect(isValidPhone('(48) 89999-0000')).toBe(false);
-    expect(isValidPhone('(48) 9263-0000')).toBe(false);
+    expect(isValidPhone('(48) 9000-0000')).toBe(false);
   });
 
   it('rejeita tamanhos errados', () => {
@@ -95,9 +104,10 @@ describe('isValidPhone (H6)', () => {
 
 describe('phoneField', () => {
   it('devolve só os dígitos e explica o formato quando inválido', () => {
-    expect(phoneField.parse('(48) 3263-0000')).toBe('4832630000');
+    expect(phoneField.parse('(48) 3000-0000')).toBe('4830000000');
     expect(messageOf(phoneField, '')).toBe('Preencha o telefone.');
-    expect(messageOf(phoneField, '1234')).toMatch(/com DDD.*\(48\) 99999-0000/);
+    expect(messageOf(phoneField, '1234')).toMatch(/com DDD e sem o \+55.*\(00\) 00000-0000/);
+    expect(messageOf(phoneField, '9'.repeat(21))).toMatch(/com DDD/);
   });
 });
 

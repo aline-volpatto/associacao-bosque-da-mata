@@ -15,7 +15,7 @@ export function onlyDigits(value) {
 }
 
 /**
- * CPF pelos dígitos verificadores (H6). Aceita "123.456.789-09" ou "12345678909".
+ * CPF pelos dígitos verificadores (H6). Aceita "000.000.000-00" (com máscara) ou só os 11 dígitos.
  * Rejeita tamanho diferente de 11 e sequências repetidas (ex.: 111.111.111-11).
  */
 export function isValidCpf(value) {
@@ -36,7 +36,7 @@ export function isValidCpf(value) {
 
 /**
  * Telefone brasileiro com DDD (H6): fixo com 10 dígitos ou celular com 11 (começando por 9).
- * Aceita máscara: "(48) 3263-0000" ou "(48) 99999-0000".
+ * Aceita máscara: "(00) 0000-0000" ou "(00) 00000-0000".
  */
 export function isValidPhone(value) {
   const digits = onlyDigits(value);
@@ -98,18 +98,25 @@ export const loginPasswordField = z
   .min(1, 'Preencha a senha.')
   .max(PASSWORD_MAX, `A senha pode ter no máximo ${PASSWORD_MAX} caracteres.`);
 
+const PHONE_HINT =
+  'Digite o telefone com DDD e sem o +55: 10 dígitos para fixo ou 11 para celular, no formato (00) 00000-0000.';
+
 export const phoneField = z
   .string({ error: 'Preencha o telefone.' })
   .trim()
   .min(1, 'Preencha o telefone.')
-  .refine(isValidPhone, 'Digite o telefone com DDD: 10 dígitos para fixo ou 11 para celular, ex.: (48) 99999-0000.')
+  .max(20, PHONE_HINT)
+  .refine(isValidPhone, PHONE_HINT)
   .transform(onlyDigits);
+
+const CPF_LENGTH_HINT = 'O CPF precisa ter 11 dígitos, no formato 000.000.000-00.';
 
 export const cpfField = z
   .string({ error: 'Preencha o CPF.' })
   .trim()
   .min(1, 'Preencha o CPF.')
-  .refine((value) => onlyDigits(value).length === 11, 'O CPF precisa ter 11 dígitos, ex.: 123.456.789-09.')
+  .max(14, CPF_LENGTH_HINT)
+  .refine((value) => onlyDigits(value).length === 11, CPF_LENGTH_HINT)
   .refine(isValidCpf, 'CPF inválido. Confira os números digitados.')
   .transform(onlyDigits);
 
@@ -122,9 +129,16 @@ export function choiceField(options, message) {
   return z.enum(values, { error: message });
 }
 
-/** Escolha múltipla entre opções `{ value, label }`, com pelo menos uma marcada. */
+/**
+ * Escolha múltipla entre opções `{ value, label }`: pelo menos uma marcada,
+ * no máximo todas e sem repetição.
+ */
 export function multiChoiceField(options, message) {
-  return z.array(choiceField(options, message), { error: message }).min(1, message);
+  return z
+    .array(choiceField(options, message), { error: message })
+    .min(1, message)
+    .max(options.length, message)
+    .refine((values) => new Set(values).size === values.length, message);
 }
 
 /** Caixa de seleção opcional (ex.: "quero ser voluntário"). */

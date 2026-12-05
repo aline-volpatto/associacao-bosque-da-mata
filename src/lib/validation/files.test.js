@@ -6,6 +6,7 @@ import {
   comprovanteField,
   fileProblems,
   photosField,
+  shortName,
   toFileArray,
 } from './files.js';
 
@@ -62,6 +63,20 @@ describe('fileProblems', () => {
   it('rejeita valor que não parece arquivo', () => {
     expect(fileProblems('foto.jpg', PHOTO_RULES)).toEqual(['Arquivo inválido. Escolha o arquivo novamente.']);
     expect(fileProblems(null, PHOTO_RULES)).toHaveLength(1);
+  });
+});
+
+describe('shortName', () => {
+  it('mantém nomes curtos e corta nomes longos em 60 caracteres com reticências', () => {
+    expect(shortName('foto.jpg')).toBe('foto.jpg');
+    const longo = `${'a'.repeat(100)}.jpg`;
+    expect(shortName(longo)).toBe(`${'a'.repeat(60)}…`);
+  });
+
+  it('é usado nas mensagens de erro de arquivo', () => {
+    const longo = `${'b'.repeat(80)}.gif`;
+    const [message] = fileProblems(fake(longo, 'image/gif'), PHOTO_RULES);
+    expect(message).toBe(`O arquivo "${'b'.repeat(60)}…" não é aceito. Envie JPEG, PNG ou WebP.`);
   });
 });
 
