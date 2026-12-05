@@ -1,7 +1,7 @@
 import './ExampleBadge.css';
 
 /**
- * Selo que marca conteúdo fictício (eventos, fotos, parceiros, pets de exemplo)
+ * Selo que marca conteúdo fictício (parceiros e pets de exemplo)
  * ou texto provisório. O significado está no texto, não só na cor.
  *
  * @param {object} props

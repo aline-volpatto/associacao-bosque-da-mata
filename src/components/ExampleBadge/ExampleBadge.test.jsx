@@ -7,6 +7,7 @@ import ExampleBadge from './ExampleBadge.jsx';
 const read = (path) => readFileSync(resolve(path), 'utf8');
 const baseCss = read('src/styles/base.css');
 const badgeCss = read('src/components/ExampleBadge/ExampleBadge.css');
+const noticeCss = read('src/components/ExampleFormNotice/ExampleFormNotice.css');
 
 const THEMES = {
   claro: ":root,\n[data-theme='claro']",
@@ -19,11 +20,22 @@ function themeTokens(selector) {
   return Object.fromEntries([...block.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]));
 }
 
-// Token usado numa propriedade do .example-badge, ex.: "color: var(--color-primary-strong)".
-function badgeToken(property) {
-  const match = badgeCss.match(new RegExp(`\\n\\s*${property}:\\s*var\\((--[\\w-]+)\\)`));
-  return match[1];
+// Token usado numa propriedade de uma regra, ex.: ".example-badge" → "color: var(--color-primary-strong)".
+function ruleToken(css, selector, property) {
+  const start = css.indexOf(`${selector} {`);
+  const block = css.slice(start, css.indexOf('}', start));
+  return block.match(new RegExp(`\\n\\s*${property}:\\s*var\\((--[\\w-]+)\\)`))[1];
 }
+
+// Caixas com texto que precisam de contraste AA: o selo e a mensagem pós-envio.
+const TEXT_BOXES = [
+  ['selo', badgeCss, '.example-badge'],
+  ['mensagem pós-envio', noticeCss, '.example-submit-status'],
+];
+
+const CASES = TEXT_BOXES.flatMap(([name, css, selector]) =>
+  Object.entries(THEMES).map(([theme, themeSelector]) => [name, theme, css, selector, themeSelector]),
+);
 
 // Contraste WCAG 2.x entre duas cores hexadecimais (#rrggbb).
 function luminance(hex) {
@@ -59,9 +71,12 @@ describe('ExampleBadge', () => {
     await expectNoA11yViolations(container);
   });
 
-  it.each(Object.entries(THEMES))('tem contraste AA (≥ 4,5:1) no tema %s', (_, selector) => {
-    const tokens = themeTokens(selector);
-    const ratio = contrast(tokens[badgeToken('color')], tokens[badgeToken('background')]);
+});
+
+describe('contraste AA (≥ 4,5:1) das caixas de exemplo', () => {
+  it.each(CASES)('%s no tema %s', (_, __, css, selector, themeSelector) => {
+    const tokens = themeTokens(themeSelector);
+    const ratio = contrast(tokens[ruleToken(css, selector, 'color')], tokens[ruleToken(css, selector, 'background')]);
     expect(ratio).toBeGreaterThanOrEqual(4.5);
   });
 });
