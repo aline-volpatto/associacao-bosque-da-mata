@@ -7,6 +7,8 @@ import { MemoryRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { SITE_TITLE, menuItems, routes } from './routes.js';
 
+const EM_CONSTRUCAO = 'Em construção. Esta página estará disponível em breve.';
+
 function renderAt(path) {
   return render(
     <MemoryRouter initialEntries={[path]}>
@@ -80,6 +82,14 @@ describe('App: rotas', () => {
     ).toBeInTheDocument();
     expect(document.title).toBe(`${PAGINA_NAO_ENCONTRADA} · ${SITE_TITLE}`);
     expect(screen.getByRole('link', { name: 'Voltar para o Início' })).toHaveAttribute('href', '/');
+  });
+});
+
+describe('App: descoberta de páginas', () => {
+  it('mostra a página real do Início, e não o "Em construção"', () => {
+    renderAt('/');
+    expect(screen.getByText(/^Texto provisório/)).toBeInTheDocument();
+    expect(screen.queryByText(EM_CONSTRUCAO)).not.toBeInTheDocument();
   });
 });
 
