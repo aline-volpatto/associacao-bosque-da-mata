@@ -61,3 +61,10 @@
     align-items: flex-start;
   }
 }
+
+/* Mesma margem lateral do cabeçalho e do conteúdo no celular. */
+@media (max-width: 40rem) {
+  .footer__inner {
+    padding-inline: 1.25rem;
+  }
+}

@@ -100,7 +100,7 @@
   padding: 0.5rem 0;
   font-family: var(--font-brand);
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1.1em;
   color: var(--color-primary);
   text-align: center;
 }

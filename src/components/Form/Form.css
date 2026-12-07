@@ -215,7 +215,7 @@ textarea.form-field__control {
 
 .error-summary__title {
   margin: 0 0 0.5rem;
-  font-size: 1.15rem;
+  font-size: 1.15em;
 }
 
 .error-summary__list {
