@@ -1,6 +1,7 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
+import App from '../../App.jsx';
 import { SERVICOS_DO_BOSQUE_URL } from '../../routes.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';
 import MenuDrawer from './MenuDrawer.jsx';
@@ -78,6 +79,41 @@ describe('MenuDrawer', () => {
     const dialog = await openMenu(user);
     expect(within(dialog).getByRole('link', { name: 'Calendário' })).toHaveAttribute('aria-current', 'page');
     expect(within(dialog).getByRole('link', { name: 'Quem somos' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('numa subpágina, não marca o item da seção como página atual', async () => {
+    const { user } = renderMenu('/espaco-pet/registrar');
+    const dialog = await openMenu(user);
+    expect(within(dialog).getByRole('link', { name: 'Espaço Pet' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('atualiza o botão quando o navegador fecha o painel por conta própria', async () => {
+    const { user } = renderMenu();
+    const dialog = await openMenu(user);
+    act(() => dialog.close());
+    expect(getOpener()).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('continua aberto quando o item é aberto em outra aba', async () => {
+    const { user } = renderMenu();
+    await openMenu(user);
+    await user.keyboard('{Control>}');
+    await user.click(screen.getByRole('link', { name: 'Fotos' }));
+    await user.keyboard('{/Control}');
+    expect(queryDialog()).toBeInTheDocument();
+  });
+
+  it('no site, ao escolher um item o foco vai para o título da nova página', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter>
+        <App />
+      </MemoryRouter>,
+    );
+    await openMenu(user);
+    await user.click(screen.getByRole('link', { name: 'Fotos' }));
+    expect(queryDialog()).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Fotos' })).toHaveFocus();
   });
 
   it('abre "Serviços do Bosque" em nova aba, com aviso e sem passar referência', async () => {

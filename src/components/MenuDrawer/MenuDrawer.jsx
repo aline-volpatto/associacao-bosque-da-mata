@@ -51,6 +51,12 @@ export default function MenuDrawer() {
     closeMenu();
   }
 
+  // Com Ctrl, Cmd ou Shift o link abre em outra aba ou janela: o menu continua aberto.
+  function handleItemClick(event) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    closeMenu();
+  }
+
   // O <dialog> não tem preenchimento: um clique que o atinge diretamente foi no fundo escurecido.
   function handleClick(event) {
     if (event.target === dialogRef.current) closeMenu();
@@ -97,12 +103,13 @@ export default function MenuDrawer() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={closeMenu}
+                      onClick={handleItemClick}
                     >
                       {item.label} <span className="menu__hint">(abre em nova aba)</span>
                     </a>
                   ) : (
-                    <NavLink className="menu__link" to={item.to} onClick={closeMenu}>
+                    // end: numa subpágina, o item da seção não é a "página atual".
+                    <NavLink className="menu__link" to={item.to} end onClick={handleItemClick}>
                       {item.label}
                     </NavLink>
                   )}
