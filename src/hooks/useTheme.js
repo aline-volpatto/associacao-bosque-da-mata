@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
 // Mesma chave e valores de public/theme-init.js, que aplica o tema antes do React carregar.
 export const THEME_STORAGE_KEY = 'tema';
@@ -28,6 +28,19 @@ export function initialTheme() {
   return isTheme(stored) ? stored : systemTheme();
 }
 
+// Componentes que usam o tema são avisados quando ele muda.
+const listeners = new Set();
+
+function subscribe(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+// No HTML pré-renderizado o tema é sempre o claro (o servidor não conhece a escolha do visitante).
+// Na hidratação o React usa este mesmo valor e só depois troca pelo tema real do navegador,
+// sem diferença entre o HTML do servidor e o do cliente (hydration mismatch).
+const serverTheme = () => THEMES.light;
+
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   try {
@@ -35,15 +48,14 @@ function applyTheme(theme) {
   } catch {
     // Sem localStorage (modo privado, bloqueio): o tema vale só para esta visita.
   }
+  listeners.forEach((listener) => listener());
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState(initialTheme);
+  const theme = useSyncExternalStore(subscribe, initialTheme, serverTheme);
 
   const toggleTheme = useCallback(() => {
-    const next = theme === THEMES.dark ? THEMES.light : THEMES.dark;
-    applyTheme(next);
-    setTheme(next);
+    applyTheme(theme === THEMES.dark ? THEMES.light : THEMES.dark);
   }, [theme]);
 
   return { theme, toggleTheme };

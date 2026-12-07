@@ -1,7 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { render, screen } from '@testing-library/react';
+import { act } from 'react';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ThemeToggle from './ThemeToggle.jsx';
 
@@ -127,6 +130,37 @@ describe('ThemeToggle', () => {
     render(<ThemeToggle />);
     expect(appliedTheme()).toBe('escuro');
     expect(getToggle()).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('hidrata o HTML pré-renderizado sem diferença e depois mostra o tema real', async () => {
+    document.documentElement.dataset.theme = 'escuro';
+
+    // O HTML do servidor sai sempre no tema claro, mesmo que o navegador esteja no escuro.
+    const html = renderToString(<ThemeToggle />);
+    expect(html).toContain('aria-pressed="false"');
+
+    const container = document.createElement('div');
+    container.innerHTML = html;
+    document.body.append(container);
+    const recoverableErrors = [];
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    let root;
+    await act(async () => {
+      root = hydrateRoot(container, <ThemeToggle />, {
+        onRecoverableError: (error) => recoverableErrors.push(error),
+      });
+    });
+
+    expect(recoverableErrors).toEqual([]);
+    expect(consoleError).not.toHaveBeenCalled();
+    expect(within(container).getByRole('button', { name: 'Tema escuro' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    act(() => root.unmount());
+    container.remove();
   });
 
   it('localStorage indisponível não quebra: alterna só nesta visita', async () => {
