@@ -15,6 +15,7 @@ const SENT_MESSAGE =
   'Este formulário é um exemplo e ainda vai entrar em funcionamento. Nenhum dado foi enviado.';
 
 const NOTICE_ID = 'ocorrencia-aviso';
+const SUBMIT_NOTE_ID = 'ocorrencia-aviso-envio';
 
 // Ordem dos campos na tela (a do desenho), usada também no resumo de erros.
 const FIELD_ORDER = ['relato', 'assunto', 'prioridade', 'endereco', 'referencia'];
@@ -60,7 +61,14 @@ export default function Ocorrencias({ title, documentTitle }) {
 
       {/* method="dialog": fora de um <dialog>, o envio nativo não faz nada. Assim, um clique antes
           de o JavaScript carregar não coloca os dados no endereço da página. */}
-      <form method="dialog" noValidate autoComplete="off" aria-describedby={NOTICE_ID} onSubmit={onSubmit}>
+      <form
+        method="dialog"
+        noValidate
+        autoComplete="off"
+        aria-label="Registrar ocorrência"
+        aria-describedby={NOTICE_ID}
+        onSubmit={onSubmit}
+      >
         <ErrorSummary errors={[...errorList].sort(byScreenOrder)} submitCount={submitCount} />
 
         <FormField
@@ -76,7 +84,10 @@ export default function Ocorrencias({ title, documentTitle }) {
         <FormField {...fieldProps('endereco')} label="Endereço da ocorrência" placeholder="Rua ..." required />
         <FormField {...fieldProps('referencia')} label="Referência (opcional)" placeholder="perto do..." />
 
-        <button type="submit" className="ocorrencias__submit">
+        <p id={SUBMIT_NOTE_ID} className="ocorrencias__submit-note">
+          Exemplo: esta ocorrência não será enviada a ninguém.
+        </p>
+        <button type="submit" className="ocorrencias__submit" aria-describedby={SUBMIT_NOTE_ID}>
           ENVIAR
         </button>
         <ExampleSubmitStatus

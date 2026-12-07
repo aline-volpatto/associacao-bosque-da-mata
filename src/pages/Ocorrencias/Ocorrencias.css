@@ -21,6 +21,10 @@
   min-height: 44px;
 }
 
+.ocorrencias__submit-note {
+  margin: 0 0 0.75rem;
+}
+
 .ocorrencias__submit {
   width: 100%;
   min-height: 48px;

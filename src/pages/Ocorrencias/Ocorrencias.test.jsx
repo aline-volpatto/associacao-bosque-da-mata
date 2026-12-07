@@ -74,6 +74,22 @@ describe('Página Ocorrências', () => {
     expect(container.querySelector('form')).toHaveAccessibleDescription(/é um exemplo/);
   });
 
+  it('avisa junto ao botão que a ocorrência não será enviada', () => {
+    renderPage();
+    const text = 'Exemplo: esta ocorrência não será enviada a ninguém.';
+    const note = screen.getByText(text);
+
+    expect(note).toBeVisible();
+    expect(note.nextElementSibling).toBe(submitButton());
+    expect(submitButton()).toHaveAccessibleDescription(text);
+  });
+
+  it('dá nome ao formulário', () => {
+    renderPage();
+
+    expect(screen.getByRole('form', { name: 'Registrar ocorrência' })).toBeInTheDocument();
+  });
+
   it('tem os campos do desenho, as opções de assunto e prioridade e nenhum anexo (AB-032)', () => {
     const { container } = renderPage();
     const options = (name) => within(field(name)).getAllByRole('option').map((option) => option.textContent);
