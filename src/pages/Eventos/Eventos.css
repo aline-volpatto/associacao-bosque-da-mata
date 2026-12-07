@@ -1,0 +1,59 @@
+/* Eventos (AB-030). Só tokens de src/styles/base.css. */
+.eventos {
+  max-width: 65ch;
+}
+
+.evento {
+  margin-bottom: 1.25rem;
+  padding: 1.25rem;
+  scroll-margin-top: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+
+/* O cartão recebe foco por script: o :focus-visible global continua valendo. */
+.evento:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.evento:focus-visible {
+  border-radius: var(--radius);
+}
+
+.evento__titulo {
+  margin: 0 0 0.75rem;
+  font-size: 1.4em;
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+.evento__subtitulo {
+  margin: 1rem 0 0.25rem;
+  font-size: 1.1em;
+}
+
+.evento__dados {
+  margin: 0;
+}
+
+.evento__dados dt {
+  color: var(--color-muted);
+  font-size: 0.875em;
+}
+
+.evento__dados dd {
+  margin: 0 0 0.5rem;
+}
+
+.evento__detalhes {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.evento__fotos {
+  margin: 1rem 0 0;
+  color: var(--color-muted);
+}
