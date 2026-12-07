@@ -1,0 +1,23 @@
+.fotos__lista {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fotos__lista li + li {
+  margin-top: 0.75rem;
+}
+
+/* Link inativo: cor suave e borda tracejada, sem aparência de clicável (vale nos dois temas). */
+.fotos__link {
+  display: block;
+  max-width: 30rem;
+  padding: 1em 1.25em;
+  border: 1px dashed var(--color-input-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 1.15em;
+  overflow-wrap: anywhere;
+  cursor: not-allowed;
+}
