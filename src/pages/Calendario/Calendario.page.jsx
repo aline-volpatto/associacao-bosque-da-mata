@@ -60,11 +60,6 @@ export default function Calendario({ title, documentTitle }) {
         </button>
       </nav>
 
-      <p className="calendar__hint">
-        O calendário mostra os anos de {FIRST_YEAR} e {LAST_YEAR}. O dia de hoje aparece com
-        contorno e a palavra “hoje”.
-      </p>
-
       <div className="calendar__months">
         {yearMonths(year).map(({ month, name, weeks }) => (
           <MonthTable
