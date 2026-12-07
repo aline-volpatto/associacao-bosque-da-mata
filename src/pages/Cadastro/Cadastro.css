@@ -1,0 +1,22 @@
+/* Coluna estreita; em `em` para acompanhar o texto, que cresce em telas grandes. */
+.cadastro {
+  max-width: 32em;
+  margin: 0 auto;
+}
+
+.cadastro__submit {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.cadastro__submit:hover {
+  background: var(--color-primary-strong);
+}
