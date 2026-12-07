@@ -1,14 +1,16 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Link, MemoryRouter } from 'react-router-dom';
 import App from '../../App.jsx';
 import { routes } from '../../routes.js';
-import { getEventos } from '../../services/index.js';
+import * as services from '../../services/index.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';
 import Eventos, { path } from './Eventos.page.jsx';
 import { formatData, formatHora } from './formatEvento.js';
+
+vi.mock('../../services/index.js', { spy: true });
 
 const route = routes.find((item) => item.path === path);
 const NATAL = 'natal-do-bosque-2026';
@@ -22,19 +24,43 @@ function renderPage(url = path) {
 }
 
 const natal = () => screen.getByRole('article', { name: 'Natal do Bosque' });
+const findNatal = () => screen.findByRole('article', { name: 'Natal do Bosque' });
 const afterTimers = () => new Promise((resolve) => setTimeout(resolve, 10));
 
 describe('Página Eventos', () => {
-  it('corresponde à rota /eventos, com h1 e título do documento', () => {
+  afterEach(() => vi.clearAllMocks());
+
+  it('corresponde à rota /eventos, com h1 e título do documento', async () => {
     renderPage();
 
     expect(path).toBe('/eventos');
     expect(screen.getByRole('heading', { level: 1, name: 'Eventos' })).toBeInTheDocument();
     expect(document.title).toBe(route.documentTitle);
+    await findNatal();
   });
 
-  it('mostra o Natal do Bosque com data, hora, local, o que levar e arrecadação', () => {
+  it('avisa que está carregando até os dados chegarem', async () => {
     renderPage();
+
+    expect(screen.getByRole('status')).toHaveTextContent('Carregando eventos…');
+    expect(screen.queryByRole('article')).not.toBeInTheDocument();
+    await findNatal();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('avisa quando os dados não carregam', async () => {
+    vi.mocked(services.getEventos).mockRejectedValueOnce(new Error('falha'));
+    renderPage(`${path}#${NATAL}`);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível carregar os eventos.');
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.queryByRole('article')).not.toBeInTheDocument();
+    expect(document.body).toHaveFocus();
+  });
+
+  it('mostra o Natal do Bosque com data, hora, local, o que levar e arrecadação', async () => {
+    renderPage();
+    await findNatal();
     const evento = within(natal());
 
     expect(evento.getByRole('heading', { level: 2, name: 'Natal do Bosque' })).toBeInTheDocument();
@@ -48,31 +74,34 @@ describe('Página Eventos', () => {
     ]);
   });
 
-  it('avisa que as fotos virão depois, sem link para álbum', () => {
+  it('avisa que as fotos virão depois, sem link para álbum', async () => {
     renderPage();
+    await findNatal();
 
     expect(screen.getByText('As fotos estarão disponíveis após o evento.')).toBeVisible();
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
 
   it('mostra somente os eventos da fonte de dados, cada um com a sua âncora', async () => {
-    const eventos = await getEventos();
+    const eventos = await services.getEventos();
     renderPage();
+    await findNatal();
 
     const cartoes = screen.getAllByRole('article');
     expect(cartoes.map((cartao) => cartao.id)).toEqual(eventos.map((evento) => evento.slug));
     cartoes.forEach((cartao) => expect(cartao).toHaveAttribute('tabindex', '-1'));
   });
 
-  it('o HTML pré-renderizado já traz o evento e a âncora', () => {
+  it('o HTML pré-renderizado sai com o aviso de carregamento, sem o evento', () => {
     const html = renderToString(<MemoryRouter initialEntries={[path]}>{page()}</MemoryRouter>);
 
-    expect(html).toContain(`id="${NATAL}"`);
-    expect(html).toContain('Lagoa do Bosque');
+    expect(html).toContain('Carregando eventos…');
+    expect(html).not.toContain(`id="${NATAL}"`);
   });
 
   it('não tem violações de acessibilidade', async () => {
     const { container } = renderPage();
+    await findNatal();
 
     await expectNoA11yViolations(container);
   });
@@ -80,7 +109,20 @@ describe('Página Eventos', () => {
 
 describe('Eventos: âncora por evento', () => {
   afterEach(() => {
+    vi.clearAllMocks();
     delete Element.prototype.scrollIntoView;
+  });
+
+  it('foca a âncora só quando os dados chegam', async () => {
+    let entregar;
+    const lista = await services.getEventos();
+    vi.mocked(services.getEventos).mockReturnValueOnce(new Promise((resolve) => (entregar = resolve)));
+    renderPage(`${path}#${NATAL}`);
+
+    await afterTimers();
+    expect(document.body).toHaveFocus();
+    await act(async () => entregar(lista));
+    await waitFor(() => expect(natal()).toHaveFocus());
   });
 
   it('leva a tela e o foco ao evento de /eventos#<slug>', async () => {
@@ -96,6 +138,7 @@ describe('Eventos: âncora por evento', () => {
     'não move o foco com o hash "%s"',
     async (hash) => {
       renderPage(`${path}${hash}`);
+      await findNatal();
 
       await afterTimers();
       expect(document.body).toHaveFocus();
@@ -132,6 +175,8 @@ describe('Eventos: âncora por evento', () => {
 
     await user.click(link);
     await waitFor(() => expect(natal()).toHaveFocus());
+    link.focus();
+    expect(natal()).not.toHaveFocus();
     await user.click(link);
     await waitFor(() => expect(natal()).toHaveFocus());
   });
