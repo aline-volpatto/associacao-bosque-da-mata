@@ -33,22 +33,30 @@ Fontes:
 
 ### Observações
 
-- **Anatel:** lista nacional de códigos; a página informa última modificação em 22/06/2023.
+- **Anatel:** a lista designa códigos nacionais (página com última modificação em 22/06/2023). Ela **não comprova que o serviço é atendido em Tijucas**, em especial 199, 198 e 181.
 - **SAMAE:** o endereço não é `.gov.br`. O site se identifica como a autarquia municipal (CNPJ 02.396.675/0001-27). Confirmar que o SAMAE atende o Bosque da Mata.
-- **Celesc:** a fonte é uma notícia de 29/05/2024; confirmar que os canais seguem os mesmos.
+- **Plantão do SAMAE, (48) 3220-0713:** precisa de conferência, pois o prefixo é diferente do atendimento. O site indica plantão para sábados, domingos e feriados; não se sabe o que vale à noite em dia útil.
+- **Celesc:** o endereço também está fora de `.gov.br`, e a fonte é uma notícia de 2024 (29/05/2024). Confirmar que os canais seguem os mesmos.
+
+## A conferir
+
+- **188:** o rótulo registrado é o que a leitura da página da Anatel trouxe ("Linha da Vida - Ministério da Saúde"). Conferir na fonte antes de publicar: o número pode ser o do CVV (apoio emocional).
+- **100, 180 e 181:** estão como emergência; decidir se passam para uma categoria de denúncia e apoio.
 
 ## Pendências (fora do site até a confirmação)
 
-Os números abaixo apareceram apenas em resumos do buscador; nenhuma página oficial com eles pôde ser lida. O portal `tijucas.atende.net` entregou só o título das páginas à ferramenta, e endereços do site antigo redirecionam para ele (dois testados responderam 404). Eles **não** estão nos dados.
+Os serviços abaixo não tiveram número lido em página oficial e **não** estão nos dados. O portal `tijucas.atende.net` entregou só o título das páginas à ferramenta de consulta.
 
-| Serviço | Número citado (não confirmado) | Onde o buscador o atribuiu |
-| --- | --- | --- |
-| Prefeitura de Tijucas (geral) | (48) 3263-8100 | <https://tijucas.atende.net/> |
-| Defesa Civil municipal | (48) 3263-8159 | <https://www.tijucas.sc.gov.br/secretarias/detalhe/defesa-civil-6> |
-| Conselho Tutelar (fixo) | (48) 3263-4782 | aviso e protocolo antigos em tijucas.sc.gov.br |
-
-Também sem número confirmado: plantão do Conselho Tutelar, hospital e unidades de saúde, ouvidoria, guarda ou trânsito, delegacia local e quartel dos Bombeiros em Tijucas.
+| Serviço | Onde procurar |
+| --- | --- |
+| Prefeitura de Tijucas (geral) e ouvidoria | <https://tijucas.atende.net/>, "Contatos Úteis" |
+| Defesa Civil municipal | Portal da Prefeitura |
+| Conselho Tutelar (fixo e plantão) | Portal da Prefeitura |
+| Hospital e unidades de saúde | Portal da Prefeitura, área da Saúde |
+| Guarda ou trânsito | Portal da Prefeitura |
+| Delegacia da Polícia Civil em Tijucas | Site da Polícia Civil de SC |
+| Quartel dos Bombeiros em Tijucas | Site do Corpo de Bombeiros Militar de SC |
 
 Celulares ligados a pessoas nominadas, ou sem confirmação de serem institucionais, foram descartados.
 
-**Como resolver:** a responsável abre <https://tijucas.atende.net/> no navegador, procura "Contatos Úteis" e envia os números publicados (ou confirma por telefone com a Prefeitura).
+**Como resolver:** a responsável consulta os locais acima no navegador e envia os números publicados (ou confirma por telefone com a Prefeitura).
