@@ -14,6 +14,7 @@ Pontos facultativos ficam de fora.
 | F3 | Lei federal 14.759/2023 | https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14759.htm | 04/12/2026 |
 | F4 | Decreto SC 1.374/2026, compilado; cita a Lei estadual 18.531/2022 | https://leis.alesc.sc.gov.br/ato-normativo/53811/compilado | 07/12/2026 |
 | F5 | TJSC, página da comarca de Tijucas (feriados locais) | https://www.tjsc.jus.br/comarcas/tijucas | 07/12/2026 |
+| F6 | Câmara de Vereadores de Tijucas, notícia de 16/01/2026: cita o feriado de 20/01 e a Lei municipal 2.662/2016 | https://www.camaratijucas.sc.gov.br/noticia/dia-de-sao-sebastiao-confira-o-expediente-da-camara-municipal-para-a-proxima-semana-899 | 07/12/2026 |
 
 Fontes de apoio:
 
@@ -21,8 +22,6 @@ Fontes de apoio:
   https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026
 - TJSC, planilha de feriados municipais (arquivo de 2024), consulta em 07/12/2026:
   https://www.tjsc.jus.br/documents/10181/11662/Feriados+locais/c816f00c-66e6-4a40-0c5c-3e4b61a7be41
-- Câmara de Vereadores de Tijucas, notícia de 16/01/2026: cita o feriado de 20/01 e a Lei municipal 2.662/2016. Consulta em 07/12/2026:
-  https://www.camaratijucas.sc.gov.br/noticia/dia-de-sao-sebastiao-confira-o-expediente-da-camara-municipal-para-a-proxima-semana-899
 - Lei federal 9.093/1995 (define feriados civis e religiosos), consulta em 04/12/2026:
   https://www.planalto.gov.br/ccivil_03/leis/l9093.htm
 
@@ -31,11 +30,11 @@ Fontes de apoio:
 | Data | Nome | Esfera | Base legal | Fonte |
 |---|---|---|---|---|
 | 01/01 | Confraternização Universal | nacional | Lei 662/1949 | F1 |
-| 20/01 | Dia de São Sebastião, padroeiro de Tijucas | municipal | Lei municipal 2.662/2016 | F5 |
+| 20/01 | Dia de São Sebastião, padroeiro de Tijucas | municipal | Lei municipal 2.662/2016 (citada pela Câmara; texto não lido) | F5, F6 |
 | 03/04 | Paixão de Cristo | nacional | Decreto SC 1.374/2026 e Portaria MGI 11.460/2025 | F4 |
 | 21/04 | Tiradentes | nacional | Lei 662/1949 | F1 |
 | 01/05 | Dia do Trabalho | nacional | Lei 662/1949 | F1 |
-| 13/06 | Dia do Município de Tijucas | municipal | ver pendência 2 | F5 |
+| 13/06 | Dia do Município de Tijucas | municipal | não identificada (pendência 2) | F5 |
 | 16/08 | Data Magna de SC (transferido de 11/08) | estadual | Lei estadual 18.531/2022 | F4 |
 | 07/09 | Independência do Brasil | nacional | Lei 662/1949 | F1 |
 | 12/10 | Nossa Senhora Aparecida | nacional | Lei 6.802/1980 | F2 |
@@ -49,10 +48,10 @@ Fontes de apoio:
 | Data | Nome | Esfera | Base legal | Fonte |
 |---|---|---|---|---|
 | 01/01 | Confraternização Universal | nacional | Lei 662/1949 | F1 |
-| 20/01 | Dia de São Sebastião, padroeiro de Tijucas | municipal | Lei municipal 2.662/2016 | F5 |
+| 20/01 | Dia de São Sebastião, padroeiro de Tijucas | municipal | Lei municipal 2.662/2016 (citada pela Câmara; texto não lido) | F5, F6 |
 | 21/04 | Tiradentes | nacional | Lei 662/1949 | F1 |
 | 01/05 | Dia do Trabalho | nacional | Lei 662/1949 | F1 |
-| 13/06 | Dia do Município de Tijucas | municipal | ver pendência 2 | F5 |
+| 13/06 | Dia do Município de Tijucas | municipal | não identificada (pendência 2) | F5 |
 | 15/08 | Data Magna de SC (transferido de 11/08) | estadual | Lei estadual 18.531/2022 | F4 |
 | 07/09 | Independência do Brasil | nacional | Lei 662/1949 | F1 |
 | 12/10 | Nossa Senhora Aparecida | nacional | Lei 6.802/1980 | F2 |
@@ -64,9 +63,14 @@ Fontes de apoio:
 A data de 2027 da Data Magna é calculada pela regra da Lei 18.531/2022 (domingo seguinte a 11/08),
 conforme transcrita no decreto de 2026.
 
+Os feriados municipais de 2027 (20/01 e 13/06) são **inferidos como anuais**: este registro não tem
+fonte oficial que liste as datas municipais de 2027.
+
 ## Datas móveis
 
-- **Paixão de Cristo:** 03/04/2026 consta como feriado nacional no decreto estadual e no calendário federal.
+- **Paixão de Cristo:** 03/04/2026 está como "nacional" porque assim consta no Decreto SC 1.374/2026 e no
+  calendário federal de 2026 (visto pela Agência Gov). A Lei 9.093/1995, porém, trata a Sexta-feira da Paixão
+  como feriado religioso declarado por lei municipal; a classificação segue os calendários oficiais.
   26/03/2027 ficou de fora (pendência 1).
 - **Corpus Christi** (04/06/2026): as fontes federal e estadual o tratam como ponto facultativo. Fora.
   Em 2027 cairia em 27/05; fora pelo mesmo critério.
@@ -82,3 +86,4 @@ conforme transcrita no decreto de 2026.
 3. **Calendário do TRE-SC de 2026:** o site recusou o acesso; não foi usado.
 4. **Lei estadual 18.531/2022:** lida apenas pela citação no Decreto 1.374/2026.
 5. **Data Magna:** confirmar se o calendário deve mostrar o domingo transferido (como está) ou o dia 11/08.
+6. **25/11:** o dia não foi pesquisado e não está incluído.

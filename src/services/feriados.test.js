@@ -3,6 +3,18 @@ import { getFeriados } from './feriados.js';
 
 const DOMINIO_OFICIAL = /\.(gov|jus|leg)\.br$/;
 
+// Dias e meses (MM-DD) registrados em docs/fontes/feriados.md.
+const DATAS_ESPERADAS = {
+  2026: [
+    '01-01', '01-20', '04-03', '04-21', '05-01', '06-13', '08-16',
+    '09-07', '10-12', '11-02', '11-15', '11-20', '12-25',
+  ],
+  2027: [
+    '01-01', '01-20', '04-21', '05-01', '06-13', '08-15',
+    '09-07', '10-12', '11-02', '11-15', '11-20', '12-25',
+  ],
+};
+
 describe('dados de feriados', () => {
   it('usam datas existentes no formato AAAA-MM-DD, só de 2026 e 2027', () => {
     for (const { data } of feriados) {
@@ -33,11 +45,9 @@ describe('dados de feriados', () => {
 });
 
 describe('getFeriados', () => {
-  it.each([2026, 2027])('traz os feriados de %i em ordem de data', async (ano) => {
+  it.each([2026, 2027])('traz exatamente os feriados de %i, em ordem de data', async (ano) => {
     const datas = (await getFeriados(ano)).map((feriado) => feriado.data);
-    expect(datas.length).toBeGreaterThan(0);
-    expect(datas.every((data) => data.startsWith(`${ano}-`))).toBe(true);
-    expect(datas).toEqual([...datas].sort());
+    expect(datas).toEqual(DATAS_ESPERADAS[ano].map((diaMes) => `${ano}-${diaMes}`));
   });
 
   it.each([2026, 2027])('tem os feriados fixos de %i nas datas certas', async (ano) => {
@@ -60,7 +70,7 @@ describe('getFeriados', () => {
 
   it('não inclui pontos facultativos (Carnaval e Corpus Christi)', () => {
     const datas = feriados.map((feriado) => feriado.data);
-    for (const facultativo of ['2026-02-16', '2026-02-17', '2026-06-04', '2027-02-09', '2027-05-27']) {
+    for (const facultativo of ['2026-02-16', '2026-02-17', '2026-06-04', '2027-02-08', '2027-02-09', '2027-05-27']) {
       expect(datas).not.toContain(facultativo);
     }
   });

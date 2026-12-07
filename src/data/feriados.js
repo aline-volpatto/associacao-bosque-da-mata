@@ -36,7 +36,7 @@ const feriadosFixos = (ano) => [
 ];
 
 // O feriado de 11 de agosto é transferido por lei para o domingo seguinte.
-const DATA_MAGNA = 'Dia de Santa Catarina (Data Magna, transferido de 11/08)';
+const DATA_MAGNA = 'Data Magna de SC (transferido de 11/08)';
 
 /** @type {Feriado[]} */
 export const feriados = [
