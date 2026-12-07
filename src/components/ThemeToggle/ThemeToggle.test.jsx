@@ -33,7 +33,7 @@ function runThemeInit() {
   runInNewContext(themeInitCode, { window, document, localStorage });
 }
 
-const getToggle = () => screen.getByRole('button', { name: 'Tema escuro' });
+const getToggle = () => screen.getByRole('button', { name: /^Tema (claro|escuro)$/ });
 const appliedTheme = () => document.documentElement.dataset.theme;
 
 beforeEach(() => {
@@ -81,27 +81,38 @@ describe('theme-init.js (antes do React, evita flash)', () => {
 });
 
 describe('ThemeToggle', () => {
-  it('tem nome acessível, estado e ícone decorativo', () => {
+  it('no tema claro oferece o tema escuro, com ícone decorativo', () => {
     render(<ThemeToggle />);
     const button = getToggle();
     expect(button).toHaveAttribute('type', 'button');
-    expect(button).toHaveAttribute('aria-pressed', 'false');
+    expect(button).toHaveAccessibleName('Tema escuro');
+    expect(button).not.toHaveAttribute('aria-pressed');
     const icon = button.querySelector('svg');
     expect(icon).toHaveAttribute('aria-hidden', 'true');
     expect(icon).toHaveAttribute('focusable', 'false');
     expect(icon).not.toHaveAttribute('style');
   });
 
+  it('o ícone acompanha o texto: lua no claro, sol no escuro', async () => {
+    const user = userEvent.setup();
+    render(<ThemeToggle />);
+    // Só o sol tem um <circle>.
+    expect(getToggle().querySelector('circle')).toBeNull();
+
+    await user.click(getToggle());
+    expect(getToggle().querySelector('circle')).not.toBeNull();
+  });
+
   it('sem preferência salva, segue prefers-color-scheme', () => {
     mockSystemPrefersDark(true);
     render(<ThemeToggle />);
-    expect(getToggle()).toHaveAttribute('aria-pressed', 'true');
+    expect(getToggle()).toHaveAccessibleName('Tema claro');
   });
 
   it('respeita o tema já aplicado pelo theme-init.js', () => {
     document.documentElement.dataset.theme = 'escuro';
     render(<ThemeToggle />);
-    expect(getToggle()).toHaveAttribute('aria-pressed', 'true');
+    expect(getToggle()).toHaveAccessibleName('Tema claro');
   });
 
   it('alterna o tema e persiste a escolha', async () => {
@@ -109,12 +120,12 @@ describe('ThemeToggle', () => {
     render(<ThemeToggle />);
 
     await user.click(getToggle());
-    expect(getToggle()).toHaveAttribute('aria-pressed', 'true');
+    expect(getToggle()).toHaveAccessibleName('Tema claro');
     expect(appliedTheme()).toBe('escuro');
     expect(localStorage.getItem('tema')).toBe('escuro');
 
     await user.click(getToggle());
-    expect(getToggle()).toHaveAttribute('aria-pressed', 'false');
+    expect(getToggle()).toHaveAccessibleName('Tema escuro');
     expect(appliedTheme()).toBe('claro');
     expect(localStorage.getItem('tema')).toBe('claro');
   });
@@ -129,7 +140,7 @@ describe('ThemeToggle', () => {
     runThemeInit();
     render(<ThemeToggle />);
     expect(appliedTheme()).toBe('escuro');
-    expect(getToggle()).toHaveAttribute('aria-pressed', 'true');
+    expect(getToggle()).toHaveAccessibleName('Tema claro');
   });
 
   it('hidrata o HTML pré-renderizado sem diferença e depois mostra o tema real', async () => {
@@ -137,7 +148,7 @@ describe('ThemeToggle', () => {
 
     // O HTML do servidor sai sempre no tema claro, mesmo que o navegador esteja no escuro.
     const html = renderToString(<ThemeToggle />);
-    expect(html).toContain('aria-pressed="false"');
+    expect(html).toContain('Tema escuro');
 
     const container = document.createElement('div');
     container.innerHTML = html;
@@ -154,10 +165,7 @@ describe('ThemeToggle', () => {
 
     expect(recoverableErrors).toEqual([]);
     expect(consoleError).not.toHaveBeenCalled();
-    expect(within(container).getByRole('button', { name: 'Tema escuro' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(within(container).getByRole('button')).toHaveAccessibleName('Tema claro');
 
     act(() => root.unmount());
     container.remove();
@@ -169,7 +177,7 @@ describe('ThemeToggle', () => {
     render(<ThemeToggle />);
 
     await user.click(getToggle());
-    expect(getToggle()).toHaveAttribute('aria-pressed', 'true');
+    expect(getToggle()).toHaveAccessibleName('Tema claro');
     expect(appliedTheme()).toBe('escuro');
   });
 });
