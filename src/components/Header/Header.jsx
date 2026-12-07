@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { BrandLogo } from '../BrandLogo/BrandLogo.jsx';
+import MenuDrawer from '../MenuDrawer/MenuDrawer.jsx';
 import ThemeToggle from '../ThemeToggle/ThemeToggle.jsx';
 import './Header.css';
 
@@ -11,8 +12,9 @@ export default function Header() {
   return (
     <header className="header">
       <div className="header__bar">
-        {/* Menu: AB-011 */}
-        <div className="header__menu" />
+        <div className="header__menu">
+          <MenuDrawer />
+        </div>
         <div className="header__actions">
           <NavLink className="header__member-link" to="/area-do-morador">
             Área do morador
