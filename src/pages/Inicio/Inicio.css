@@ -1,6 +1,5 @@
 .inicio__apresentacao {
   max-width: 65ch;
-  font-size: 1.0625rem;
   line-height: 1.6;
 }
 
@@ -22,4 +21,10 @@
   font-weight: inherit;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+@media (max-width: 40rem) {
+  .inicio__apresentacao > :first-child {
+    margin-top: 0;
+  }
 }

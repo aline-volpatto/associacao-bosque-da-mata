@@ -1,9 +1,14 @@
 /* O estilo do .skip-link é global e fica em src/styles/base.css (AB-004). */
 
+/* Largura do miolo (conteúdo e rodapé): os 960 px de sempre, crescendo em telas grandes. */
+:root {
+  --page-max: clamp(60rem, 55vw, 90rem);
+}
+
 .layout__main {
   flex: 1;
   width: 100%;
-  max-width: 960px;
+  max-width: var(--page-max);
   margin: 0 auto;
   padding: 1.25rem 1rem 3rem;
 }
@@ -13,4 +18,23 @@
 .layout__main:focus:not(:focus-visible),
 .layout__main h1:focus:not(:focus-visible) {
   outline: none;
+}
+
+/* O texto acompanha a largura da tela. */
+.layout__main {
+  font-size: clamp(1.0625rem, 0.5rem + 0.55vw, 1.5rem);
+}
+
+/* Celular: espaços regulares e título com linhas mais próximas. */
+@media (max-width: 40rem) {
+  .layout__main {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  .layout__main h1 {
+    margin: 0 0 1.25rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
 }

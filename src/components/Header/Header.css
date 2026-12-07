@@ -1,9 +1,8 @@
 /* Cabeçalho (celular primeiro). Barra superior no mesmo padrão do .topbar da referência. */
 .header {
   width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0.75rem 1rem 0;
+  /* Sem largura máxima: o menu e as ações acompanham as bordas da tela. */
+  padding: 0.75rem clamp(1rem, 2vw, 2rem) 0;
 }
 
 .header__bar {
@@ -58,4 +57,14 @@
   padding: 0.5rem;
   text-align: center;
   text-decoration: none;
+}
+
+@media (max-width: 40rem) {
+  .header {
+    padding: 1rem 1.25rem 0;
+  }
+
+  .header__brand {
+    margin-top: 1.5rem;
+  }
 }
