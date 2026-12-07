@@ -23,3 +23,23 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
+.inicio__apresentacao > :first-child {
+  margin-top: 0;
+}
+
+/* Computador: título à esquerda e apresentação à direita. */
+@media (min-width: 62rem) {
+  .inicio {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .inicio__apresentacao {
+    font-size: 1.1875rem;
+  }
+}

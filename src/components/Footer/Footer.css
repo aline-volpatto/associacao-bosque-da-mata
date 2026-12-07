@@ -5,9 +5,9 @@
 }
 
 .footer__inner {
-  max-width: 960px;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1rem var(--page-gutter);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
