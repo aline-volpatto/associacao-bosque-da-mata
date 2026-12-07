@@ -1,0 +1,47 @@
+/* Coluna estreita; em `em` para acompanhar o texto, que cresce em telas grandes. */
+.login {
+  max-width: 28em;
+  margin: 0 auto;
+}
+
+.login__toggle,
+.login__submit {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.login__toggle {
+  margin: -0.5rem 0 1.5rem;
+  color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.login__toggle:hover {
+  background: var(--color-primary-soft);
+}
+
+.login__submit {
+  display: block;
+  width: 100%;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+}
+
+.login__submit:hover {
+  background: var(--color-primary-strong);
+}
+
+.login__signup {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.login__signup a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.5rem 0;
+}
