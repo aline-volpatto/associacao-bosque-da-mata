@@ -61,9 +61,9 @@ describe('Header', () => {
     expect(screen.getByRole('button', { name: 'Tema escuro' })).toBeInTheDocument();
   });
 
-  it('reserva o lugar do menu sem criar botão falso', () => {
+  it('tem o botão do menu', () => {
     renderAt();
-    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('não tem violações de acessibilidade', async () => {

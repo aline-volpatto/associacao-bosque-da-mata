@@ -12,7 +12,7 @@
   gap: 0.5rem;
 }
 
-/* Lugar reservado para o botão do menu (AB-011): mesmo tamanho mínimo de alvo de toque. */
+/* Botão do menu: mesmo tamanho mínimo de alvo de toque dos demais. */
 .header__menu {
   flex-shrink: 0;
   min-width: 44px;
