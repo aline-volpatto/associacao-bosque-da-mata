@@ -1,5 +1,5 @@
-/* Cópia fiel das regras .brand* de brand/referencia/styles.css (logo do Serviços do Bosque).
-   Não alterar tamanhos, cores, fontes nem proporções. */
+/* Regras .brand* copiadas de brand/referencia/styles.css (logo do Serviços do Bosque).
+   Não alterar tamanhos, cores, fontes nem proporções. A única adição é .brand__association (AB-038). */
 .brand {
   display: inline-flex;
   flex-direction: column;
@@ -13,7 +13,8 @@
   margin-bottom: 1.1rem;
 }
 
-.brand__kicker {
+.brand__kicker,
+.brand__association {
   font-family: var(--font-brand);
   font-size: clamp(0.7rem, 2.2vw, 0.85rem);
   font-weight: 500;
@@ -22,6 +23,16 @@
   color: var(--color-brand-kicker);
   margin-bottom: 0.35rem;
   padding-left: 0.32em; /* compensa o letter-spacing para centralizar */
+}
+
+/* Mesmo estilo de "Parque Residencial"; só o tamanho difere. O tamanho é 0,4 do de .brand__name,
+   para a linha ficar com a largura de "Bosque da Mata" e fechar o logo em bloco. */
+.brand__association {
+  font-size: clamp(0.8rem, 3.2vw, 1.24rem);
+  line-height: 1.2;
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--color-brand-kicker);
 }
 
 .brand__name {

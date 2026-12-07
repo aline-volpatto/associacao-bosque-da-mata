@@ -1,5 +1,6 @@
-// Cópia fiel de brand/referencia/BrandLogo.jsx (logo do Serviços do Bosque): não alterar
-// desenho, cores nem proporções. A única adição é o import do CSS do componente.
+// Cópia de brand/referencia/BrandLogo.jsx (logo do Serviços do Bosque): não alterar desenho,
+// cores nem proporções. Adições: o import do CSS e a linha "Associação de Moradores", que a
+// responsável pediu como parte do logo (AB-038).
 import { useId } from 'react';
 import './BrandLogo.css';
 
@@ -49,7 +50,7 @@ export function TreeMark({ size = 88, className = '' }) {
   );
 }
 
-/** Logo completo: ícone + "Parque Residencial" + "Bosque da Mata" em texto real. */
+/** Logo completo: ícone + "Parque Residencial" + "Bosque da Mata" + "Associação de Moradores". */
 export function BrandLogo() {
   return (
     <span className="brand">
@@ -58,6 +59,7 @@ export function BrandLogo() {
       <span className="brand__name">
         Bosque <span className="brand__small">da</span> Mata
       </span>
+      <span className="brand__association">Associação de Moradores</span>
     </span>
   );
 }
