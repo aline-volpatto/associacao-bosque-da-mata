@@ -19,9 +19,10 @@ export default function ThemeToggle() {
   const isDark = theme === THEMES.dark;
 
   return (
-    <button type="button" className="theme-toggle" aria-pressed={isDark} onClick={toggleTheme}>
-      {isDark ? <MoonIcon /> : <SunIcon />}
-      Tema escuro
+    // Texto e ícone dizem para onde o clique leva. Sem aria-pressed: o nome do botão já muda.
+    <button type="button" className="theme-toggle" onClick={toggleTheme}>
+      {isDark ? <SunIcon /> : <MoonIcon />}
+      {isDark ? 'Tema claro' : 'Tema escuro'}
     </button>
   );
 }
