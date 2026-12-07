@@ -24,6 +24,7 @@ Thumbs.db
 # Dependências e artefatos
 node_modules/
 dist/
+dist-ssr/
 coverage/
 tests/e2e/__output__/
 *.log
