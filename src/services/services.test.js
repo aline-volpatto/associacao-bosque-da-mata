@@ -2,7 +2,6 @@ import { getToday, setClock } from '../lib/date.js';
 import {
   getEvento,
   getEventos,
-  getParceiros,
   getPet,
   getPets,
   submitExemplo,
@@ -51,7 +50,6 @@ describe('eventos', () => {
 
 describe('demais serviços', () => {
   it('respondem com listas (vazias até as issues que trazem os dados)', async () => {
-    expect(await getParceiros()).toEqual([]);
     expect(await getPets()).toEqual([]);
     expect(await getPet('qualquer')).toBeNull();
   });
