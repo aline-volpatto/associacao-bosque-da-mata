@@ -29,7 +29,9 @@ describe('Header', () => {
     );
     expect(within(homeLink).getByText('Mata', { exact: false })).toHaveClass('brand__name');
     expect(within(homeLink).getByText('Parque Residencial')).toHaveClass('brand__kicker');
-    expect(within(homeLink).getByText('Associação de Moradores')).toBeInTheDocument();
+    const association = within(homeLink).getByText('Associação de Moradores');
+    expect(association).toHaveClass('brand__association');
+    expect(association.parentElement).toHaveClass('brand');
     expect(homeLink).not.toHaveTextContent('Lista de produtos e serviços');
 
     const treeMark = homeLink.querySelector('svg.brand__mark');

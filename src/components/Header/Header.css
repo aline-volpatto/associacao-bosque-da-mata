@@ -49,22 +49,13 @@
   text-decoration-thickness: 2px;
 }
 
-/* Logo + "Associação de Moradores", no lugar do título da home da referência (.hero). */
+/* Logo como link para o Início. */
 .header__brand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.25rem; /* mesmo espaçamento do .hero__title da referência */
+  display: block;
   width: fit-content;
   max-width: 100%;
   margin: 0.5rem auto 0;
   padding: 0.5rem;
   text-align: center;
   text-decoration: none;
-}
-
-.header__tagline {
-  font-size: clamp(1.35rem, 4.5vw, 1.75rem);
-  line-height: 1.2;
-  color: var(--color-text);
 }

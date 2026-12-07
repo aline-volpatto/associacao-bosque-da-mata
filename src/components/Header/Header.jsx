@@ -6,7 +6,7 @@ import './Header.css';
 const HOME_LINK_LABEL = 'Parque Residencial Bosque da Mata, Associação de Moradores: página inicial';
 
 // Cabeçalho do desenho (Tela 1): menu à esquerda, logo ao centro, "Área do morador" e tema à direita.
-// Mesmo logo do Serviços do Bosque, com "Associação de Moradores" no lugar de "Lista de produtos e serviços".
+// Mesmo logo do Serviços do Bosque; "Associação de Moradores" faz parte dele.
 export default function Header() {
   return (
     <header className="header">
@@ -24,7 +24,6 @@ export default function Header() {
           o nome acessível repete o texto visível (WCAG 2.5.3) e diz para onde o link leva. */}
       <Link className="header__brand" to="/" aria-label={HOME_LINK_LABEL}>
         <BrandLogo />
-        <span className="header__tagline">Associação de Moradores</span>
       </Link>
     </header>
   );
