@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import Footer from '../Footer/Footer.jsx';
 import './Layout.css';
+import Footer from '../Footer/Footer.jsx';
 
 // Move o foco para o <h1> da nova página a cada navegação (não na primeira carga),
 // para o leitor de tela anunciar a troca de página.
