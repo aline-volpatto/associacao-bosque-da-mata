@@ -3,6 +3,10 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import App from './App.jsx';
 
+// O scripts/prerender.mjs lê as rotas e os pets por este bundle, já resolvidos pelo Vite.
+export { notFoundRoute, routes } from './routes.js';
+export { getPets } from './services/index.js';
+
 // Entrada da pré-renderização (scripts/prerender.mjs): o mesmo App do main.jsx,
 // com StaticRouter no lugar do BrowserRouter, renderizado para HTML em Node.
 export function render(url) {

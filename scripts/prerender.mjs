@@ -2,14 +2,13 @@
 // Uso (no script "build" do package.json, depois dos dois `vite build`):
 //   node scripts/prerender.mjs
 // Lê dist/index.html como modelo, renderiza cada rota com o bundle SSR
-// (dist-ssr/entry-server.js) e grava dist/<rota>/index.html e dist/404.html.
+// (dist-ssr/entry-server.js, que também entrega as rotas e os pets: o Node não lê
+// src/ direto) e grava dist/<rota>/index.html e dist/404.html.
 // No fim, apaga a pasta dist-ssr, que só serve para este passo.
 
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { notFoundRoute, routes } from '../src/routes.js';
-import { getPets } from '../src/services/index.js';
 
 const ROOT_ELEMENT = /<div id="root"><\/div>/;
 const TITLE_ELEMENT = /<title>[\s\S]*?<\/title>/;
@@ -35,20 +34,31 @@ export function pagesToRender(routeList, pets) {
     .filter((route) => !route.dynamic)
     .map(({ path, documentTitle }) => ({ path, documentTitle }));
 
+  const fixedPaths = new Set(fixed.map(({ path }) => path));
   const petRoute = routeList.find((route) => route.dynamic && route.path.endsWith('/:pet'));
   const petPages = petRoute
     ? pets.map(({ slug }) => {
         if (!SAFE_SLUG.test(slug)) throw new Error(`Slug de pet inválido para pré-renderizar: ${JSON.stringify(slug)}`);
-        return { path: petRoute.path.replace(':pet', slug), documentTitle: petRoute.documentTitle };
+        const path = petRoute.path.replace(':pet', slug);
+        // Um pet com slug "registrar" sobrescreveria a página de registro.
+        if (fixedPaths.has(path)) throw new Error(`Slug de pet coincide com uma rota fixa: ${JSON.stringify(slug)}`);
+        return { path, documentTitle: petRoute.documentTitle };
       })
     : [];
 
   return [...fixed, ...petPages];
 }
 
-/** Arquivo de saída da rota: "/" → dist/index.html; "/calendario" → dist/calendario/index.html. */
+/**
+ * Arquivo de saída da rota: "/" → dist/index.html; "/calendario" → dist/calendario/index.html.
+ * Cada trecho do caminho vira nome de pasta, então segue a mesma regra do slug.
+ */
 export function outputFileFor(path, distDir) {
-  return join(distDir, ...path.split('/').filter(Boolean), 'index.html');
+  const segments = path.split('/').filter(Boolean);
+  if (!segments.every((segment) => SAFE_SLUG.test(segment))) {
+    throw new Error(`Rota inválida para pré-renderizar: ${JSON.stringify(path)}`);
+  }
+  return join(distDir, ...segments, 'index.html');
 }
 
 /**
@@ -73,6 +83,8 @@ export function findPageProblems(html) {
   if (/\sstyle=/i.test(html)) problems.push('atributo style embutido');
   if (/<style[\s>]/i.test(html)) problems.push('elemento <style> embutido');
   if (/<script(?![^>]*\ssrc=)[^>]*>/i.test(html)) problems.push('<script> embutido (sem src)');
+  if (/<[^>]*\son[a-z]+\s*=/i.test(html)) problems.push('atributo de evento (on*=) embutido');
+  if (/<[^>]*=\s*["']?\s*javascript:/i.test(html)) problems.push('endereço "javascript:"');
   return problems;
 }
 
@@ -83,16 +95,13 @@ function writePage(file, html) {
   writeFileSync(file, html);
 }
 
-async function loadSsrRender(ssrDir) {
-  const { render } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
-  return render;
-}
+const loadSsrBundle = (ssrDir) => import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 
-/** `loadRender` existe para os testes trocarem o bundle SSR por uma função simples. */
-export async function prerender({ distDir, ssrDir, loadRender = loadSsrRender }) {
+/** `loadBundle` existe para os testes trocarem o bundle SSR. */
+export async function prerender({ distDir, ssrDir, loadBundle = loadSsrBundle }) {
   try {
     const template = readFileSync(join(distDir, 'index.html'), 'utf8');
-    const render = await loadRender(ssrDir);
+    const { render, routes, notFoundRoute, getPets } = await loadBundle(ssrDir);
     const pages = pagesToRender(routes, await getPets());
 
     for (const page of pages) {

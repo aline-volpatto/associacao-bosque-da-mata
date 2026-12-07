@@ -5,8 +5,7 @@ import { act, createElement } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../src/App.jsx';
-import { render } from '../src/entry-server.jsx';
-import { notFoundRoute, routes } from '../src/routes.js';
+import * as entryServer from '../src/entry-server.jsx';
 import {
   escapeHtml,
   findPageProblems,
@@ -15,6 +14,8 @@ import {
   pagesToRender,
   prerender,
 } from './prerender.mjs';
+
+const { render, routes, notFoundRoute } = entryServer;
 
 // Modelo real (o mesmo index.html que o Vite usa para gerar dist/index.html).
 const template = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
@@ -49,7 +50,17 @@ describe('pagesToRender', () => {
   });
 });
 
+describe('slug de pet igual a rota fixa', () => {
+  it('é recusado, para não sobrescrever a página de registro', () => {
+    expect(() => pagesToRender(routes, [{ slug: 'registrar' }])).toThrow(/rota fixa/);
+  });
+});
+
 describe('outputFileFor', () => {
+  it.each(['/../fora', '/a/..', '/Com Maiúscula', '/pagina.html', '/:pet'])('recusa a rota insegura %j', (path) => {
+    expect(() => outputFileFor(path, 'dist')).toThrow(/Rota inválida/);
+  });
+
   it('o Início vai para dist/index.html e as demais para dist/<rota>/index.html', () => {
     expect(outputFileFor('/', 'dist')).toBe(join('dist', 'index.html'));
     expect(outputFileFor('/calendario', 'dist')).toBe(join('dist', 'calendario', 'index.html'));
@@ -100,6 +111,28 @@ describe('findPageProblems', () => {
       'elemento <style> embutido',
       '<script> embutido (sem src)',
     ]);
+  });
+});
+
+describe('findPageProblems: eventos e endereços javascript:', () => {
+  const page = (body) => `<meta name="robots" content="noindex, nofollow" />${body}`;
+
+  it.each([
+    '<img src="/x.png" onerror="alert(1)">',
+    '<body ONLOAD = "x()">',
+  ])('aponta atributo de evento em %s', (body) => {
+    expect(findPageProblems(page(body))).toEqual(['atributo de evento (on*=) embutido']);
+  });
+
+  it.each([
+    '<a href="javascript:alert(1)">x</a>',
+    "<a href=' JavaScript:void(0)'>x</a>",
+  ])('aponta endereço javascript: em %s', (body) => {
+    expect(findPageProblems(page(body))).toEqual(['endereço "javascript:"']);
+  });
+
+  it('não acusa texto comum da página', () => {
+    expect(findPageProblems(page('<p>Aulas de javascript: segunda. Reunião online = sim.</p>'))).toEqual([]);
   });
 });
 
@@ -177,10 +210,10 @@ describe('prerender', () => {
     mkdirSync(ssrDir);
     writeFileSync(join(distDir, 'index.html'), template);
     writeFileSync(join(ssrDir, 'entry-server.js'), '');
-    // Render falso: devolve um h1 com a URL renderizada.
-    const loadRender = async () => (url) => `<h1>${url}</h1>`;
+    // Bundle com render falso (um h1 com a URL) e as rotas e pets de verdade.
+    const loadBundle = async () => ({ ...entryServer, render: (url) => `<h1>${url}</h1>` });
 
-    const total = await prerender({ distDir, ssrDir, loadRender });
+    const total = await prerender({ distDir, ssrDir, loadBundle });
 
     expect(total).toBe(staticPaths.length + 1);
     for (const path of staticPaths) {
