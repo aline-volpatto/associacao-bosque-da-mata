@@ -2,7 +2,6 @@ import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import App from '../../App.jsx';
-import { SERVICOS_DO_BOSQUE_URL } from '../../routes.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';
 import MenuDrawer from './MenuDrawer.jsx';
 
@@ -70,7 +69,7 @@ describe('MenuDrawer', () => {
       'Parceiros',
       'Espaço Pet',
       'Faça parte',
-      'Serviços do Bosque (abre em nova aba)',
+      'Serviços do Bosque',
     ]);
   });
 
@@ -116,13 +115,12 @@ describe('MenuDrawer', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Fotos' })).toHaveFocus();
   });
 
-  it('abre "Serviços do Bosque" em nova aba, com aviso e sem passar referência', async () => {
+  it('abre "Serviços do Bosque" dentro do site, sem nova aba', async () => {
     const { user } = renderMenu();
     const dialog = await openMenu(user);
-    const link = within(dialog).getByRole('link', { name: 'Serviços do Bosque (abre em nova aba)' });
-    expect(link).toHaveAttribute('href', SERVICOS_DO_BOSQUE_URL);
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    const link = within(dialog).getByRole('link', { name: 'Serviços do Bosque' });
+    expect(link).toHaveAttribute('href', '/servicos-do-bosque');
+    expect(link).not.toHaveAttribute('target');
   });
 
   it('abre pelo teclado e fecha com Esc, devolvendo o foco ao botão', async () => {

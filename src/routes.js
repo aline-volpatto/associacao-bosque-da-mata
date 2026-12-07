@@ -7,8 +7,6 @@
 
 export const SITE_TITLE = 'Associação de Moradores · Bosque da Mata';
 
-export const SERVICOS_DO_BOSQUE_URL = 'https://servicosbosquedamata.netlify.app';
-
 export function documentTitleFor(title) {
   return `${title} · ${SITE_TITLE}`;
 }
@@ -36,14 +34,12 @@ export const routes = [
   route('/espaco-pet/registrar', 'Registrar pet'),
   route('/espaco-pet/:pet', 'Pet', { dynamic: true }),
   route('/faca-parte', 'Faça parte', MENU),
+  route('/servicos-do-bosque', 'Serviços do Bosque', MENU),
 ];
 
 export const notFoundRoute = route('*', 'Página não encontrada');
 
-// Itens do menu na ordem do desenho. "Serviços do Bosque" é link externo, não rota.
-export const menuItems = [
-  ...routes
-    .filter((item) => item.inMenu)
-    .map(({ path, title }) => ({ label: title, to: path, external: false })),
-  { label: 'Serviços do Bosque', href: SERVICOS_DO_BOSQUE_URL, external: true },
-];
+// Itens do menu na ordem do desenho.
+export const menuItems = routes
+  .filter((item) => item.inMenu)
+  .map(({ path, title }) => ({ label: title, to: path, external: false }));
