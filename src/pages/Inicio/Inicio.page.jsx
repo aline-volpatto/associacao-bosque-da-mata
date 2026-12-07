@@ -9,7 +9,7 @@ export default function Inicio({ title, documentTitle }) {
   usePageTitle(documentTitle);
 
   return (
-    <div className="inicio">
+    <>
       <h1 tabIndex={-1}>{title}</h1>
       <div className="inicio__apresentacao">
         {inicio.provisorio && <TextoProvisorio />}
@@ -17,6 +17,6 @@ export default function Inicio({ title, documentTitle }) {
           <p key={paragrafo}>{paragrafo}</p>
         ))}
       </div>
-    </div>
+    </>
   );
 }
