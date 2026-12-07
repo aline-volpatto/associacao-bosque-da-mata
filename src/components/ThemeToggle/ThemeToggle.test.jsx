@@ -93,6 +93,16 @@ describe('ThemeToggle', () => {
     expect(icon).not.toHaveAttribute('style');
   });
 
+  it('o ícone acompanha o texto: lua no claro, sol no escuro', async () => {
+    const user = userEvent.setup();
+    render(<ThemeToggle />);
+    // Só o sol tem um <circle>.
+    expect(getToggle().querySelector('circle')).toBeNull();
+
+    await user.click(getToggle());
+    expect(getToggle().querySelector('circle')).not.toBeNull();
+  });
+
   it('sem preferência salva, segue prefers-color-scheme', () => {
     mockSystemPrefersDark(true);
     render(<ThemeToggle />);
