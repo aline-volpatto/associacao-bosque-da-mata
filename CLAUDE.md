@@ -49,7 +49,7 @@ Tela 1 com todas as páginas do menu e Tela 2 com login **não funcional** (sem 
 - **Parceiros:** página dedicada aos parceiros do bairro (exemplos marcados).
 - **Espaço Pet:** adoção e pets perdidos (exemplos fictícios com selo). Cada pet tem uma página com suas fotos (ilustrações de exemplo), visível a todos; o pet perdido tem o botão **"Achei esse pet"**, que futuramente aciona um aviso na plataforma (na Entrega 1, só um aviso de exemplo, sem envio). Formulário mínimo de registro de pet.
 - **Faça parte:** para moradores que querem ser voluntários do bairro, com formulário de exemplo mínimo (áreas de interesse e disponibilidade).
-- **Serviços do Bosque:** link direto para `https://servicosbosquedamata.netlify.app`.
+- **Serviços do Bosque:** a lista de prestadores existe dentro da plataforma, com busca, categorias e página de cada profissional (AB-041 a AB-044, decisão da responsável em 07/12/2026, que confirmou a autorização dos prestadores). Até a AB-042, o menu leva a `https://servicosbosquedamata.netlify.app`, que continua no ar: um cadastro novo ou alterado precisa entrar nos dois.
 
 **Pesquisa externa autorizada (04/12/2026):** somente para os telefones úteis de Tijucas/SC e os feriados nacionais, estaduais de SC e municipais de Tijucas de 2026 e 2027, preferindo fontes oficiais (gov.br, sc.gov.br, site da Prefeitura de Tijucas). Usar WebSearch/WebFetch com aprovação a cada uso, como o `settings.json` já exige; sem ampliar a allowlist do sandbox para isso.
 

@@ -1,0 +1,816 @@
+[
+  {
+    "id": "1",
+    "nome": "Adriana",
+    "categorias": ["Psicopedagogia"],
+    "telefones": ["(51) 9 9744-6380"]
+  },
+  {
+    "id": "2",
+    "nome": "Ale de Liz",
+    "categorias": ["Fotografia"],
+    "telefones": ["(48) 9 9176-8638"]
+  },
+  {
+    "id": "3",
+    "nome": "Alex",
+    "categorias": ["Lavagem Automotiva", "Polimento Automotivo"],
+    "telefones": ["(42) 9 9962-0233"]
+  },
+  {
+    "id": "4",
+    "nome": "Alpha Soluções Renováveis",
+    "categorias": ["Energia Solar"],
+    "telefones": ["(48) 9 9865-4057"]
+  },
+  {
+    "id": "5",
+    "nome": "Amanda Torres",
+    "categorias": ["Negócios Imobiliários"],
+    "telefones": ["(48) 9 9664-2659"]
+  },
+  {
+    "id": "6",
+    "nome": "Ana Caroline Libioda",
+    "categorias": ["Nutricionista"],
+    "telefones": ["(47) 9 9760-2109"]
+  },
+  {
+    "id": "7",
+    "nome": "Anama Arquitetura",
+    "categorias": ["Arquitetura"],
+    "telefones": ["(47) 9 9779-1901"]
+  },
+  {
+    "id": "8",
+    "nome": "Angelica",
+    "categorias": ["Nutricionista"],
+    "telefones": ["(47) 9 8409-4105"]
+  },
+  {
+    "id": "9",
+    "nome": "Antônio",
+    "categorias": ["Pintura Predial"],
+    "telefones": ["(48) 9 8829-8376"]
+  },
+  {
+    "id": "10",
+    "nome": "Aroma Lavanderia",
+    "categorias": ["Lavanderia"],
+    "telefones": ["(48) 3263-0914"]
+  },
+  {
+    "id": "11",
+    "nome": "Aroma Locações",
+    "categorias": ["Locação de Mesas"],
+    "telefones": ["(48) 9 9994-1556"]
+  },
+  {
+    "id": "12",
+    "nome": "Authentic Hamburgueria",
+    "categorias": ["Alimentação"],
+    "telefones": ["(48) 9 9682-6441"],
+    "palavrasChave": ["hambúrguer", "lanche"]
+  },
+  {
+    "id": "13",
+    "nome": "Beatriz",
+    "categorias": ["Faxina"],
+    "telefones": ["(47) 9 9759-7710"]
+  },
+  {
+    "id": "14",
+    "nome": "Beto",
+    "categorias": ["Motorista / Uber"],
+    "telefones": ["(48) 9 9155-5348"],
+    "descricao": "Motorista particular"
+  },
+  {
+    "id": "15",
+    "nome": "Bru Vieira",
+    "categorias": ["Manicure"],
+    "telefones": ["(47) 9 9952-3450"]
+  },
+  {
+    "id": "16",
+    "nome": "Bruna Carla",
+    "categorias": ["Fotografia"],
+    "telefones": ["(48) 9 9101-4479"]
+  },
+  {
+    "id": "17",
+    "nome": "Bruna Sales",
+    "categorias": ["Cantor(a)"],
+    "telefones": ["(48) 9 9664-2291"],
+    "descricao": "MPB e samba"
+  },
+  {
+    "id": "18",
+    "nome": "Bruna Santos",
+    "categorias": ["Marketing Digital"],
+    "telefones": ["(47) 9 9630-6547"]
+  },
+  {
+    "id": "19",
+    "nome": "Bruno Rosa - André",
+    "categorias": ["Negócios Imobiliários"],
+    "telefones": ["(48) 9 9638-4507"]
+  },
+  {
+    "id": "20",
+    "nome": "Bruno Rosa - Bruno",
+    "categorias": ["Negócios Imobiliários"],
+    "telefones": ["(48) 9 9176-8889"]
+  },
+  {
+    "id": "21",
+    "nome": "Cabelos do Brasil",
+    "categorias": ["Cabeleireira"],
+    "telefones": ["(48) 9 9159-7421"]
+  },
+  {
+    "id": "22",
+    "nome": "Carlos Eduardo",
+    "categorias": ["Personal Trainer"],
+    "telefones": ["(51) 9 9802-7136"]
+  },
+  {
+    "id": "23",
+    "nome": "Casa di Vovó",
+    "categorias": ["Bolos e Doces"],
+    "telefones": ["(47) 9 9604-2694"]
+  },
+  {
+    "id": "24",
+    "nome": "Clube do Construtor",
+    "categorias": ["Ferramentas e Casa"],
+    "telefones": ["(41) 9 9999-7230"]
+  },
+  {
+    "id": "25",
+    "nome": "Condensar",
+    "categorias": ["Ar Condicionado"],
+    "telefones": ["(47) 9 9287-0656"]
+  },
+  {
+    "id": "26",
+    "nome": "Cookies do Niko",
+    "categorias": ["Bolos e Doces"],
+    "telefones": ["(71) 98785-2897"],
+    "palavrasChave": ["cookie", "biscoito"]
+  },
+  {
+    "id": "27",
+    "nome": "Cristiane Dalla Nora",
+    "categorias": ["Terapeuta"],
+    "telefones": ["(47) 9 9238-1084"]
+  },
+  {
+    "id": "28",
+    "nome": "Croc Prime Salgados",
+    "categorias": ["Alimentação"],
+    "telefones": ["(48) 9 9141-9521"],
+    "palavrasChave": ["salgado", "coxinha", "festa"]
+  },
+  {
+    "id": "29",
+    "nome": "CS Placas Eletrônicas",
+    "categorias": ["Eletroeletrônica"],
+    "telefones": ["(47) 9 9649-1894"]
+  },
+  {
+    "id": "30",
+    "nome": "Dagoberto Bertussi",
+    "categorias": ["Elétrica / Eletricista"],
+    "telefones": ["(47) 9 9136-4589"]
+  },
+  {
+    "id": "31",
+    "nome": "DeA Instalações",
+    "categorias": ["Câmeras e Alarmes", "Portão e Cerca Elétrica"],
+    "telefones": ["(48) 9 9911-9750"]
+  },
+  {
+    "id": "32",
+    "nome": "Dimorare - Luciene",
+    "categorias": ["Negócios Imobiliários"],
+    "telefones": ["(48) 9 9993-0123"]
+  },
+  {
+    "id": "33",
+    "nome": "Dirlei",
+    "categorias": ["Serralheria"],
+    "telefones": ["(49) 9 9911-9686"]
+  },
+  {
+    "id": "34",
+    "nome": "Dolly",
+    "categorias": ["Revendedores"],
+    "telefones": ["(47) 9 9193-5142"],
+    "descricao": "Natura, Boticário e Eudora"
+  },
+  {
+    "id": "35",
+    "nome": "Double Arquitetura - Débora",
+    "categorias": ["Arquitetura"],
+    "telefones": ["(47) 9 8910-2291"]
+  },
+  {
+    "id": "36",
+    "nome": "Douglas",
+    "categorias": ["Fisioterapia"],
+    "telefones": ["(48) 9 8494-8417"]
+  },
+  {
+    "id": "37",
+    "nome": "Eletricsc.com",
+    "categorias": ["Elétrica / Eletricista"],
+    "telefones": ["(48) 9 9902-9840"]
+  },
+  {
+    "id": "38",
+    "nome": "Eli Piton Tattoo",
+    "categorias": ["Tatuagem"],
+    "telefones": ["(47) 9 9919-3305"]
+  },
+  {
+    "id": "39",
+    "nome": "Energizar",
+    "categorias": ["Elétrica / Eletricista"],
+    "telefones": ["(48) 9 9112-5543"]
+  },
+  {
+    "id": "40",
+    "nome": "Fe Felcker",
+    "categorias": ["Coloração Pessoal", "Terapeuta"],
+    "telefones": ["(55) 9 9949-1939"]
+  },
+  {
+    "id": "41",
+    "nome": "Fernando",
+    "categorias": ["Engenharia Civil"],
+    "telefones": ["(47) 9 9288-3443"]
+  },
+  {
+    "id": "42",
+    "nome": "Fernando",
+    "categorias": ["Mecânica Automotiva"],
+    "telefones": ["(48) 9 9188-7279"]
+  },
+  {
+    "id": "43",
+    "nome": "Filipe Campos",
+    "categorias": ["Personal Trainer"],
+    "telefones": ["(43) 9 9161-6212"]
+  },
+  {
+    "id": "44",
+    "nome": "Flor em Casa Tijucas",
+    "categorias": ["Cestas de Café"],
+    "telefones": ["(48) 9 9857-7137"],
+    "palavrasChave": ["flores", "floricultura"]
+  },
+  {
+    "id": "45",
+    "nome": "Fofuras da Day",
+    "categorias": ["Artesanato"],
+    "telefones": ["(51) 9 8404-0885"]
+  },
+  {
+    "id": "46",
+    "nome": "Franzen",
+    "categorias": ["Vidros e Esquadrias"],
+    "telefones": ["(48) 9 9961-7506", "(48) 9 9616-1012"]
+  },
+  {
+    "id": "47",
+    "nome": "Fulano & Fulana Lanches",
+    "categorias": ["Alimentação"],
+    "telefones": ["(48) 9 9209-0692"],
+    "palavrasChave": ["lanche", "xis", "hambúrguer"]
+  },
+  {
+    "id": "48",
+    "nome": "Fábio Vinholi",
+    "categorias": ["Higienização de Estofados"],
+    "telefones": ["(47) 9 9994-9434"]
+  },
+  {
+    "id": "49",
+    "nome": "Fátima Modas",
+    "categorias": ["Roupas e Vestuário"],
+    "telefones": ["(48) 9 9934-4564"]
+  },
+  {
+    "id": "50",
+    "nome": "Giane",
+    "categorias": ["Revendedores"],
+    "telefones": ["(48) 9 9212-5372"],
+    "descricao": "dōTERRA"
+  },
+  {
+    "id": "51",
+    "nome": "Gislene C. de Melo",
+    "categorias": ["Fisioterapia"],
+    "telefones": ["(47) 9 9646-9398"]
+  },
+  {
+    "id": "52",
+    "nome": "Glents Conveniência",
+    "categorias": ["Conveniência"],
+    "telefones": ["(48) 9 9958-3866"]
+  },
+  {
+    "id": "53",
+    "nome": "Guilherme Nyland",
+    "categorias": ["Investimentos"],
+    "telefones": ["(47) 9 8866-2805"],
+    "descricao": "XP Investimentos"
+  },
+  {
+    "id": "54",
+    "nome": "Hartmann Confeitaria",
+    "categorias": ["Bolos e Doces"],
+    "telefones": ["(51) 9 9929-1385"],
+    "palavrasChave": ["confeitaria", "torta"]
+  },
+  {
+    "id": "55",
+    "nome": "Heiv Car",
+    "categorias": ["Auto Elétrica"],
+    "telefones": ["(48) 9 9200-5086"]
+  },
+  {
+    "id": "56",
+    "nome": "Hildara",
+    "categorias": ["Motorista / Uber"],
+    "telefones": ["(55) 9 9947-6136"],
+    "descricao": "Motorista particular"
+  },
+  {
+    "id": "57",
+    "nome": "Impersol - Construção",
+    "categorias": ["Impermeabilização"],
+    "telefones": ["(48) 9 9811-9576"]
+  },
+  {
+    "id": "58",
+    "nome": "Ivolmar Pinturas",
+    "categorias": ["Pintura Predial"],
+    "telefones": ["(47) 9 9967-6096"]
+  },
+  {
+    "id": "59",
+    "nome": "J Santos Elétrica e Hidráulica",
+    "categorias": ["Elétrica / Eletricista"],
+    "telefones": ["(48) 9 9848-6801"],
+    "palavrasChave": ["encanador", "hidráulica", "vazamento", "cano"]
+  },
+  {
+    "id": "60",
+    "nome": "JC Topografia",
+    "categorias": ["Topografia"],
+    "telefones": ["(47) 9 8413-4923"]
+  },
+  {
+    "id": "61",
+    "nome": "Jean Michel",
+    "categorias": ["Motorista / Uber"],
+    "telefones": ["(51) 9 9617-6968"],
+    "descricao": "Uber"
+  },
+  {
+    "id": "62",
+    "nome": "Juliane Benetti Landim",
+    "categorias": ["Psicologia"],
+    "telefones": ["(48) 9 9618-0019"]
+  },
+  {
+    "id": "63",
+    "nome": "JV Car",
+    "categorias": ["Mecânica Automotiva"],
+    "telefones": ["(48) 9 9813-8911"]
+  },
+  {
+    "id": "64",
+    "nome": "Júlia Karnal",
+    "categorias": ["Assessoria Contábil"],
+    "telefones": ["(54) 9 9909-1332"]
+  },
+  {
+    "id": "65",
+    "nome": "Karla",
+    "categorias": ["Produtos Coloniais"],
+    "telefones": ["(48) 9 8800-6773"]
+  },
+  {
+    "id": "66",
+    "nome": "Kuester Transportes",
+    "categorias": ["Motorista / Uber"],
+    "telefones": ["(47) 9 8881-0400"]
+  },
+  {
+    "id": "67",
+    "nome": "Lucas Illana",
+    "categorias": ["Negócios Imobiliários"],
+    "telefones": ["(48) 9 9610-8354"]
+  },
+  {
+    "id": "68",
+    "nome": "Luciana Soares",
+    "categorias": ["Fisioterapia"],
+    "telefones": ["(48) 9 8838-3427"]
+  },
+  {
+    "id": "69",
+    "nome": "Luciane Leduc",
+    "categorias": ["Agronomia"],
+    "telefones": ["(45) 9 9916-6606"]
+  },
+  {
+    "id": "70",
+    "nome": "Luiz",
+    "categorias": ["Frete"],
+    "telefones": ["(47) 9 8459-3251"]
+  },
+  {
+    "id": "71",
+    "nome": "Luiz Pinheiro",
+    "categorias": ["Informática"],
+    "telefones": ["(47) 9 8870-1037"]
+  },
+  {
+    "id": "72",
+    "nome": "M.A Calhas",
+    "categorias": ["Calhas"],
+    "telefones": ["(47) 9 9938-3460"]
+  },
+  {
+    "id": "73",
+    "nome": "Magnífica - Caroline",
+    "categorias": ["Cílios e Sobrancelhas", "Limpeza de Pele"],
+    "telefones": ["(41) 9 9599-3460"]
+  },
+  {
+    "id": "74",
+    "nome": "Mais Q Popular",
+    "categorias": ["Farmácia"],
+    "telefones": ["(48) 9 9126-6532"]
+  },
+  {
+    "id": "75",
+    "nome": "Mannrich Pinturas",
+    "categorias": ["Pintura Predial"],
+    "telefones": ["(48) 9 8851-6991"]
+  },
+  {
+    "id": "76",
+    "nome": "Marcenaria Bosque da Mata",
+    "categorias": ["Marcenaria"],
+    "telefones": ["(47) 9239-5256"]
+  },
+  {
+    "id": "77",
+    "nome": "Marcenaria Joelmir",
+    "categorias": ["Marcenaria"],
+    "telefones": ["(48) 9 9633-9190"]
+  },
+  {
+    "id": "78",
+    "nome": "Marcos",
+    "categorias": ["Pedreiro"],
+    "telefones": ["(47) 9 9179-7324"]
+  },
+  {
+    "id": "79",
+    "nome": "Mariana Moroz",
+    "categorias": ["Arquitetura"],
+    "telefones": ["(47) 9 9997-0777"]
+  },
+  {
+    "id": "80",
+    "nome": "Mariana Naegeli",
+    "categorias": ["Negócios Imobiliários"],
+    "telefones": ["(47) 9 8815-7546"]
+  },
+  {
+    "id": "81",
+    "nome": "Marineis Possamai",
+    "categorias": ["Negócios Imobiliários"],
+    "telefones": ["(48) 9 9180-1044"]
+  },
+  {
+    "id": "82",
+    "nome": "Marmoraria Catixaba",
+    "categorias": ["Marmoraria"],
+    "telefones": ["(47) 9 8433-7959"]
+  },
+  {
+    "id": "83",
+    "nome": "Mayandra",
+    "categorias": ["Clínica de Estética"],
+    "telefones": ["(47) 9 9721-7470"]
+  },
+  {
+    "id": "84",
+    "nome": "MC - Celulares e Notebooks",
+    "categorias": ["Assistência de Celulares"],
+    "telefones": ["(48) 9 9139-0566"]
+  },
+  {
+    "id": "85",
+    "nome": "Melo",
+    "categorias": ["Montagem de Móveis"],
+    "telefones": ["(47) 9 9667-1002"]
+  },
+  {
+    "id": "86",
+    "nome": "Mercado Innocent",
+    "categorias": ["Mercado"],
+    "telefones": ["(47) 9 9775-7226"],
+    "palavrasChave": ["supermercado"]
+  },
+  {
+    "id": "87",
+    "nome": "Mimos Ingrid",
+    "categorias": ["Artesanato"],
+    "telefones": ["(48) 9 9968-2772"]
+  },
+  {
+    "id": "88",
+    "nome": "Mundo Digital",
+    "categorias": ["Câmeras e Alarmes"],
+    "telefones": ["(47) 9 9633-2091"]
+  },
+  {
+    "id": "89",
+    "nome": "Mydas Engenharia",
+    "categorias": ["Consultoria Ambiental"],
+    "telefones": ["(48) 9 9639-6447"]
+  },
+  {
+    "id": "90",
+    "nome": "NAF Correspondente",
+    "categorias": ["Financiamento Habitacional"],
+    "telefones": ["(11) 9 4181-8340"]
+  },
+  {
+    "id": "91",
+    "nome": "NeoGrass Odontologia",
+    "categorias": ["Clínica Dentária"],
+    "telefones": ["(48) 9 9935-9091"]
+  },
+  {
+    "id": "92",
+    "nome": "O Celular - Douglas",
+    "categorias": ["Celulares"],
+    "telefones": ["(48) 9 9833-8143"],
+    "descricao": "iPhone"
+  },
+  {
+    "id": "93",
+    "nome": "Okno Arquitetura e Interiores",
+    "categorias": ["Arquitetura"],
+    "telefones": ["(47) 9 9987-4610"]
+  },
+  {
+    "id": "94",
+    "nome": "Orthodontic",
+    "categorias": ["Clínica Dentária"],
+    "telefones": ["(48) 3263-2525"]
+  },
+  {
+    "id": "95",
+    "nome": "Oton Odontologia",
+    "categorias": ["Clínica Dentária"],
+    "telefones": ["(48) 9 9865-0905"]
+  },
+  {
+    "id": "96",
+    "nome": "Padaria do Bosque",
+    "categorias": ["Alimentação"],
+    "telefones": ["(47) 9 9240-7136"],
+    "palavrasChave": ["pão", "padaria", "café", "confeitaria"]
+  },
+  {
+    "id": "97",
+    "nome": "Paloma Costa N. Borges",
+    "categorias": ["Fisioterapia"],
+    "telefones": ["(49) 9 9970-0857"]
+  },
+  {
+    "id": "98",
+    "nome": "Patricia",
+    "categorias": ["Revendedores"],
+    "telefones": ["(48) 9 9109-5165"],
+    "descricao": "Mary Kay"
+  },
+  {
+    "id": "99",
+    "nome": "Pets do Bosque",
+    "categorias": ["Banho e Tosa Pet", "Hotel e Creche Pet"],
+    "telefones": ["(48) 9 9205-4851"]
+  },
+  {
+    "id": "100",
+    "nome": "Pé na Areia",
+    "categorias": ["Calçados"],
+    "telefones": ["(48) 3197-4097"]
+  },
+  {
+    "id": "101",
+    "nome": "Raaupi - Paulo",
+    "categorias": ["Automação Residencial"],
+    "telefones": ["(47) 9 9253-6532"]
+  },
+  {
+    "id": "102",
+    "nome": "Rafael Machado",
+    "categorias": ["Negócios Imobiliários"],
+    "telefones": ["(48) 9 9669-7589"]
+  },
+  {
+    "id": "103",
+    "nome": "Realize Móveis",
+    "categorias": ["Marcenaria"],
+    "telefones": ["(47) 9 9633-0040"]
+  },
+  {
+    "id": "104",
+    "nome": "Regina",
+    "categorias": ["Costureira"],
+    "telefones": ["(48) 9 9608-3952"]
+  },
+  {
+    "id": "105",
+    "nome": "Repinte Pinturas",
+    "categorias": ["Pintura Predial"],
+    "telefones": ["(47) 9 9252-3321"]
+  },
+  {
+    "id": "106",
+    "nome": "Rieger Imóveis - Ricardo",
+    "categorias": ["Negócios Imobiliários"],
+    "telefones": ["(47) 9 9967-2140"]
+  },
+  {
+    "id": "107",
+    "nome": "Roberto",
+    "categorias": ["Jardinagem"],
+    "telefones": ["(49) 9 9979-1935"]
+  },
+  {
+    "id": "108",
+    "nome": "Roca Interiores",
+    "categorias": ["Cortinas e Enxovais"],
+    "telefones": ["(47) 9 9634-9629"]
+  },
+  {
+    "id": "109",
+    "nome": "Ronaldo Arquiteto",
+    "categorias": ["Arquitetura"],
+    "telefones": ["(47) 9 9619-5831"]
+  },
+  {
+    "id": "110",
+    "nome": "RS Veículos",
+    "categorias": ["Veículos"],
+    "telefones": ["(47) 9 9922-6400", "(48) 9 9816-3568"]
+  },
+  {
+    "id": "111",
+    "nome": "Sabores da Nona",
+    "categorias": ["Alimentação"],
+    "telefones": ["(48) 9 9156-7585"]
+  },
+  {
+    "id": "112",
+    "nome": "Sansão Mundo Pet",
+    "categorias": ["Agropecuária"],
+    "telefones": ["(48) 9 9646-0557"]
+  },
+  {
+    "id": "113",
+    "nome": "Social Pet Agropecuária",
+    "categorias": ["Agropecuária"],
+    "telefones": ["(47) 9733-3240"]
+  },
+  {
+    "id": "114",
+    "nome": "Soul Energy",
+    "categorias": ["Elétrica / Eletricista"],
+    "telefones": ["(48) 9 9152-3708"]
+  },
+  {
+    "id": "115",
+    "nome": "Spin Solar",
+    "categorias": ["Energia Solar"],
+    "telefones": ["(48) 3263-0182"]
+  },
+  {
+    "id": "116",
+    "nome": "Studio Regina Machado",
+    "categorias": ["Cabeleireira"],
+    "telefones": ["(47) 9 9188-2345"]
+  },
+  {
+    "id": "117",
+    "nome": "Sweet Donuts - Paula",
+    "categorias": ["Alimentação", "Bolos e Doces"],
+    "telefones": ["(48) 9 9200-3136"],
+    "palavrasChave": ["donut", "rosquinha"]
+  },
+  {
+    "id": "118",
+    "nome": "Taiani Mafessoli",
+    "categorias": ["Advogado(a)"],
+    "telefones": ["(48) 9 9923-3323"],
+    "descricao": "Direito cível"
+  },
+  {
+    "id": "119",
+    "nome": "Tairone Gomes",
+    "categorias": ["Informática"],
+    "telefones": ["(48) 9 8481-0426"]
+  },
+  {
+    "id": "120",
+    "nome": "Tech Informática",
+    "categorias": ["Informática"],
+    "telefones": ["(48) 9 9185-0868"]
+  },
+  {
+    "id": "121",
+    "nome": "Thaysa Mauad",
+    "categorias": ["Acupuntura"],
+    "telefones": ["(47) 9 8473-4743"]
+  },
+  {
+    "id": "122",
+    "nome": "Toldomar",
+    "categorias": ["Serralheria", "Toldos"],
+    "telefones": ["(48) 9 9620-5637"]
+  },
+  {
+    "id": "123",
+    "nome": "Universo Baby",
+    "categorias": ["Creche"],
+    "telefones": ["(47) 9 9612-3786"]
+  },
+  {
+    "id": "124",
+    "nome": "VA Vidros e Esquadrias",
+    "categorias": ["Vidros e Esquadrias"],
+    "telefones": ["(48) 9 9928-4025"]
+  },
+  {
+    "id": "125",
+    "nome": "Vanessa Rettore",
+    "categorias": ["Papel de Parede"],
+    "telefones": ["(47) 9 9726-0717"]
+  },
+  {
+    "id": "126",
+    "nome": "Vera Berlanda",
+    "categorias": ["Faxina"],
+    "telefones": ["(47) 9 9652-3014"]
+  },
+  {
+    "id": "127",
+    "nome": "Vitalli Odontologia",
+    "categorias": ["Clínica Dentária"],
+    "telefones": ["(48) 9 9979-6621"]
+  },
+  {
+    "id": "128",
+    "nome": "Vivian",
+    "categorias": ["Revendedores"],
+    "telefones": ["(44) 9 9907-3672"],
+    "descricao": "Tupperware"
+  },
+  {
+    "id": "129",
+    "nome": "Volt'ary Instalações Elétricas",
+    "categorias": ["Elétrica / Eletricista"],
+    "telefones": ["(47) 9 9257-1306"]
+  },
+  {
+    "id": "130",
+    "nome": "ZS Tech Instalações",
+    "categorias": ["Elétrica / Eletricista"],
+    "telefones": ["(48) 9 9100-7119"]
+  },
+  {
+    "id": "131",
+    "nome": "Aline Volpatto",
+    "categorias": ["Desenvolvimento de Software"],
+    "telefones": ["(51) 9 8048-0309"],
+    "descricao": "Automações, integrações e sistemas"
+  },
+  {
+    "id": "132",
+    "nome": "Carlos",
+    "categorias": ["Jardinagem"],
+    "telefones": ["(47) 9 9601-8720"]
+  }
+]
