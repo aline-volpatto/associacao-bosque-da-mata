@@ -9,7 +9,7 @@
     'previous next';
   align-items: center;
   gap: 0.5rem 0.75rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 1rem; /* separa a navegação da grade */
 }
 
 @media (min-width: 30rem) {
@@ -58,11 +58,6 @@
   color: var(--color-muted);
   border-style: dashed;
   cursor: not-allowed;
-}
-
-.calendar__hint {
-  color: var(--color-muted);
-  font-size: 0.95rem;
 }
 
 /* Celular: um mês por linha. Telas mais largas: grade de 2 e depois 3 meses. */
