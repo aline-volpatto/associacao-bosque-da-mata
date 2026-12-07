@@ -1,0 +1,47 @@
+.example-form-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius);
+}
+
+.example-form-notice__text {
+  margin: 0;
+  flex: 1 1 16rem;
+}
+
+/* Complemento opcional (children): ocupa a linha inteira, abaixo do texto padrão. */
+.example-form-notice__extra {
+  flex-basis: 100%;
+}
+
+.example-form-notice__extra > :first-child {
+  margin-top: 0;
+}
+
+.example-form-notice__extra > :last-child {
+  margin-bottom: 0;
+}
+
+.example-submit-status {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  color: var(--color-text);
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+}
+
+/* Vazia, a região continua no DOM (para o anúncio funcionar), mas sem caixa visível. */
+.example-submit-status[data-empty] {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
