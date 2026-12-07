@@ -1,0 +1,73 @@
+/* Telefones úteis (AB-029): .phone-item da referência. Só tokens de src/styles/base.css. */
+
+.telefones {
+  max-width: 65ch;
+}
+
+.telefones h2 {
+  margin: 1.5em 0 0.5em;
+  font-size: 1.25em;
+  color: var(--color-primary);
+}
+
+.telefones .phone-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.telefones .phone-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.telefones .phone-item__number {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.telefones .phone-item__type {
+  font-size: 0.9375em;
+  color: var(--color-muted);
+}
+
+.telefones .phone-item__digits {
+  font-size: 1.3em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  user-select: all;
+}
+
+.telefones .phone-item__call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  min-height: 52px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+}
+
+.telefones .phone-item__call:hover {
+  background: var(--color-primary-strong);
+}
+
+.telefones .phone-item__source {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.8125em;
+  color: var(--color-muted);
+}
