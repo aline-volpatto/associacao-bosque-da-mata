@@ -173,12 +173,19 @@ async function hydrationMessages(serverPath, clientPath = serverPath) {
       { onRecoverableError: (error) => console.error(error) },
     );
   });
-  root.unmount();
+  await act(async () => root.unmount());
   return [...errors.mock.calls, ...warnings.mock.calls];
 }
 
 describe('hidratação', () => {
+  // Avisa o React de que o teste usa act(): páginas que atualizam depois de hidratar
+  // (ex.: o calendário) não geram o aviso "environment is not configured to support act".
+  beforeEach(() => {
+    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  });
+
   afterEach(() => {
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
     document.body.innerHTML = '';
   });
