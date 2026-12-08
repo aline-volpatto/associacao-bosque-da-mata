@@ -57,3 +57,66 @@
   margin: 1rem 0 0;
   color: var(--color-muted);
 }
+
+/* Confirmar presença (AB-053). */
+.presenca {
+  margin-top: 1rem;
+}
+
+.presenca__botao {
+  min-height: 44px;
+  padding: 0.6rem 1.75rem;
+  font: inherit;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.presenca__botao:hover {
+  background: var(--color-primary-strong);
+}
+
+.presenca__botao--secundario {
+  color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.presenca__botao--secundario:hover {
+  background: var(--color-primary-soft);
+}
+
+.presenca__form {
+  margin-top: 1rem;
+}
+
+.presenca__morador {
+  min-width: 0;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.presenca__morador legend {
+  padding: 0;
+  font-size: 1.1em;
+}
+
+.presenca__explicacao {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--color-muted);
+}
+
+.presenca__morador .form-field__control:disabled {
+  color: var(--color-muted);
+  background: var(--color-bg);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.presenca__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

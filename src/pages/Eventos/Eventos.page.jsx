@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import usePageTitle from '../../hooks/usePageTitle.js';
+import { toDayKey } from '../../lib/calendar.js';
 import { getEventos } from '../../services/index.js';
+import useToday from '../Calendario/useToday.js';
 import EventoCard from './EventoCard.jsx';
 import useEventoAnchor from './useEventoAnchor.js';
 import './Eventos.css';
@@ -12,6 +14,9 @@ export default function Eventos({ title, documentTitle }) {
   // null enquanto carrega, também na pré-renderização (o serviço é assíncrono).
   const [eventos, setEventos] = useState(null);
   const [falhou, setFalhou] = useState(false);
+  // null na pré-renderização e na hidratação (ver useToday).
+  const hoje = useToday();
+  const diaDeHoje = hoje && toDayKey(hoje);
 
   useEffect(() => {
     let ativo = true;
@@ -33,7 +38,12 @@ export default function Eventos({ title, documentTitle }) {
       {falhou && <p role="alert">Não foi possível carregar os eventos. Tente novamente mais tarde.</p>}
       {!falhou && eventos === null && <p role="status">Carregando eventos…</p>}
       {eventos?.map((evento) => (
-        <EventoCard key={evento.slug} evento={evento} />
+        // A presença vale até o próprio dia do evento; o botão some no dia seguinte.
+        <EventoCard
+          key={evento.slug}
+          evento={evento}
+          aceitaPresenca={diaDeHoje !== null && diaDeHoje <= evento.data}
+        />
       ))}
     </div>
   );
