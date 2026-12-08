@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import ExampleFormNotice, { ExampleSubmitStatus } from '../../components/ExampleFormNotice/ExampleFormNotice.jsx';
 import ErrorSummary from '../../components/Form/ErrorSummary.jsx';
 import FileField from '../../components/Form/FileField.jsx';
@@ -55,11 +54,6 @@ export default function RegistrarPet({ title, documentTitle }) {
   return (
     <div className="registrar-pet">
       <h1 tabIndex={-1}>{title}</h1>
-      <p>
-        <Link className="registrar-pet__back" to="/espaco-pet">
-          Voltar ao Espaço Pet
-        </Link>
-      </p>
 
       <ExampleFormNotice id={NOTICE_ID}>
         <p>Não escreva nomes, telefones ou endereços. As fotos não são abertas nem enviadas.</p>
