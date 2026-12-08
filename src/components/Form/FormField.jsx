@@ -10,8 +10,8 @@ import './Form.css';
  * - `type`: tipo do input ('text', 'email', 'tel', 'password').
  * - `options`: [{ value, label }] quando `as="select"`; `placeholder` vira a opção vazia inicial.
  * Demais props (autoComplete, rows, maxLength, inputMode...) vão direto para o elemento.
- * Senha: sem `autoComplete` explícito, usa 'current-password' (login). O cadastro passa
- * `autoComplete="new-password"`.
+ * Senha: sem `autoComplete` explícito, usa 'current-password'. Nos exemplos da Entrega 1, o
+ * cadastro passa `autoComplete="off"`, para a senha não ser oferecida para salvar.
  */
 export default function FormField({
   id,
