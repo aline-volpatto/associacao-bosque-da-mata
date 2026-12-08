@@ -161,6 +161,12 @@
   outline-offset: 1px;
 }
 
+/* Em "hoje", o contorno de feriado ou evento precisa contrastar com o fundo escuro. */
+.calendar-month__day--today.calendar-month__day--holiday,
+.calendar-month__day--today.calendar-month__day--event {
+  border-color: var(--color-on-primary);
+}
+
 .calendar-month__label {
   display: block;
   font-size: 0.65rem;
