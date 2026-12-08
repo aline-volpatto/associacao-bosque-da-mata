@@ -26,6 +26,7 @@ describe('App: rotas', () => {
     '/cadastro',
     '/quem-somos',
     '/calendario',
+    '/reunioes-e-atas',
     '/codigo-de-conduta',
     '/grupos-de-whatsapp',
     '/ocorrencias',
@@ -36,7 +37,6 @@ describe('App: rotas', () => {
     '/espaco-pet',
     '/espaco-pet/registrar',
     '/espaco-pet/:pet',
-    '/reunioes-e-atas',
     '/faca-parte',
     '/servicos-do-bosque',
     '/servicos-do-bosque/categoria/:categoria',
@@ -50,6 +50,7 @@ describe('App: rotas', () => {
     ['/cadastro', 'Cadastro'],
     ['/quem-somos', 'Quem somos'],
     ['/calendario', 'Calendário'],
+    ['/reunioes-e-atas', 'Reuniões e atas'],
     ['/codigo-de-conduta', 'Código de conduta'],
     ['/grupos-de-whatsapp', 'Grupos de WhatsApp'],
     ['/ocorrencias', 'Ocorrências'],
@@ -60,7 +61,6 @@ describe('App: rotas', () => {
     ['/espaco-pet', 'Espaço Pet'],
     ['/espaco-pet/registrar', 'Registrar pet'],
     ['/espaco-pet/exemplo', 'Pet'],
-    ['/reunioes-e-atas', 'Reuniões e atas'],
     ['/faca-parte', 'Faça parte'],
     ['/servicos-do-bosque', 'Serviços do Bosque'],
     // Antes de os dados chegarem, a categoria mostra o título da rota.
@@ -150,6 +150,7 @@ describe('routes.js: itens do menu', () => {
     expect(menuItems.map((item) => item.label)).toEqual([
       'Quem somos',
       'Calendário',
+      'Reuniões e atas',
       'Código de conduta',
       'Grupos de WhatsApp',
       'Ocorrências',
@@ -158,7 +159,6 @@ describe('routes.js: itens do menu', () => {
       'Fotos',
       'Parceiros',
       'Espaço Pet',
-      'Reuniões e atas',
       'Faça parte',
       'Serviços do Bosque',
     ]);

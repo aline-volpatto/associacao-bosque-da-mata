@@ -24,6 +24,7 @@ export const routes = [
   route('/cadastro', 'Cadastro'),
   route('/quem-somos', 'Quem somos', MENU),
   route('/calendario', 'Calendário', MENU),
+  route('/reunioes-e-atas', 'Reuniões e atas', MENU),
   route('/codigo-de-conduta', 'Código de conduta', MENU),
   route('/grupos-de-whatsapp', 'Grupos de WhatsApp', MENU),
   route('/ocorrencias', 'Ocorrências', MENU),
@@ -34,7 +35,6 @@ export const routes = [
   route('/espaco-pet', 'Espaço Pet', MENU),
   route('/espaco-pet/registrar', 'Registrar pet'),
   route('/espaco-pet/:pet', 'Pet', { dynamic: true }),
-  route('/reunioes-e-atas', 'Reuniões e atas', MENU),
   route('/faca-parte', 'Faça parte', MENU),
   route('/servicos-do-bosque', 'Serviços do Bosque', MENU),
   route('/servicos-do-bosque/categoria/:categoria', 'Categoria de serviços', { dynamic: true }),
@@ -43,7 +43,7 @@ export const routes = [
 
 export const notFoundRoute = route('*', 'Página não encontrada');
 
-// Itens do menu na ordem do desenho.
+// Itens do menu na ordem do desenho; "Reuniões e atas", fora dele, vem depois de Calendário.
 export const menuItems = routes
   .filter((item) => item.inMenu)
   .map(({ path, title }) => ({ label: title, to: path, external: false }));

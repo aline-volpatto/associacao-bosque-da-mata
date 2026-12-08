@@ -19,7 +19,7 @@ O escopo desenhado pela responsável está em `docs/escopo/escopo-plataforma.exc
 - **Tela 3 — Área do morador:** mesmo layout, com o menu dos itens exclusivos de moradores.
 - **Tela de Ocorrências:** campos Assunto (lista de assuntos do bairro, ex.: infraestrutura; seleção obrigatória), Prioridade (baixa, média, alta, urgente), Endereço da ocorrência, Referência ("perto do..."), relato ("Digite aqui o relato da sua ocorrência..."), Anexar fotos e botão ENVIAR.
 
-Itens do menu: Quem somos · Calendário · Código de conduta · Grupos de WhatsApp* · Ocorrências* · Telefones úteis · Eventos* · Fotos · Parceiros · Espaço Pet* · Faça parte* · Serviços do Bosque. Os itens com * passam a ser exclusivos da área do morador **só na Entrega 2**; na Entrega 1 todos ficam no menu público. "Reuniões e atas" não está no desenho: entrou no menu, antes de "Faça parte", por pedido da responsável (AB-054, 08/12/2026).
+Itens do menu: Quem somos · Calendário · Código de conduta · Grupos de WhatsApp* · Ocorrências* · Telefones úteis · Eventos* · Fotos · Parceiros · Espaço Pet* · Faça parte* · Serviços do Bosque. Os itens com * passam a ser exclusivos da área do morador **só na Entrega 2**; na Entrega 1 todos ficam no menu público. "Reuniões e atas" não está no desenho: entrou no menu, logo depois de "Calendário", por pedido da responsável (AB-054, 08/12/2026).
 
 ### Entrega 1 — escopo (decisões da responsável em 04/12/2026)
 

@@ -60,6 +60,7 @@ describe('MenuDrawer', () => {
     expect(within(dialog).getAllByRole('link').map((link) => link.textContent)).toEqual([
       'Quem somos',
       'Calendário',
+      'Reuniões e atas',
       'Código de conduta',
       'Grupos de WhatsApp',
       'Ocorrências',
@@ -68,7 +69,6 @@ describe('MenuDrawer', () => {
       'Fotos',
       'Parceiros',
       'Espaço Pet',
-      'Reuniões e atas',
       'Faça parte',
       'Serviços do Bosque',
     ]);
