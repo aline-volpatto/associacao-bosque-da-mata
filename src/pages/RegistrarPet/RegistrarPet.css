@@ -1,0 +1,35 @@
+.registrar-pet {
+  max-width: 40em;
+}
+
+.registrar-pet__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.registrar-pet__submit-note {
+  margin: 0 0 0.75rem;
+}
+
+.registrar-pet__submit {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 2rem;
+  font: inherit;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.registrar-pet__submit:hover {
+  background: var(--color-primary-strong);
+}
+
+@media (min-width: 40rem) {
+  .registrar-pet__submit {
+    width: auto;
+  }
+}
