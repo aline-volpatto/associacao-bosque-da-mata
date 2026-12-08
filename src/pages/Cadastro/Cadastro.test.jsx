@@ -211,6 +211,18 @@ describe('Cadastro de moradores de exemplo', () => {
     expect(submitButton()).toBeEnabled();
   });
 
+  it('usa method="dialog", para o envio nativo não levar dados ao endereço', () => {
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(page);
+    expect(container.querySelector('form')).toHaveAttribute('method', 'dialog');
+
+    renderPage();
+    expect(screen.getByRole('form', { name: 'Cadastro de morador' })).toHaveAttribute(
+      'method',
+      'dialog',
+    );
+  });
+
   it('não tem violações de acessibilidade', async () => {
     const { container } = renderPage();
     await expectNoA11yViolations(container);

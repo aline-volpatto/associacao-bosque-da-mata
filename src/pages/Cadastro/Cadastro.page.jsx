@@ -79,7 +79,10 @@ export default function Cadastro({ title, documentTitle }) {
         <p>Para testar, não use dados pessoais nem uma senha real.</p>
       </ExampleFormNotice>
 
+      {/* method="dialog": fora de um <dialog>, o envio nativo não faz nada. Assim os dados
+          digitados nunca vão para o endereço da página. */}
       <form
+        method="dialog"
         noValidate
         aria-label="Cadastro de morador"
         aria-describedby={NOTICE_ID}
