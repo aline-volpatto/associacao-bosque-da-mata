@@ -2,12 +2,6 @@
   max-width: 40em;
 }
 
-.registrar-pet__back {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
 .registrar-pet__submit-note {
   margin: 0 0 0.75rem;
 }

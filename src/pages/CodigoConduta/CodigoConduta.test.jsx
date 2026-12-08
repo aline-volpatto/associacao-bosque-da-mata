@@ -36,11 +36,6 @@ describe('página Código de conduta', () => {
     expect(container.querySelectorAll('ol, ul, li, h2, h3, table')).toHaveLength(0);
   });
 
-  it('oferece link de volta para o início', () => {
-    renderPage();
-    expect(screen.getByRole('link', { name: 'Voltar para o Início' })).toHaveAttribute('href', '/');
-  });
-
   it('não tem violações de acessibilidade', async () => {
     const { container } = renderPage();
     await expectNoA11yViolations(container);

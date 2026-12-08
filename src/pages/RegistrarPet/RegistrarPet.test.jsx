@@ -46,14 +46,13 @@ describe('Página Registrar pet', () => {
     vi.unstubAllGlobals();
   });
 
-  it('mostra o título, o aviso de exemplo e o link de volta', () => {
+  it('mostra o título e o aviso de exemplo', () => {
     renderPage();
 
     expect(screen.getByRole('heading', { level: 1, name: 'Registrar pet' })).toBeInTheDocument();
     expect(document.title).toBe(route.documentTitle);
     expect(screen.getByText(/Nenhum dado é enviado nem guardado/)).toBeVisible();
     expect(screen.getByRole('form', { name: 'Registrar pet' })).toHaveAccessibleDescription(/é um exemplo/);
-    expect(screen.getByRole('link', { name: 'Voltar ao Espaço Pet' })).toHaveAttribute('href', '/espaco-pet');
   });
 
   it('não permite envio nativo e desliga o preenchimento automático', () => {
