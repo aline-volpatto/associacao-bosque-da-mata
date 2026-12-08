@@ -106,14 +106,11 @@ export const petSchema = z
     local: optionalText('o local onde foi visto', { max: 200 }),
     fotos: photosField,
   })
-  .superRefine((pet, ctx) => {
-    if (pet.situacao === 'perdido' && pet.local === '') {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['local'],
-        message: 'Informe onde o pet foi visto pela última vez (ex.: perto da lagoa), sem o endereço exato.',
-      });
-    }
+  .refine((pet) => pet.situacao !== 'perdido' || pet.local !== '', {
+    path: ['local'],
+    message: 'Informe onde o pet foi visto pela última vez (ex.: perto da lagoa), sem o endereço exato.',
+    // Roda mesmo com outros campos inválidos, para todos os erros aparecerem no mesmo envio.
+    when: ({ value }) => typeof value === 'object' && value !== null,
   })
   .transform((pet) => (pet.situacao === 'perdido' ? pet : { ...pet, local: '' }));
 
