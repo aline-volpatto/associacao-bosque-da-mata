@@ -49,7 +49,7 @@ export function pagesToRender(routeList, pets, categories = []) {
     .filter((route) => !route.dynamic)
     .map(({ path, documentTitle }) => ({ path, documentTitle }));
   const fixedPaths = new Set(fixed.map(({ path }) => path));
-  const petItems = pets.map(({ slug }) => ({ slug }));
+  const petItems = pets.map(({ slug, documentTitle }) => ({ slug, documentTitle }));
 
   return [
     ...fixed,
