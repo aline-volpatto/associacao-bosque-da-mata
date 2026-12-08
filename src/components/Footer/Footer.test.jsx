@@ -12,9 +12,15 @@ describe('Footer', () => {
     render(<Footer />);
     const footer = screen.getByRole('contentinfo');
 
-    expect(within(footer).getByText('Desenvolvido por Aline Volpatto')).toBeInTheDocument();
+    expect(within(footer).getByText('Desenvolvido por Aline Volpatto © 2026')).toBeInTheDocument();
     expect(within(footer).getByText('Contato da associação em breve')).toBeInTheDocument();
     expect(footer.querySelector('a[href^="mailto:"], a[href^="tel:"]')).toBeNull();
+  });
+
+  it('mostra o ano do copyright uma única vez, na linha do crédito', () => {
+    render(<Footer />);
+
+    expect(screen.getByRole('contentinfo').textContent.match(/©/g)).toHaveLength(1);
   });
 
   it.each([

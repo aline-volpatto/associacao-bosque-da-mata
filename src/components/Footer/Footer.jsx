@@ -51,7 +51,7 @@ export default function Footer() {
       <div className="footer__inner">
         <p className="footer__contact">Contato da associação em breve</p>
         <div className="footer__credit">
-          <p className="footer__author">Desenvolvido por {AUTHOR}</p>
+          <p className="footer__author">Desenvolvido por {AUTHOR} © 2026</p>
           <ul className="footer__links">
             {AUTHOR_LINKS.map(({ href, label, Icon }) => (
               <li key={href}>
