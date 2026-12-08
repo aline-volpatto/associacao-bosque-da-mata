@@ -22,7 +22,7 @@ O desenho original está em [`docs/escopo/`](docs/escopo/). O cabeçalho tem o l
 | Código de conduta | `/codigo-de-conduta` | "Em breve" |
 | Grupos de WhatsApp | `/grupos-de-whatsapp` | Dois grupos de exemplo, sem link |
 | Ocorrências | `/ocorrencias` | Formulário de exemplo, com anexo de fotos |
-| Telefones úteis | `/telefones-uteis` | Números com fonte e data de verificação |
+| Telefones úteis | `/telefones-uteis` | Serviços e números, com botão para ligar |
 | Eventos | `/eventos` | Só eventos reais (Natal do Bosque) |
 | Fotos | `/fotos` | Link inativo até haver fotos |
 | Parceiros | `/parceiros` | Exemplos fictícios com selo |
