@@ -65,6 +65,7 @@ describe('Página de categoria dos Serviços do Bosque', () => {
     expect(document.title).toBe(documentTitleFor('Bolos'));
     expect(screen.getByText('2 profissionais')).toBeInTheDocument();
     expect(names()).toEqual(['Exemplo Um', 'Exemplo Três']);
+    expect(screen.getByRole('link', { name: 'Exemplo Três' })).toHaveAttribute('href', '/servicos-do-bosque/profissional/3');
     expect(screen.getAllByRole('link', { name: /^Ligar para/ })).toHaveLength(2);
     expect(screen.getAllByRole('link', { name: /^WhatsApp de/ })).toHaveLength(2);
     expect(screen.getByRole('link', { name: 'Todas as categorias' })).toHaveAttribute('href', '/servicos-do-bosque');

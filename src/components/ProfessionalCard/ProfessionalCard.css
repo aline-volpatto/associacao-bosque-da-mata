@@ -13,6 +13,12 @@
   font-size: 1.2em;
 }
 
+.professional-card__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .professional-card__about {
   margin: 0 0 0.75em;
   font-size: 0.9em;
