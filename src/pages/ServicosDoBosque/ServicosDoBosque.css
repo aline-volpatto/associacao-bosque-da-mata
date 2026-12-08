@@ -1,0 +1,78 @@
+/* Mesmas listas do Serviços do Bosque, só com os tokens de base.css. Tamanhos em em:
+   o texto do .layout__main cresce com a tela. */
+.servicos__summary {
+  min-height: 1.55em;
+}
+
+.servicos__letter {
+  color: var(--color-primary);
+}
+
+.servicos__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.servicos__list li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.servicos__category,
+.servicos__result {
+  display: flex;
+  padding: 0.85em 1.1em;
+  overflow-wrap: anywhere;
+}
+
+.servicos__result {
+  flex-direction: column;
+}
+
+.servicos__category {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25em 1em;
+  width: 100%;
+  min-height: 60px;
+  font: inherit;
+  text-align: left;
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.servicos__category:hover {
+  background: var(--color-primary-soft);
+}
+
+/* O contorno fica por dentro, porque a lista corta o que passa da borda. */
+.servicos__category:focus-visible {
+  outline-offset: -3px;
+}
+
+.servicos__meta {
+  font-size: 0.9em;
+  color: var(--color-muted);
+}
+
+.servicos__back {
+  min-height: 44px;
+  padding: 0.4em 1em;
+  font: inherit;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.servicos__back:hover {
+  background: var(--color-primary-soft);
+}

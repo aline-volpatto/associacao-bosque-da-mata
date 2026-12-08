@@ -37,6 +37,7 @@ describe('App: rotas', () => {
     '/espaco-pet/registrar',
     '/espaco-pet/:pet',
     '/faca-parte',
+    '/servicos-do-bosque',
   ];
 
   // Endereços acessados de fato: o :pet vira um valor concreto.
@@ -57,6 +58,7 @@ describe('App: rotas', () => {
     ['/espaco-pet/registrar', 'Registrar pet'],
     ['/espaco-pet/exemplo', 'Pet'],
     ['/faca-parte', 'Faça parte'],
+    ['/servicos-do-bosque', 'Serviços do Bosque'],
   ];
 
   it('declara exatamente as rotas da Entrega 1', () => {
@@ -135,7 +137,7 @@ describe('App: layout acessível', () => {
 });
 
 describe('routes.js: itens do menu', () => {
-  it('segue a ordem do desenho e termina no link externo do Serviços do Bosque', () => {
+  it('segue a ordem do desenho e termina em Serviços do Bosque, página do próprio site', () => {
     expect(menuItems.map((item) => item.label)).toEqual([
       'Quem somos',
       'Calendário',
@@ -152,10 +154,9 @@ describe('routes.js: itens do menu', () => {
     ]);
     expect(menuItems.at(-1)).toEqual({
       label: 'Serviços do Bosque',
-      href: 'https://servicosbosquedamata.netlify.app',
-      external: true,
+      to: '/servicos-do-bosque',
+      external: false,
     });
-    expect(routes.some((route) => route.path.includes('servicos'))).toBe(false);
   });
 });
 
