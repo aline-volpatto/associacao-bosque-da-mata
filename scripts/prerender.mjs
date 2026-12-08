@@ -2,8 +2,8 @@
 // Uso (no script "build" do package.json, depois dos dois `vite build`):
 //   node scripts/prerender.mjs
 // Lê dist/index.html como modelo, renderiza cada rota com o bundle SSR
-// (dist-ssr/entry-server.js, que também entrega as rotas, os pets e as categorias de
-// serviços: o Node não lê src/ direto) e grava dist/<rota>/index.html e dist/404.html.
+// (dist-ssr/entry-server.js, que também entrega as rotas, os pets, as categorias de
+// serviços e os profissionais: o Node não lê src/ direto) e grava dist/<rota>/index.html e dist/404.html.
 // No fim, apaga a pasta dist-ssr, que só serve para este passo.
 
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -41,10 +41,11 @@ function dynamicPages(routeList, { param, label, items, fixedPaths }) {
 }
 
 /**
- * Páginas a gerar: as rotas fixas, uma por pet em /espaco-pet/:pet e uma por categoria de
- * serviços (com o próprio título) em /servicos-do-bosque/categoria/:categoria.
+ * Páginas a gerar: as rotas fixas, uma por pet em /espaco-pet/:pet, uma por categoria de
+ * serviços em /servicos-do-bosque/categoria/:categoria e uma por profissional em
+ * /servicos-do-bosque/profissional/:id (categorias e profissionais com o próprio título).
  */
-export function pagesToRender(routeList, pets, categories = []) {
+export function pagesToRender(routeList, pets, categories = [], professionals = []) {
   const fixed = routeList
     .filter((route) => !route.dynamic)
     .map(({ path, documentTitle }) => ({ path, documentTitle }));
@@ -55,6 +56,7 @@ export function pagesToRender(routeList, pets, categories = []) {
     ...fixed,
     ...dynamicPages(routeList, { param: ':pet', label: 'pet', items: petItems, fixedPaths }),
     ...dynamicPages(routeList, { param: ':categoria', label: 'categoria', items: categories, fixedPaths }),
+    ...dynamicPages(routeList, { param: ':id', label: 'profissional', items: professionals, fixedPaths }),
   ];
 }
 
@@ -110,13 +112,18 @@ const loadSsrBundle = (ssrDir) => import(pathToFileURL(join(ssrDir, 'entry-serve
 export async function prerender({ distDir, ssrDir, loadBundle = loadSsrBundle }) {
   try {
     const template = readFileSync(join(distDir, 'index.html'), 'utf8');
-    const { render, routes, notFoundRoute, documentTitleFor, getPets, getCategoriasDeServicos } =
-      await loadBundle(ssrDir);
+    const bundle = await loadBundle(ssrDir);
+    const { render, routes, notFoundRoute, documentTitleFor, getPets } = bundle;
+    const { getCategoriasDeServicos, getProfissionais } = bundle;
     const categories = (await getCategoriasDeServicos()).map(({ slug, nome }) => ({
       slug,
       documentTitle: documentTitleFor(nome),
     }));
-    const pages = pagesToRender(routes, await getPets(), categories);
+    const professionals = (await getProfissionais()).map(({ id, nome }) => ({
+      slug: id,
+      documentTitle: documentTitleFor(nome),
+    }));
+    const pages = pagesToRender(routes, await getPets(), categories, professionals);
 
     for (const page of pages) {
       writePage(outputFileFor(page.path, distDir), injectPage(template, { ...page, html: render(page.path) }));

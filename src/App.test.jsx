@@ -39,6 +39,7 @@ describe('App: rotas', () => {
     '/faca-parte',
     '/servicos-do-bosque',
     '/servicos-do-bosque/categoria/:categoria',
+    '/servicos-do-bosque/profissional/:id',
   ];
 
   // Endereços acessados de fato: o :pet vira um valor concreto.
@@ -62,6 +63,7 @@ describe('App: rotas', () => {
     ['/servicos-do-bosque', 'Serviços do Bosque'],
     // Antes de os dados chegarem, a categoria mostra o título da rota.
     ['/servicos-do-bosque/categoria/exemplo', 'Categoria de serviços'],
+    ['/servicos-do-bosque/profissional/exemplo', 'Profissional'],
   ];
 
   it('declara exatamente as rotas da Entrega 1', () => {
@@ -72,6 +74,7 @@ describe('App: rotas', () => {
     expect(routes.filter((route) => route.dynamic).map((route) => route.path)).toEqual([
       '/espaco-pet/:pet',
       '/servicos-do-bosque/categoria/:categoria',
+      '/servicos-do-bosque/profissional/:id',
     ]);
   });
 

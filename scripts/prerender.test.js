@@ -53,6 +53,18 @@ describe('pagesToRender', () => {
     });
   });
 
+  it('gera uma página por profissional, com o título dele', () => {
+    const professionals = [{ slug: '1', documentTitle: 'Exemplo Um · Site' }];
+    expect(pagesToRender(routes, [], [], professionals).at(-1)).toEqual({
+      path: '/servicos-do-bosque/profissional/1',
+      documentTitle: 'Exemplo Um · Site',
+    });
+  });
+
+  it.each(['../fora', 'a/b', ''])('recusa identificador de profissional inseguro %j', (slug) => {
+    expect(() => pagesToRender(routes, [], [], [{ slug }])).toThrow(/Slug de profissional inválido/);
+  });
+
   it.each(['../fora', 'a/b', ''])('recusa slug de categoria inseguro %j', (slug) => {
     expect(() => pagesToRender(routes, [], [{ slug }])).toThrow(/Slug de categoria inválido/);
   });
@@ -211,6 +223,12 @@ describe('hidratação', () => {
     expect(await hydrationMessages(`/servicos-do-bosque/categoria/${slug}`)).toEqual([]);
   });
 
+  // Cadastros reais: a falha mostra só a contagem, porque a saída do CI é pública.
+  it('uma página de profissional hidrata sem avisos no console', async () => {
+    const [{ id }] = await entryServer.getProfissionais();
+    expect((await hydrationMessages(`/servicos-do-bosque/profissional/${id}`)).length).toBe(0);
+  });
+
   it('controle: HTML de outra rota gera aviso (por isso o main.jsx compara a rota antes de hidratar)', async () => {
     expect((await hydrationMessages('/', '/calendario')).length).toBeGreaterThan(0);
   });
@@ -242,7 +260,16 @@ describe('prerender', () => {
     const pets = await entryServer.getPets();
     const categories = await entryServer.getCategoriasDeServicos();
     expect(categories.length).toBeGreaterThan(0);
-    expect(total).toBe(staticPaths.length + pets.length + categories.length + 1);
+    const professionals = await entryServer.getProfissionais();
+    expect(professionals.length).toBeGreaterThan(0);
+    expect(total).toBe(staticPaths.length + pets.length + categories.length + professionals.length + 1);
+    // Cadastros reais: a falha mostra só os ids, porque a saída do CI é pública.
+    const incomplete = professionals.filter(({ id, nome }) => {
+      const html = readFileSync(outputFileFor(`/servicos-do-bosque/profissional/${id}`, distDir), 'utf8');
+      const title = `<title>${escapeHtml(entryServer.documentTitleFor(nome))}</title>`;
+      return !html.includes(title) || !html.includes('<meta name="robots" content="noindex, nofollow" />');
+    });
+    expect(incomplete.map(({ id }) => id)).toEqual([]);
     for (const { slug, nome } of categories) {
       const html = readFileSync(outputFileFor(`/servicos-do-bosque/categoria/${slug}`, distDir), 'utf8');
       expect(html).toContain(`<title>${escapeHtml(entryServer.documentTitleFor(nome))}</title>`);
