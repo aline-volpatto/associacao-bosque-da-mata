@@ -8,7 +8,7 @@ const OWN_CHANGE = { buscaDeServicos: true };
 const subscribe = () => () => {};
 
 /**
- * Estado da busca (espelhado em ?q=) e da categoria escolhida.
+ * Estado da busca, espelhado em ?q=.
  *
  * A pré-renderização não conhece o ?q=, então a URL só é lida depois da hidratação.
  * O campo tem estado próprio, para nenhuma letra se perder ao digitar rápido; ele volta a
@@ -22,28 +22,19 @@ export default function useSearchState() {
 
   const urlQuery = hydrated ? (searchParams.get(QUERY_PARAM) ?? '') : '';
   const entry = hydrated ? location.key : null;
-  const [state, setState] = useState({ entry, query: urlQuery, categorySlug: null });
+  const [state, setState] = useState({ entry, query: urlQuery });
 
   // Ajuste durante a renderização (e não em efeito) quando a entrada do histórico muda.
   if (entry !== state.entry) {
     const ownChange = navigationType === 'REPLACE' && Boolean(location.state?.buscaDeServicos);
-    setState(
-      ownChange && state.entry !== null
-        ? { ...state, entry }
-        : { entry, query: urlQuery, categorySlug: null },
-    );
+    setState(ownChange && state.entry !== null ? { ...state, entry } : { entry, query: urlQuery });
   }
 
-  function change(query, categorySlug) {
-    setState((current) => ({ ...current, query, categorySlug }));
+  function setQuery(query) {
+    setState((current) => ({ ...current, query }));
     // replace: não enche o histórico do navegador a cada letra digitada.
     setSearchParams(query ? { [QUERY_PARAM]: query } : {}, { replace: true, state: OWN_CHANGE });
   }
 
-  return {
-    query: state.query,
-    categorySlug: state.categorySlug,
-    setQuery: (query) => change(query, null),
-    setCategory: (slug) => change('', slug),
-  };
+  return { query: state.query, setQuery };
 }

@@ -9,3 +9,6 @@ export function groupByInitial(categories) {
   }
   return [...groups.entries()];
 }
+
+/** Endereço da página da categoria (rota /servicos-do-bosque/categoria/:categoria). */
+export const categoryPath = (slug) => `/servicos-do-bosque/categoria/${slug}`;

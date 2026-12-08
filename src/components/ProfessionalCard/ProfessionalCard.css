@@ -1,0 +1,87 @@
+/* Cartão do profissional. Tamanhos em em: o texto do .layout__main cresce com a tela. */
+.professional-card {
+  padding: 1em 1.1em;
+  overflow-wrap: anywhere;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.professional-card__name {
+  margin: 0;
+  font-size: 1.2em;
+}
+
+.professional-card__about {
+  margin: 0 0 0.75em;
+  font-size: 0.9em;
+  color: var(--color-muted);
+}
+
+.professional-card__phones {
+  display: grid;
+  gap: 0.75em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.professional-card__phone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em 1em;
+  padding: 0.6em 0.75em;
+  background: var(--color-bg);
+  border-radius: var(--radius);
+}
+
+.professional-card__number {
+  display: flex;
+  flex-direction: column;
+}
+
+.professional-card__type {
+  font-size: 0.85em;
+  color: var(--color-muted);
+}
+
+.professional-card__digits {
+  font-size: 1.2em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  user-select: all;
+}
+
+.professional-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+.professional-card__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 1em;
+  text-decoration: none;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+}
+
+/* Texto branco sobre o verde do WhatsApp, como no Serviços do Bosque (não há token para ele). */
+.professional-card__action--whatsapp {
+  color: #ffffff;
+  background: var(--color-whatsapp);
+  border-color: var(--color-whatsapp);
+}
+
+.professional-card__action:hover {
+  text-decoration: underline;
+}

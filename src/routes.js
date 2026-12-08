@@ -3,7 +3,8 @@
 // para poder ser lida também em Node.
 //
 // - inMenu: a rota aparece no menu, com o próprio title como rótulo.
-// - dynamic: o path tem parâmetro (ex.: :pet); a pré-renderização não gera HTML para ela.
+// - dynamic: o path tem parâmetro (ex.: :pet); a pré-renderização só gera HTML para os
+//   valores conhecidos (ver pagesToRender em scripts/prerender.mjs).
 
 export const SITE_TITLE = 'Associação de Moradores · Bosque da Mata';
 
@@ -35,6 +36,7 @@ export const routes = [
   route('/espaco-pet/:pet', 'Pet', { dynamic: true }),
   route('/faca-parte', 'Faça parte', MENU),
   route('/servicos-do-bosque', 'Serviços do Bosque', MENU),
+  route('/servicos-do-bosque/categoria/:categoria', 'Categoria de serviços', { dynamic: true }),
 ];
 
 export const notFoundRoute = route('*', 'Página não encontrada');

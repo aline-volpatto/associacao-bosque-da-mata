@@ -1,0 +1,13 @@
+.categoria__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.categoria__list {
+  display: grid;
+  gap: 1em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

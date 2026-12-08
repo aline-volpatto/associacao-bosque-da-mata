@@ -2,8 +2,8 @@
 // Uso (no script "build" do package.json, depois dos dois `vite build`):
 //   node scripts/prerender.mjs
 // Lê dist/index.html como modelo, renderiza cada rota com o bundle SSR
-// (dist-ssr/entry-server.js, que também entrega as rotas e os pets: o Node não lê
-// src/ direto) e grava dist/<rota>/index.html e dist/404.html.
+// (dist-ssr/entry-server.js, que também entrega as rotas, os pets e as categorias de
+// serviços: o Node não lê src/ direto) e grava dist/<rota>/index.html e dist/404.html.
 // No fim, apaga a pasta dist-ssr, que só serve para este passo.
 
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -25,28 +25,37 @@ export function escapeHtml(text) {
     .replaceAll("'", '&#39;');
 }
 
+// Uma página por item na rota dinâmica terminada em `param`. O slug vira nome de pasta,
+// então só aceita letras minúsculas, números e hífen.
+function dynamicPages(routeList, { param, label, items, fixedPaths }) {
+  const dynamicRoute = routeList.find((route) => route.dynamic && route.path.endsWith(`/${param}`));
+  if (!dynamicRoute) return [];
+
+  return items.map(({ slug, documentTitle = dynamicRoute.documentTitle }) => {
+    if (!SAFE_SLUG.test(slug)) throw new Error(`Slug de ${label} inválido para pré-renderizar: ${JSON.stringify(slug)}`);
+    const path = dynamicRoute.path.replace(param, slug);
+    // Um pet com slug "registrar", por exemplo, sobrescreveria a página de registro.
+    if (fixedPaths.has(path)) throw new Error(`Slug de ${label} coincide com uma rota fixa: ${JSON.stringify(slug)}`);
+    return { path, documentTitle };
+  });
+}
+
 /**
- * Páginas a gerar: as rotas fixas e uma por pet na rota dinâmica /espaco-pet/:pet.
- * O slug vira nome de pasta, então só aceita letras minúsculas, números e hífen.
+ * Páginas a gerar: as rotas fixas, uma por pet em /espaco-pet/:pet e uma por categoria de
+ * serviços (com o próprio título) em /servicos-do-bosque/categoria/:categoria.
  */
-export function pagesToRender(routeList, pets) {
+export function pagesToRender(routeList, pets, categories = []) {
   const fixed = routeList
     .filter((route) => !route.dynamic)
     .map(({ path, documentTitle }) => ({ path, documentTitle }));
-
   const fixedPaths = new Set(fixed.map(({ path }) => path));
-  const petRoute = routeList.find((route) => route.dynamic && route.path.endsWith('/:pet'));
-  const petPages = petRoute
-    ? pets.map(({ slug }) => {
-        if (!SAFE_SLUG.test(slug)) throw new Error(`Slug de pet inválido para pré-renderizar: ${JSON.stringify(slug)}`);
-        const path = petRoute.path.replace(':pet', slug);
-        // Um pet com slug "registrar" sobrescreveria a página de registro.
-        if (fixedPaths.has(path)) throw new Error(`Slug de pet coincide com uma rota fixa: ${JSON.stringify(slug)}`);
-        return { path, documentTitle: petRoute.documentTitle };
-      })
-    : [];
+  const petItems = pets.map(({ slug }) => ({ slug }));
 
-  return [...fixed, ...petPages];
+  return [
+    ...fixed,
+    ...dynamicPages(routeList, { param: ':pet', label: 'pet', items: petItems, fixedPaths }),
+    ...dynamicPages(routeList, { param: ':categoria', label: 'categoria', items: categories, fixedPaths }),
+  ];
 }
 
 /**
@@ -101,8 +110,13 @@ const loadSsrBundle = (ssrDir) => import(pathToFileURL(join(ssrDir, 'entry-serve
 export async function prerender({ distDir, ssrDir, loadBundle = loadSsrBundle }) {
   try {
     const template = readFileSync(join(distDir, 'index.html'), 'utf8');
-    const { render, routes, notFoundRoute, getPets } = await loadBundle(ssrDir);
-    const pages = pagesToRender(routes, await getPets());
+    const { render, routes, notFoundRoute, documentTitleFor, getPets, getCategoriasDeServicos } =
+      await loadBundle(ssrDir);
+    const categories = (await getCategoriasDeServicos()).map(({ slug, nome }) => ({
+      slug,
+      documentTitle: documentTitleFor(nome),
+    }));
+    const pages = pagesToRender(routes, await getPets(), categories);
 
     for (const page of pages) {
       writePage(outputFileFor(page.path, distDir), injectPage(template, { ...page, html: render(page.path) }));
