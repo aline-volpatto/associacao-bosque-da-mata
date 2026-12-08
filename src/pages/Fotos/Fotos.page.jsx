@@ -36,10 +36,12 @@ export default function Fotos({ title, documentTitle }) {
         <ul className="fotos__lista">
           {eventos.map(({ slug, titulo }) => (
             <li key={slug}>
-              {/* Link inativo: sem href não navega; o papel e o aria-disabled o anunciam como indisponível. */}
+              {/* Link inativo: sem href não navega; o papel e o aria-disabled o anunciam como indisponível.
+                  O tabIndex deixa quem usa teclado chegar até ele e ouvir a explicação. */}
               <a
                 className="fotos__link"
                 role="link"
+                tabIndex={0}
                 aria-disabled="true"
                 aria-describedby="fotos-aviso"
               >

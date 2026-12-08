@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -38,6 +39,19 @@ describe('página Fotos', () => {
     expect(link).not.toHaveAttribute('href');
     expect(link).toHaveAttribute('aria-disabled', 'true');
   });
+
+  it('recebe foco pelo teclado, mantendo o estado indisponível e a descrição', async () => {
+    const user = userEvent.setup();
+    render(page());
+    const link = await eventLink();
+
+    await user.tab();
+
+    expect(link).toHaveFocus();
+    expect(link).toHaveAttribute('aria-disabled', 'true');
+    expect(link).toHaveAccessibleDescription('As fotos estarão disponíveis após o evento.');
+  });
+
 
   it('explica que as fotos estarão disponíveis após o evento', async () => {
     render(page());
