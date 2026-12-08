@@ -1,0 +1,48 @@
+.ocorrencias {
+  max-width: 40em;
+}
+
+.ocorrencias__emergency {
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-error);
+  border-radius: var(--radius);
+}
+
+.ocorrencias__emergency p {
+  margin: 0;
+}
+
+.ocorrencias__emergency a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.ocorrencias__submit-note {
+  margin: 0 0 0.75rem;
+}
+
+.ocorrencias__submit {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 2rem;
+  font: inherit;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ocorrencias__submit:hover {
+  background: var(--color-primary-strong);
+}
+
+@media (min-width: 40rem) {
+  .ocorrencias__submit {
+    width: auto;
+  }
+}
