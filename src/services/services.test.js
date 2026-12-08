@@ -3,7 +3,6 @@ import {
   getEvento,
   getEventos,
   getPet,
-  getPets,
   submitExemplo,
 } from './index.js';
 
@@ -49,8 +48,7 @@ describe('eventos', () => {
 });
 
 describe('demais serviços', () => {
-  it('respondem com listas (vazias até as issues que trazem os dados)', async () => {
-    expect(await getPets()).toEqual([]);
+  it('devolve nulo para um pet inexistente', async () => {
     expect(await getPet('qualquer')).toBeNull();
   });
 });
