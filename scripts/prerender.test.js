@@ -253,6 +253,10 @@ describe('prerender', () => {
       expect(html).toContain(`<h1>${path}</h1>`);
       expect(html).toContain('<meta name="robots" content="noindex, nofollow" />');
     }
+    for (const { slug, documentTitle } of pets) {
+      const html = readFileSync(outputFileFor(`/espaco-pet/${slug}`, distDir), 'utf8');
+      expect(html).toContain(`<title>${escapeHtml(documentTitle)}</title>`);
+    }
     expect(readFileSync(join(distDir, '404.html'), 'utf8')).toContain(
       `<title>${escapeHtml(notFoundRoute.documentTitle)}</title>`,
     );
