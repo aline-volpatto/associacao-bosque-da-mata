@@ -1,6 +1,6 @@
-import { formatDate, formatNumber, sourceName, telHref } from './format.js';
+import { formatNumber, telHref } from './format.js';
 
-export default function PhoneItem({ servico, numero, fonte, verificadoEm }) {
+export default function PhoneItem({ servico, numero }) {
   const number = formatNumber(numero);
 
   return (
@@ -16,13 +16,6 @@ export default function PhoneItem({ servico, numero, fonte, verificadoEm }) {
       >
         Ligar
       </a>
-      <p className="phone-item__source">
-        Fonte:{' '}
-        <a href={fonte} rel="noopener noreferrer">
-          {sourceName(fonte)}
-        </a>
-        . Verificado em <time dateTime={verificadoEm}>{formatDate(verificadoEm)}</time>.
-      </p>
     </li>
   );
 }
