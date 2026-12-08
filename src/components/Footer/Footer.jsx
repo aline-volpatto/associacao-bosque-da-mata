@@ -63,6 +63,7 @@ export default function Footer() {
             ))}
           </ul>
         </div>
+        <p className="footer__copyright">© 2026 {AUTHOR}</p>
       </div>
     </footer>
   );

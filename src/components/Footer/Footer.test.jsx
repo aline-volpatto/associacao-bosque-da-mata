@@ -17,6 +17,13 @@ describe('Footer', () => {
     expect(footer.querySelector('a[href^="mailto:"], a[href^="tel:"]')).toBeNull();
   });
 
+  it('mostra o copyright no nome da responsável', () => {
+    render(<Footer />);
+    const footer = screen.getByRole('contentinfo');
+
+    expect(within(footer).getByText('© 2026 Aline Volpatto')).toBeInTheDocument();
+  });
+
   it.each([
     ['GitHub de Aline Volpatto (abre em nova aba)', 'https://github.com/aline-volpatto'],
     [
