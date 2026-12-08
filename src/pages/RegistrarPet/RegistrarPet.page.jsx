@@ -93,14 +93,16 @@ export default function RegistrarPet({ title, documentTitle }) {
           hint="De 10 a 1000 caracteres. Conte como é o pet: porte, cor, coleira."
           required
         />
-        {values.situacao === 'perdido' && (
+        {/* Escondido, mas sempre na página: o resumo de erros precisa achar o campo para criar o link
+            assim que "Perdido" é escolhido. Sem "perdido", o esquema não gera erro para ele. */}
+        <div hidden={values.situacao !== 'perdido'}>
           <FormField
             {...fieldProps('local')}
             label="Local onde foi visto"
             hint="Um ponto de referência, sem o endereço exato."
             required
           />
-        )}
+        </div>
         <FileField
           id="fotos"
           label="Fotos (opcional)"

@@ -107,6 +107,23 @@ describe('Página Registrar pet', () => {
     expect(situacao()).toHaveAccessibleDescription(/perdido ou para adoção/);
   });
 
+  it('liga o erro do local no resumo quando "Perdido" é escolhido depois do envio', async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(submitButton());
+
+    await user.selectOptions(situacao(), 'Perdido');
+
+    expect(summaryTargets()).toEqual(['#especie', '#descricao', '#local']);
+    await user.click(screen.getByRole('link', { name: /Informe onde o pet foi visto/ }));
+    expect(local()).toHaveFocus();
+
+    // Escondido de novo, o campo não deixa erro para trás.
+    await user.selectOptions(situacao(), 'Para adoção');
+    expect(local()).toBeNull();
+    expect(summaryTargets()).toEqual(['#especie', '#descricao']);
+  });
+
   it('aceita pet para adoção sem local', async () => {
     const user = userEvent.setup();
     renderPage();
