@@ -16,14 +16,8 @@
 }
 
 .footer__contact,
-.footer__author,
-.footer__copyright {
+.footer__author {
   margin: 0;
-}
-
-/* Linha própria, abaixo do contato e do crédito. */
-.footer__copyright {
-  width: 100%;
 }
 
 .footer__credit {
