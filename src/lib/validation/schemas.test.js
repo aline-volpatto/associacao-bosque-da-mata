@@ -7,6 +7,7 @@ import {
   loginSchema,
   ocorrenciaSchema,
   petSchema,
+  presencaSchema,
 } from './schemas.js';
 import { MB } from './files.js';
 import { maskCpf, syntheticCpf, withWrongCheckDigit } from './test-cpf.js';
@@ -224,5 +225,34 @@ describe('facaParteSchema (H9)', () => {
     expect(errorsOf(facaParteSchema, { areas: ['hackear'], dias: ['dias-uteis'], turnos: ['tarde'] }).areas).toBe(
       'Marque pelo menos uma área de interesse.',
     );
+  });
+});
+
+describe('presencaSchema (AB-053)', () => {
+  it.each([
+    ['1', 1],
+    ['20', 20],
+    [' 4 ', 4],
+  ])('aceita "%s" pessoas, sem observação, e devolve um número', (pessoas, total) => {
+    expect(presencaSchema.parse({ pessoas })).toEqual({ pessoas: total, observacao: '' });
+  });
+
+  it.each(['', '   ', undefined, '0', '21', '-1', '2,5', '2.0', '1e1', 'duas', '999999999999999999999'])(
+    'recusa "%s" pessoas, apontando o campo',
+    (pessoas) => {
+      expect(Object.keys(errorsOf(presencaSchema, { pessoas }))).toEqual(['pessoas']);
+    },
+  );
+
+  it('aceita observação de até 500 caracteres e recusa a partir de 501', () => {
+    expect(errorsOf(presencaSchema, { pessoas: '2', observacao: 'a'.repeat(500) })).toEqual({});
+    expect(errorsOf(presencaSchema, { pessoas: '2', observacao: 'a'.repeat(501) })).toEqual({
+      observacao: 'A observação pode ter no máximo 500 caracteres.',
+    });
+  });
+
+  it('não leva dados do morador adiante', () => {
+    const dados = { pessoas: '2', nome: 'x', email: 'x', telefone: 'x' };
+    expect(presencaSchema.parse(dados)).toEqual({ pessoas: 2, observacao: '' });
   });
 });

@@ -120,3 +120,25 @@ export const facaParteSchema = z.object({
   dias: multiChoiceField(DIAS_DISPONIVEIS, 'Marque pelo menos um dia disponível.'),
   turnos: multiChoiceField(TURNOS_DISPONIVEIS, 'Marque pelo menos um turno disponível.'),
 });
+
+/** Limites da confirmação de presença (decisão da responsável, AB-053). */
+export const PESSOAS_MIN = 1;
+export const PESSOAS_MAX = 20;
+export const OBSERVACAO_MAX = 500;
+
+const PESSOAS_HINT = `Digite um número inteiro de pessoas, de ${PESSOAS_MIN} a ${PESSOAS_MAX}.`;
+
+/**
+ * Confirmar presença em um evento (AB-053). Os dados do morador não entram: ficam
+ * desabilitados até haver login.
+ */
+export const presencaSchema = z.object({
+  pessoas: z
+    .string({ error: 'Preencha o número de pessoas.' })
+    .trim()
+    .min(1, 'Preencha o número de pessoas.')
+    .regex(/^\d+$/, { error: PESSOAS_HINT, abort: true })
+    .transform(Number)
+    .refine((total) => total >= PESSOAS_MIN && total <= PESSOAS_MAX, PESSOAS_HINT),
+  observacao: optionalText('a observação', { max: OBSERVACAO_MAX }),
+});
