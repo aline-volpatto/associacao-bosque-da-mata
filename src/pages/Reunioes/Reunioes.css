@@ -1,0 +1,67 @@
+/* Reuniões e atas (AB-054). Só tokens de src/styles/base.css. */
+.reunioes {
+  max-width: 65ch;
+  overflow-wrap: anywhere;
+}
+
+.reunioes__card {
+  padding: 1.25em;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.reunioes__aviso {
+  margin: 0.75em 0 1em;
+}
+
+.reunioes__dados {
+  margin: 0;
+}
+
+.reunioes__dados dt {
+  color: var(--color-muted);
+  font-size: 0.875em;
+}
+
+.reunioes__dados dd {
+  margin: 0 0 0.5em;
+}
+
+.reunioes__subtitulo {
+  margin: 1em 0 0.25em;
+  font-size: 1.1em;
+}
+
+.reunioes__card > .reunioes__subtitulo:first-child {
+  margin-top: 0;
+}
+
+.reunioes__pautas {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.reunioes__pauta {
+  margin: 0.75em 0 0;
+  font-size: 1em;
+  color: var(--color-primary);
+}
+
+.reunioes__pautas p {
+  margin: 0.2em 0 0;
+}
+
+.reunioes__link {
+  margin: 1.25em 0 0;
+  color: var(--color-muted);
+}
+
+.reunioes__anteriores {
+  display: grid;
+  gap: 1em;
+  margin: 1em 0 0;
+  padding: 0;
+  list-style: none;
+}

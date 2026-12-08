@@ -3,6 +3,7 @@ export { getEventos, getEvento } from './eventos.js';
 export { getFeriados } from './feriados.js';
 export { getTelefones } from './telefones.js';
 export { getParceiros } from './parceiros.js';
+export { getReunioes } from './reunioes.js';
 export { getProfissionais, getCategoriasDeServicos, getProfissional } from './servicos.js';
 export { getPets, getPet } from './pets.js';
 export { submitExemplo } from './formularios.js';

@@ -34,6 +34,7 @@ export const routes = [
   route('/espaco-pet', 'Espaço Pet', MENU),
   route('/espaco-pet/registrar', 'Registrar pet'),
   route('/espaco-pet/:pet', 'Pet', { dynamic: true }),
+  route('/reunioes-e-atas', 'Reuniões e atas', MENU),
   route('/faca-parte', 'Faça parte', MENU),
   route('/servicos-do-bosque', 'Serviços do Bosque', MENU),
   route('/servicos-do-bosque/categoria/:categoria', 'Categoria de serviços', { dynamic: true }),
