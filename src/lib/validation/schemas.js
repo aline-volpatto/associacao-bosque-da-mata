@@ -125,14 +125,32 @@ export const facaParteSchema = z.object({
 export const PESSOAS_MIN = 1;
 export const PESSOAS_MAX = 20;
 export const OBSERVACAO_MAX = 500;
+export const NOME_PRESENCA_MIN = 2;
+export const NOME_PRESENCA_MAX = 100;
 
 const PESSOAS_HINT = `Digite um número inteiro de pessoas, de ${PESSOAS_MIN} a ${PESSOAS_MAX}.`;
 
-/**
- * Confirmar presença em um evento (AB-053). Os dados do morador não entram: ficam
- * desabilitados até haver login.
- */
-export const presencaSchema = z.object({
+const NOMES_VAZIO = 'Escreva o nome de todas as pessoas que irão, um por linha.';
+
+/** Um nome por linha; linhas em branco não contam. */
+const nomesField = z
+  .string({ error: NOMES_VAZIO })
+  .transform((texto) => texto.split(/\r\n|\r|\n/).map((linha) => linha.trim()).filter(Boolean))
+  .superRefine((nomes, context) => {
+    const fora = nomes.findIndex((nome) => nome.length < NOME_PRESENCA_MIN || nome.length > NOME_PRESENCA_MAX);
+    if (nomes.length === 0) {
+      context.addIssue({ code: 'custom', message: NOMES_VAZIO });
+    } else if (fora >= 0) {
+      context.addIssue({
+        code: 'custom',
+        message: `O ${fora + 1}º nome precisa ter de ${NOME_PRESENCA_MIN} a ${NOME_PRESENCA_MAX} caracteres.`,
+      });
+    }
+  });
+
+const contar = (total, singular) => `${total} ${singular}${total === 1 ? '' : 's'}`;
+
+const presencaFields = z.object({
   pessoas: z
     .string({ error: 'Preencha o número de pessoas.' })
     .trim()
@@ -140,5 +158,28 @@ export const presencaSchema = z.object({
     .regex(/^\d+$/, { error: PESSOAS_HINT, abort: true })
     .transform(Number)
     .refine((total) => total >= PESSOAS_MIN && total <= PESSOAS_MAX, PESSOAS_HINT),
+  nomes: nomesField,
   observacao: optionalText('a observação', { max: OBSERVACAO_MAX }),
 });
+
+/** Só compara as quantidades quando o número é válido e há nomes para contar. */
+const podeComparar = ({ pessoas, nomes }) =>
+  Number.isInteger(pessoas) && pessoas >= PESSOAS_MIN && pessoas <= PESSOAS_MAX && Array.isArray(nomes);
+
+/**
+ * Confirmar presença em um evento (AB-053). Os dados do morador não entram: ficam
+ * desabilitados até haver login. A quantidade de nomes (de todos que irão, inclusive
+ * quem confirma) precisa ser igual ao número de pessoas.
+ */
+export const presencaSchema = presencaFields.superRefine(
+  (dados, context) => {
+    if (!podeComparar(dados) || dados.nomes.length === dados.pessoas) return;
+    context.addIssue({
+      code: 'custom',
+      path: ['nomes'],
+      message: `Você informou ${contar(dados.pessoas, 'pessoa')} e escreveu ${contar(dados.nomes.length, 'nome')}. Escreva um nome por linha, um para cada pessoa.`,
+    });
+  },
+  // Roda mesmo com outros campos inválidos, para todos os erros aparecerem no mesmo envio.
+  { when: ({ value }) => typeof value === 'object' && value !== null },
+);

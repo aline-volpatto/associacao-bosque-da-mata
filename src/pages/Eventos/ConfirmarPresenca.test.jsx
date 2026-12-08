@@ -30,6 +30,7 @@ const toggle = () => screen.getByRole('button', { name: 'Confirmar presença' })
 const form = () => screen.getByRole('form', { name: 'Confirmar presença: Natal do Bosque' });
 const queryForm = () => screen.queryByRole('form');
 const pessoas = () => screen.getByRole('textbox', { name: /^Número de pessoas/ });
+const nomes = () => screen.getByRole('textbox', { name: /^Nome de todas as pessoas que irão \(inclusive você\)/ });
 const observacao = () => screen.getByRole('textbox', { name: /^Observação/ });
 const enviar = () => screen.getByRole('button', { name: 'Enviar' });
 const status = () => screen.getByRole('status');
@@ -97,10 +98,12 @@ describe('Confirmar presença: formulário', () => {
     const { user } = await open();
 
     await user.type(pessoas(), '3');
+    await user.type(nomes(), 'Pessoa Um');
     await user.click(toggle());
     await user.click(toggle());
 
     expect(pessoas()).toHaveValue('');
+    expect(nomes()).toHaveValue('');
   });
 
   it('mostra o aviso de exemplo ligado ao formulário, sem envio nativo', async () => {
@@ -116,9 +119,60 @@ describe('Confirmar presença: formulário', () => {
   it('pede, no aviso, para não escrever dados pessoais na observação', async () => {
     await open();
 
-    const pedido = 'Não escreva nomes, telefones, endereços ou outros dados pessoais na observação.';
+    const pedido = 'Na observação, não escreva nomes, telefones, endereços ou outros dados pessoais.';
     expect(screen.getByRole('note')).toHaveTextContent(pedido);
     expect(form()).toHaveAccessibleDescription(expect.stringContaining(pedido));
+  });
+
+  it('pede o nome de todas as pessoas, um por linha, com ajuda explícita', async () => {
+    await open();
+
+    expect(nomes().tagName).toBe('TEXTAREA');
+    expect(nomes()).toHaveAttribute('aria-required', 'true');
+    expect(nomes()).toHaveAttribute('autocomplete', 'off');
+    expect(nomes()).toHaveAttribute('spellcheck', 'false');
+    expect(nomes()).toHaveAccessibleDescription(
+      'Escreva um nome por linha, incluindo o seu. A quantidade de nomes deve ser igual ao número de pessoas.',
+    );
+    expect(pessoas()).toHaveAccessibleDescription('De 1 a 20, contando com você.');
+  });
+
+  it('recusa quantidade de nomes diferente do número de pessoas e aceita a correta', async () => {
+    const { user } = await open();
+    const mensagem =
+      'Você informou 2 pessoas e escreveu 1 nome. Escreva um nome por linha, um para cada pessoa.';
+
+    await user.type(pessoas(), '2');
+    await user.type(nomes(), 'Pessoa Um');
+    await user.click(enviar());
+
+    expect(screen.getByRole('group', { name: 'Corrija os campos abaixo para continuar' })).toHaveFocus();
+    expect(nomes()).toHaveAttribute('aria-invalid', 'true');
+    expect(nomes()).toHaveAccessibleDescription(expect.stringContaining(`Erro: ${mensagem}`));
+    expect(status()).toBeEmptyDOMElement();
+    await user.click(screen.getByRole('link', { name: mensagem }));
+    expect(nomes()).toHaveFocus();
+
+    await user.type(nomes(), '{Enter}Pessoa Dois');
+    await user.click(enviar());
+    expect(nomes()).not.toHaveAttribute('aria-invalid');
+    expect(status()).not.toBeEmptyDOMElement();
+  });
+
+  it('lista os erros na ordem da tela', async () => {
+    const { user } = await open();
+
+    await user.type(pessoas(), '2');
+    await user.type(nomes(), 'Pessoa Um');
+    await user.click(observacao());
+    await user.paste('a'.repeat(501));
+    await user.click(enviar());
+
+    const resumo = screen.getByRole('group', { name: 'Corrija os campos abaixo para continuar' });
+    expect(within(resumo).getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+      '#natal-do-bosque-2026-nomes',
+      '#natal-do-bosque-2026-observacao',
+    ]);
   });
 
   it('deixa os dados do morador vazios, desabilitados e explicados', async () => {
@@ -156,7 +210,8 @@ describe('Confirmar presença: formulário', () => {
     vi.mocked(services.submitExemplo).mockClear();
     const { user } = await open();
 
-    await user.type(pessoas(), '4');
+    await user.type(pessoas(), '1');
+    await user.type(nomes(), 'Pessoa Um');
     await user.click(enviar());
     expect(status()).not.toBeEmptyDOMElement();
     // Nada do que foi digitado é passado ao serviço.
@@ -183,6 +238,7 @@ describe('Confirmar presença: formulário', () => {
 
     await user.click(enviar());
     await user.type(pessoas(), '2');
+    await user.type(nomes(), 'Pessoa Um{Enter}Pessoa Dois');
     await user.type(observacao(), 'Chegaremos um pouco depois.');
     await user.click(enviar());
 

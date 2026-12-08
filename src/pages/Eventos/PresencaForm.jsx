@@ -6,7 +6,11 @@ import { useZodForm } from '../../hooks/useZodForm.js';
 import { OBSERVACAO_MAX, PESSOAS_MAX, PESSOAS_MIN, presencaSchema } from '../../lib/validation/schemas.js';
 import { submitExemplo } from '../../services/index.js';
 
-const INITIAL_VALUES = { pessoas: '', observacao: '' };
+const INITIAL_VALUES = { pessoas: '', nomes: '', observacao: '' };
+
+// Ordem dos campos na tela, usada também no resumo de erros.
+const FIELD_ORDER = ['pessoas', 'nomes', 'observacao'];
+const byScreenOrder = (a, b) => FIELD_ORDER.indexOf(a.field) - FIELD_ORDER.indexOf(b.field);
 
 // Vazios e desabilitados até haver login: nenhum dado de morador é inventado.
 const DADOS_DO_MORADOR = [
@@ -53,10 +57,10 @@ export default function PresencaForm({ slug, titulo, onClose }) {
       onSubmit={onSubmit}
     >
       <ExampleFormNotice id={noticeId}>
-        <p>Não escreva nomes, telefones, endereços ou outros dados pessoais na observação.</p>
+        <p>Na observação, não escreva nomes, telefones, endereços ou outros dados pessoais.</p>
       </ExampleFormNotice>
       <ErrorSummary
-        errors={errorList.map(({ field, message }) => ({ field: idDe(field), message }))}
+        errors={[...errorList].sort(byScreenOrder).map(({ field, message }) => ({ field: idDe(field), message }))}
         submitCount={submitCount}
       />
 
@@ -74,13 +78,27 @@ export default function PresencaForm({ slug, titulo, onClose }) {
         id={idDe('pessoas')}
         name="pessoas"
         label="Número de pessoas"
-        hint={`De ${PESSOAS_MIN} a ${PESSOAS_MAX}.`}
+        hint={`De ${PESSOAS_MIN} a ${PESSOAS_MAX}, contando com você.`}
         inputMode="numeric"
         autoComplete="off"
         required
         value={values.pessoas}
         onChange={handleChange}
         error={errors.pessoas}
+      />
+      {/* spellCheck desligado: há corretores de navegador que mandam o texto para fora. */}
+      <FormField
+        id={idDe('nomes')}
+        name="nomes"
+        label="Nome de todas as pessoas que irão (inclusive você)"
+        as="textarea"
+        hint="Escreva um nome por linha, incluindo o seu. A quantidade de nomes deve ser igual ao número de pessoas."
+        autoComplete="off"
+        spellCheck={false}
+        required
+        value={values.nomes}
+        onChange={handleChange}
+        error={errors.nomes}
       />
       <FormField
         id={idDe('observacao')}
