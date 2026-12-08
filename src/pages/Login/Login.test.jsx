@@ -147,6 +147,16 @@ describe('Login (Tela 2)', () => {
     expect(submitButton()).toBeEnabled();
   });
 
+  it('usa method="dialog", para o envio nativo não levar dados ao endereço', () => {
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(page);
+    expect(container.querySelector('form')).toHaveAttribute('method', 'dialog');
+    expect(container.querySelector('form')).not.toHaveAttribute('action');
+
+    renderPage();
+    expect(screen.getByRole('form', { name: 'Entrar' })).toHaveAttribute('method', 'dialog');
+  });
+
   it('não tem violações de acessibilidade', async () => {
     const { container } = renderPage();
     await expectNoA11yViolations(container);

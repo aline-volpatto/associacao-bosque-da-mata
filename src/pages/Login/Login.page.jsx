@@ -52,7 +52,15 @@ export default function Login({ title, documentTitle }) {
         <p>Não use uma senha real: esta tela ainda não funciona.</p>
       </ExampleFormNotice>
 
-      <form noValidate aria-label="Entrar" aria-describedby={NOTICE_ID} onSubmit={handleSubmit}>
+      {/* method="dialog": fora de um <dialog>, o envio nativo não faz nada. Assim e-mail e senha
+          nunca vão para o endereço da página. */}
+      <form
+        method="dialog"
+        noValidate
+        aria-label="Entrar"
+        aria-describedby={NOTICE_ID}
+        onSubmit={handleSubmit}
+      >
         <ErrorSummary errors={form.errorList} submitCount={form.submitCount} />
         <FormField
           id="email"
