@@ -63,14 +63,14 @@ describe('Login (Tela 2)', () => {
     expect(emailInput()).toHaveAttribute('autocomplete', 'email');
   });
 
-  it('mostra e oculta a senha sem enviar o formulário', async () => {
+  it('mostra e esconde a senha pelo ícone de olho, sem enviar o formulário', async () => {
     const { user } = renderPage();
     await user.click(screen.getByRole('button', { name: 'Mostrar senha' }));
     expect(passwordInput()).toHaveAttribute('type', 'text');
     expect(passwordInput()).toHaveAttribute('autocomplete', 'off');
     expect(screen.queryByRole('group', { name: /Corrija/ })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Ocultar senha' }));
+    await user.click(screen.getByRole('button', { name: 'Esconder senha' }));
     expect(passwordInput()).toHaveAttribute('type', 'password');
   });
 
@@ -145,6 +145,16 @@ describe('Login (Tela 2)', () => {
 
     renderPage();
     expect(submitButton()).toBeEnabled();
+  });
+
+  it('usa method="dialog", para o envio nativo não levar dados ao endereço', () => {
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(page);
+    expect(container.querySelector('form')).toHaveAttribute('method', 'dialog');
+    expect(container.querySelector('form')).not.toHaveAttribute('action');
+
+    renderPage();
+    expect(screen.getByRole('form', { name: 'Entrar' })).toHaveAttribute('method', 'dialog');
   });
 
   it('não tem violações de acessibilidade', async () => {

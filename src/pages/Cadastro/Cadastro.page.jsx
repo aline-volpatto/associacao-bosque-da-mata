@@ -6,6 +6,7 @@ import CheckboxField from '../../components/Form/CheckboxField.jsx';
 import ErrorSummary from '../../components/Form/ErrorSummary.jsx';
 import FileField from '../../components/Form/FileField.jsx';
 import FormField from '../../components/Form/FormField.jsx';
+import PasswordField from '../../components/Form/PasswordField.jsx';
 import usePageTitle from '../../hooks/usePageTitle.js';
 import { useZodForm } from '../../hooks/useZodForm.js';
 import { acceptAttribute, COMPROVANTE_RULES } from '../../lib/validation/files.js';
@@ -105,18 +106,7 @@ export default function Cadastro({ title, documentTitle }) {
           autoComplete="off"
           hint="11 números, com ou sem pontos e traço."
         />
-        {/* autoComplete "off" e sem corretor: a senha de exemplo não deve ser oferecida para
-            salvar. */}
-        <FormField
-          {...textField('senha')}
-          label="Senha"
-          type="password"
-          autoComplete="off"
-          autoCapitalize="none"
-          autoCorrect="off"
-          spellCheck={false}
-          hint={PASSWORD_RULE}
-        />
+        <PasswordField {...textField('senha')} label="Senha" hint={PASSWORD_RULE} />
         <FileField
           id="comprovante"
           label="Comprovante de residência"

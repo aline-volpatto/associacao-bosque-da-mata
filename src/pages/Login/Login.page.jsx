@@ -5,6 +5,7 @@ import ExampleFormNotice, {
 } from '../../components/ExampleFormNotice/ExampleFormNotice.jsx';
 import ErrorSummary from '../../components/Form/ErrorSummary.jsx';
 import FormField from '../../components/Form/FormField.jsx';
+import PasswordField from '../../components/Form/PasswordField.jsx';
 import usePageTitle from '../../hooks/usePageTitle.js';
 import { useZodForm } from '../../hooks/useZodForm.js';
 import { loginSchema } from '../../lib/validation/schemas.js';
@@ -32,7 +33,6 @@ const useIsReady = () =>
 export default function Login({ title, documentTitle }) {
   usePageTitle(documentTitle);
   const form = useZodForm(loginSchema, { email: '', senha: '' });
-  const [showPassword, setShowPassword] = useState(false);
   const [sent, setSent] = useState({ status: null, attempt: 0 });
   const ready = useIsReady();
 
@@ -52,7 +52,15 @@ export default function Login({ title, documentTitle }) {
         <p>Não use uma senha real: esta tela ainda não funciona.</p>
       </ExampleFormNotice>
 
-      <form noValidate aria-label="Entrar" aria-describedby={NOTICE_ID} onSubmit={handleSubmit}>
+      {/* method="dialog": fora de um <dialog>, o envio nativo não faz nada. Assim e-mail e senha
+          nunca vão para o endereço da página. */}
+      <form
+        method="dialog"
+        noValidate
+        aria-label="Entrar"
+        aria-describedby={NOTICE_ID}
+        onSubmit={handleSubmit}
+      >
         <ErrorSummary errors={form.errorList} submitCount={form.submitCount} />
         <FormField
           id="email"
@@ -64,29 +72,14 @@ export default function Login({ title, documentTitle }) {
           onChange={form.handleChange}
           error={form.errors.email}
         />
-        {/* autoComplete "off" e sem corretor: a senha de exemplo não deve ser oferecida para
-            salvar nem passar por corretor ortográfico quando estiver visível. */}
-        <FormField
+        <PasswordField
           id="senha"
           label="Senha"
-          type={showPassword ? 'text' : 'password'}
-          autoComplete="off"
-          autoCapitalize="none"
-          autoCorrect="off"
-          spellCheck={false}
           required
           value={form.values.senha}
           onChange={form.handleChange}
           error={form.errors.senha}
         />
-        <button
-          type="button"
-          className="login__toggle"
-          aria-controls="senha"
-          onClick={() => setShowPassword((visible) => !visible)}
-        >
-          {showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-        </button>
         <button type="submit" className="login__submit" disabled={!ready}>
           Entrar
         </button>

@@ -93,6 +93,17 @@ describe('Cadastro de moradores de exemplo', () => {
     expect(field.comprovante()).not.toHaveAttribute('multiple');
   });
 
+  it('mostra e esconde a senha pelo ícone de olho, sem enviar o formulário', async () => {
+    const { user } = renderPage();
+    await user.click(screen.getByRole('button', { name: 'Mostrar senha' }));
+    expect(field.senha()).toHaveAttribute('type', 'text');
+    expect(field.senha()).toHaveAttribute('autocomplete', 'off');
+    expect(screen.queryByRole('group', { name: /Corrija/ })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Esconder senha' }));
+    expect(field.senha()).toHaveAttribute('type', 'password');
+  });
+
   it('no envio vazio, mostra os erros por campo e foca o resumo', async () => {
     const { user, container } = renderPage();
     await user.click(submitButton());
@@ -184,6 +195,8 @@ describe('Cadastro de moradores de exemplo', () => {
       expect(field[name]()).toHaveFocus();
       await user.keyboard(value);
     }
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Mostrar senha' })).toHaveFocus();
     await user.tab();
     expect(field.comprovante()).toHaveFocus();
     // O seletor de arquivos é do sistema: o teste só simula a escolha.
