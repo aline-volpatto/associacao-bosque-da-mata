@@ -2,7 +2,9 @@ import { useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import usePageTitle from '../../hooks/usePageTitle.js';
 import { FIRST_YEAR, LAST_YEAR, initialYear, parseYearParam, yearMonths } from '../../lib/calendar.js';
+import Legend from './Legend.jsx';
 import MonthTable from './MonthTable.jsx';
+import useDatas from './useDatas.js';
 import useToday from './useToday.js';
 import './Calendario.css';
 
@@ -14,6 +16,7 @@ export default function Calendario({ title, documentTitle }) {
   usePageTitle(documentTitle);
   const [searchParams, setSearchParams] = useSearchParams();
   const today = useToday();
+  const { dias, carregando, falhou } = useDatas();
   const year = parseYearParam(searchParams.get(YEAR_PARAM)) ?? initialYear(today);
 
   const previousRef = useRef(null);
@@ -60,6 +63,14 @@ export default function Calendario({ title, documentTitle }) {
         </button>
       </nav>
 
+      <Legend />
+      {carregando && <p role="status">Carregando feriados e eventos…</p>}
+      {falhou && (
+        <p role="alert">
+          Não foi possível carregar os feriados e eventos. Tente novamente mais tarde.
+        </p>
+      )}
+
       <div className="calendar__months">
         {yearMonths(year).map(({ month, name, weeks }) => (
           <MonthTable
@@ -69,6 +80,7 @@ export default function Calendario({ title, documentTitle }) {
             name={name}
             weeks={weeks}
             today={today}
+            dias={dias}
           />
         ))}
       </div>
