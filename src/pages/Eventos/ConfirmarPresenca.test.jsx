@@ -113,6 +113,14 @@ describe('Confirmar presença: formulário', () => {
     expect(form()).not.toHaveAttribute('action');
   });
 
+  it('pede, no aviso, para não escrever dados pessoais na observação', async () => {
+    await open();
+
+    const pedido = 'Não escreva nomes, telefones, endereços ou outros dados pessoais na observação.';
+    expect(screen.getByRole('note')).toHaveTextContent(pedido);
+    expect(form()).toHaveAccessibleDescription(expect.stringContaining(pedido));
+  });
+
   it('deixa os dados do morador vazios, desabilitados e explicados', async () => {
     await open();
 

@@ -52,7 +52,9 @@ export default function PresencaForm({ slug, titulo, onClose }) {
       aria-describedby={noticeId}
       onSubmit={onSubmit}
     >
-      <ExampleFormNotice id={noticeId} />
+      <ExampleFormNotice id={noticeId}>
+        <p>Não escreva nomes, telefones, endereços ou outros dados pessoais na observação.</p>
+      </ExampleFormNotice>
       <ErrorSummary
         errors={errorList.map(({ field, message }) => ({ field: idDe(field), message }))}
         submitCount={submitCount}
