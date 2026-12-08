@@ -222,7 +222,8 @@ describe('prerender', () => {
 
     const total = await prerender({ distDir, ssrDir, loadBundle });
 
-    expect(total).toBe(staticPaths.length + 1);
+    const pets = await entryServer.getPets();
+    expect(total).toBe(staticPaths.length + pets.length + 1);
     for (const path of staticPaths) {
       const html = readFileSync(outputFileFor(path, distDir), 'utf8');
       expect(html).toContain(`<h1>${path}</h1>`);
