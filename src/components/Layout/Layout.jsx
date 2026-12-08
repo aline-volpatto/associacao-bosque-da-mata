@@ -25,6 +25,8 @@ export default function Layout() {
 
   // Sem seguir a âncora: ela criaria no histórico uma entrada que a seta Voltar não reconhece.
   function skipToContent(event) {
+    // Com Ctrl, Cmd ou Shift o link abre em outra aba ou janela: fica com o navegador.
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     mainRef.current.scrollIntoView?.();
     mainRef.current.focus();

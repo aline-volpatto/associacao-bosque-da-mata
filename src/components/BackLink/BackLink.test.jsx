@@ -101,6 +101,52 @@ describe('Seta Voltar', () => {
     expect(go).toHaveBeenCalledWith(-1);
   });
 
+  it('pede para voltar uma vez só com o Enter repetido antes de a rota mudar', async () => {
+    const user = userEvent.setup();
+    openAt('/quem-somos');
+    window.history.replaceState({ idx: 1 }, '');
+    const go = vi.spyOn(window.history, 'go').mockImplementation(() => {});
+
+    backLink().focus();
+    await user.keyboard('{Enter}{Enter}{Enter}');
+
+    expect(go).toHaveBeenCalledTimes(1);
+
+    // Página restaurada do cache do navegador: a seta volta a responder.
+    fireEvent(window, new Event('pageshow'));
+    await user.keyboard('{Enter}');
+
+    expect(go).toHaveBeenCalledTimes(2);
+  });
+
+  it('libera a seta quando a rota muda', async () => {
+    const user = userEvent.setup();
+    openAt('/quem-somos');
+    await goThroughMenu(user, 'Código de conduta');
+    await goThroughMenu(user, 'Fotos');
+    const go = vi.spyOn(window.history, 'go');
+
+    await user.click(backLink());
+    await findHeading('Código de conduta');
+    await user.click(backLink());
+
+    expect(await findHeading('Quem somos')).toBeInTheDocument();
+    expect(go).toHaveBeenCalledTimes(2);
+  });
+
+  it.each(['ctrlKey', 'metaKey', 'shiftKey'])(
+    'deixa o "Pular para o conteúdo" com o navegador quando há %s',
+    (modifier) => {
+      openAt('/quem-somos');
+      const skip = screen.getByRole('link', { name: 'Pular para o conteúdo' });
+
+      const notPrevented = fireEvent.click(skip, { [modifier]: true });
+
+      expect(notPrevented).toBe(true);
+      expect(screen.getByRole('main')).not.toHaveFocus();
+    },
+  );
+
   it('não é desviada pelo "Pular para o conteúdo", que não cria entrada no histórico', async () => {
     const user = userEvent.setup();
     openAt('/quem-somos');
