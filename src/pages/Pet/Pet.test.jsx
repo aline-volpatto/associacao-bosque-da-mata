@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -47,7 +47,7 @@ describe('Página do pet', () => {
     renderPet(slug);
 
     await heading(name);
-    expect(document.title).toBe(documentTitleFor(name));
+    await waitFor(() => expect(document.title).toBe(documentTitleFor(name)));
     expect(screen.getByText(`Espécie: ${especie}`)).toBeVisible();
     expect(screen.getByText('Exemplo')).toBeVisible();
 
@@ -94,7 +94,7 @@ describe('Página do pet', () => {
     renderPet('nao-existe');
 
     await heading(notFoundRoute.title);
-    expect(document.title).toBe(notFoundRoute.documentTitle);
+    await waitFor(() => expect(document.title).toBe(notFoundRoute.documentTitle));
     expect(foundButton()).not.toBeInTheDocument();
   });
 
