@@ -19,7 +19,7 @@ O escopo desenhado pela responsável está em `docs/escopo/escopo-plataforma.exc
 - **Tela 3 — Área do morador:** mesmo layout, com o menu dos itens exclusivos de moradores.
 - **Tela de Ocorrências:** campos Assunto (lista de assuntos do bairro, ex.: infraestrutura; seleção obrigatória), Prioridade (baixa, média, alta, urgente), Endereço da ocorrência, Referência ("perto do..."), relato ("Digite aqui o relato da sua ocorrência..."), Anexar fotos e botão ENVIAR.
 
-Itens do menu: Quem somos · Calendário · Código de conduta · Grupos de WhatsApp* · Ocorrências* · Telefones úteis · Eventos* · Fotos · Parceiros · Espaço Pet* · Faça parte* · Serviços do Bosque. Os itens com * passam a ser exclusivos da área do morador **só na Entrega 2**; na Entrega 1 todos ficam no menu público.
+Itens do menu: Quem somos · Calendário · Código de conduta · Grupos de WhatsApp* · Ocorrências* · Telefones úteis · Eventos* · Fotos · Parceiros · Espaço Pet* · Faça parte* · Serviços do Bosque. Os itens com * passam a ser exclusivos da área do morador **só na Entrega 2**; na Entrega 1 todos ficam no menu público. "Reuniões e atas" não está no desenho: entrou no menu, antes de "Faça parte", por pedido da responsável (AB-054, 08/12/2026).
 
 ### Entrega 1 — escopo (decisões da responsável em 04/12/2026)
 
@@ -29,7 +29,7 @@ Tela 1 com todas as páginas do menu e Tela 2 com login **não funcional** (sem 
 - Repositório: `github.com/aline-volpatto/associacao-bosque-da-mata`, público, licença MIT (vai para o portfólio como projeto feito por agentes de IA, então o repositório precisa estar no padrão: README, testes, CI, PRs documentados). Não tem relação com o Velocikart: só herda o modo de trabalho; nada é copiado de lá.
 - Cabeçalho: o mesmo logo do Serviços do Bosque, com "Associação de Moradores" no lugar de "Lista de produtos e serviços"; menu hambúrguer e link "Área do morador" (leva à Tela 2).
 - Rodapé: crédito "Desenvolvido por Aline Volpatto" com ícones para o GitHub (`github.com/aline-volpatto`) e o portfólio (`https://portfolio-aline-volpatto.netlify.app/`) e "Contato da associação em breve" (ainda não existe contato oficial).
-- Parceiros e Espaço Pet usam **dados fictícios com selo "exemplo"**, sem nomes, rostos, telefones ou endereços reais. **Eventos e Fotos nunca usam dados fictícios.**
+- Parceiros e Espaço Pet usam **dados fictícios com selo "exemplo"**, sem nomes, rostos, telefones ou endereços reais. **Eventos e Fotos nunca usam dados fictícios.** Exceção autorizada (AB-054): a próxima reunião de "Reuniões e atas" é fictícia.
 - Todo formulário desta entrega (login, cadastro, Ocorrências, Espaço Pet, Faça parte) tem todos os campos validados com **`zod`**, mensagens acessíveis e o aviso visível de que é um exemplo e ainda vai entrar em funcionamento. Nenhum dado sai do navegador: sem requisições, sem upload, sem armazenamento.
 
 **Páginas**
@@ -48,6 +48,7 @@ Tela 1 com todas as páginas do menu e Tela 2 com login **não funcional** (sem 
 - **Fotos:** na Entrega 1, apenas um link **inativo** com o nome do evento (Natal do Bosque) e uma breve explicação de que as fotos estarão disponíveis após o evento. Sem álbuns de exemplo. A busca por evento e a página do álbum ficam para quando houver fotos.
 - **Parceiros:** página dedicada aos parceiros do bairro (exemplos marcados).
 - **Espaço Pet:** adoção e pets perdidos (exemplos fictícios com selo). Cada pet tem uma página com suas fotos (ilustrações de exemplo), visível a todos; o pet perdido tem o botão **"Achei esse pet"**, que futuramente aciona um aviso na plataforma (na Entrega 1, só um aviso de exemplo, sem envio). Formulário mínimo de registro de pet.
+- **Reuniões e atas (AB-054):** "Próxima reunião" (data, horário, pautas explicadas e o aviso de que o link ficará disponível ali 30 minutos antes) e "Reuniões anteriores" (lugar da gravação no Meet e da ata; por enquanto, sem reuniões registradas). A reunião é **fictícia**, com selo "exemplo" e texto claro, sem nomes de pessoas, link de reunião ou regras estatutárias; não entra no Calendário nem em Eventos. Liberar o link, hospedar vídeos e atas e controlar acesso ficam para depois.
 - **Faça parte:** para moradores que querem ser voluntários do bairro, com formulário de exemplo mínimo (áreas de interesse e disponibilidade).
 - **Serviços do Bosque:** a lista de prestadores existe dentro da plataforma, com busca, categorias e página de cada profissional (AB-041 a AB-044, decisão da responsável em 07/12/2026, que confirmou a autorização dos prestadores). O menu abre a página interna `/servicos-do-bosque` (AB-042); o site `https://servicosbosquedamata.netlify.app` continua no ar: um cadastro novo ou alterado precisa entrar nos dois.
 
