@@ -53,13 +53,14 @@ describe('MenuDrawer', () => {
     expect(getOpener()).toHaveAttribute('aria-controls', container.querySelector('dialog').id);
   });
 
-  it('mostra os 12 itens na ordem do desenho', async () => {
+  it('mostra os 13 itens na ordem do desenho', async () => {
     const { user } = renderMenu();
     const dialog = await openMenu(user);
     expect(getOpener()).toHaveAttribute('aria-expanded', 'true');
     expect(within(dialog).getAllByRole('link').map((link) => link.textContent)).toEqual([
       'Quem somos',
       'Calendário',
+      'Reuniões e atas',
       'Código de conduta',
       'Grupos de WhatsApp',
       'Ocorrências',

@@ -26,6 +26,7 @@ describe('App: rotas', () => {
     '/cadastro',
     '/quem-somos',
     '/calendario',
+    '/reunioes-e-atas',
     '/codigo-de-conduta',
     '/grupos-de-whatsapp',
     '/ocorrencias',
@@ -49,6 +50,7 @@ describe('App: rotas', () => {
     ['/cadastro', 'Cadastro'],
     ['/quem-somos', 'Quem somos'],
     ['/calendario', 'Calendário'],
+    ['/reunioes-e-atas', 'Reuniões e atas'],
     ['/codigo-de-conduta', 'Código de conduta'],
     ['/grupos-de-whatsapp', 'Grupos de WhatsApp'],
     ['/ocorrencias', 'Ocorrências'],
@@ -148,6 +150,7 @@ describe('routes.js: itens do menu', () => {
     expect(menuItems.map((item) => item.label)).toEqual([
       'Quem somos',
       'Calendário',
+      'Reuniões e atas',
       'Código de conduta',
       'Grupos de WhatsApp',
       'Ocorrências',
