@@ -19,6 +19,7 @@ O desenho original está em [`docs/escopo/`](docs/escopo/). O cabeçalho tem o l
 | Cadastro | `/cadastro` | Cadastro de morador de exemplo |
 | Quem somos | `/quem-somos` | Texto sobre a iniciativa (provisório) |
 | Calendário | `/calendario` | 2026 e 2027, com feriados e eventos |
+| Reuniões e atas | `/reunioes-e-atas` | Reunião fictícia com selo, sem link; ainda sem gravações ou atas |
 | Código de conduta | `/codigo-de-conduta` | "Em breve" |
 | Grupos de WhatsApp | `/grupos-de-whatsapp` | Dois grupos de exemplo, sem link |
 | Ocorrências | `/ocorrencias` | Formulário de exemplo, com anexo de fotos |

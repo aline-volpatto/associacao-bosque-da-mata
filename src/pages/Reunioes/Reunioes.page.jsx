@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import usePageTitle from '../../hooks/usePageTitle.js';
+import { toDayKey } from '../../lib/calendar.js';
 import { getReunioes } from '../../services/index.js';
+import useToday from '../Calendario/useToday.js';
 import { formatData } from '../Eventos/formatEvento.js';
 import ProximaReuniao from './ProximaReuniao.jsx';
 import './Reunioes.css';
@@ -12,6 +14,10 @@ export default function Reunioes({ title, documentTitle }) {
   // null enquanto carrega: é também o que sai na pré-renderização.
   const [reunioes, setReunioes] = useState(null);
   const [falhou, setFalhou] = useState(false);
+  const today = useToday();
+  // No próprio dia a reunião ainda aparece; depois dele, deixa de ser a "próxima".
+  const proxima = reunioes?.proxima;
+  const marcada = proxima && (!today || proxima.data >= toDayKey(today)) ? proxima : null;
 
   useEffect(() => {
     let ativo = true;
@@ -37,8 +43,8 @@ export default function Reunioes({ title, documentTitle }) {
         <>
           <section aria-labelledby="proxima-reuniao">
             <h2 id="proxima-reuniao">Próxima reunião</h2>
-            {reunioes.proxima ? (
-              <ProximaReuniao reuniao={reunioes.proxima} />
+            {marcada ? (
+              <ProximaReuniao reuniao={marcada} />
             ) : (
               <p>Ainda não há reunião marcada.</p>
             )}

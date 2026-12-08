@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { setClock } from '../../lib/date.js';
 import { menuItems, routes } from '../../routes.js';
 import * as services from '../../services/index.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';
@@ -24,7 +25,28 @@ const findProxima = () => screen.findByRole('region', { name: 'Próxima reunião
 const findAnteriores = () => screen.findByRole('region', { name: 'Reuniões anteriores' });
 
 describe('Página Reuniões e atas', () => {
-  afterEach(() => vi.clearAllMocks());
+  beforeEach(() => setClock(() => new Date('2026-12-08T12:00:00')));
+  afterEach(() => {
+    setClock();
+    vi.clearAllMocks();
+  });
+
+  it('ainda mostra a reunião no próprio dia', async () => {
+    setClock(() => new Date('2027-03-10T23:00:00'));
+    renderPage();
+
+    expect(within(await findProxima()).getByText('19h')).toBeInTheDocument();
+  });
+
+  it('depois da data, avisa que não há reunião marcada', async () => {
+    setClock(() => new Date('2027-03-11T00:30:00'));
+    renderPage();
+    const proxima = within(await findProxima());
+
+    expect(proxima.getByText('Ainda não há reunião marcada.')).toBeInTheDocument();
+    expect(proxima.queryByText('19h')).not.toBeInTheDocument();
+    expect(proxima.queryByText('Exemplo')).not.toBeInTheDocument();
+  });
 
   it('está no menu, com o título como h1 e no documento', async () => {
     renderPage();
