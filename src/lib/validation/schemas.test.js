@@ -7,6 +7,7 @@ import {
   loginSchema,
   ocorrenciaSchema,
   petSchema,
+  presencaSchema,
 } from './schemas.js';
 import { MB } from './files.js';
 import { maskCpf, syntheticCpf, withWrongCheckDigit } from './test-cpf.js';
@@ -224,5 +225,78 @@ describe('facaParteSchema (H9)', () => {
     expect(errorsOf(facaParteSchema, { areas: ['hackear'], dias: ['dias-uteis'], turnos: ['tarde'] }).areas).toBe(
       'Marque pelo menos uma área de interesse.',
     );
+  });
+});
+
+describe('presencaSchema (AB-053)', () => {
+  // Nomes genéricos: não são de ninguém.
+  const lista = (total) => Array.from({ length: total }, (_, i) => `Pessoa ${i + 1}`);
+  const presenca = (total, extra) => ({ pessoas: String(total), nomes: lista(total).join('\n'), ...extra });
+
+  it.each([
+    ['1', 1],
+    ['20', 20],
+    [' 4 ', 4],
+  ])('aceita "%s" pessoas, sem observação, e devolve um número', (pessoas, total) => {
+    const nomes = lista(total);
+    expect(presencaSchema.parse({ pessoas, nomes: nomes.join('\n') })).toEqual({
+      pessoas: total,
+      nomes,
+      observacao: '',
+    });
+  });
+
+  it.each(['', '   ', undefined, '0', '21', '-1', '2,5', '2.0', '1e1', 'duas', '999999999999999999999'])(
+    'recusa "%s" pessoas, apontando o campo',
+    (pessoas) => {
+      expect(Object.keys(errorsOf(presencaSchema, { pessoas, nomes: 'Pessoa Um' }))).toEqual(['pessoas']);
+    },
+  );
+
+  it('aceita observação de até 500 caracteres e recusa a partir de 501', () => {
+    expect(errorsOf(presencaSchema, presenca(2, { observacao: 'a'.repeat(500) }))).toEqual({});
+    expect(errorsOf(presencaSchema, presenca(2, { observacao: 'a'.repeat(501) }))).toEqual({
+      observacao: 'A observação pode ter no máximo 500 caracteres.',
+    });
+  });
+
+  it('não leva dados do morador adiante', () => {
+    const dados = presenca(2, { nome: 'x', email: 'x', telefone: 'x' });
+    expect(presencaSchema.parse(dados)).toEqual({ pessoas: 2, nomes: lista(2), observacao: '' });
+  });
+
+  it('conta só as linhas com texto, em qualquer quebra de linha', () => {
+    const dados = { pessoas: '2', nomes: '\r\n  Pessoa Um  \r\n\r\n   \nPessoa Dois\n' };
+    expect(presencaSchema.parse(dados).nomes).toEqual(['Pessoa Um', 'Pessoa Dois']);
+  });
+
+  it.each([undefined, '', '  \n \n'])('exige os nomes (%j)', (nomes) => {
+    expect(errorsOf(presencaSchema, { pessoas: '1', nomes })).toEqual({
+      nomes: 'Escreva o nome de todas as pessoas que irão, um por linha.',
+    });
+  });
+
+  it.each([
+    ['2', 'Pessoa Um', 'Você informou 2 pessoas e escreveu 1 nome.'],
+    ['1', 'Pessoa Um\nPessoa Dois', 'Você informou 1 pessoa e escreveu 2 nomes.'],
+  ])('recusa quantidade de nomes diferente (%s pessoas)', (pessoas, nomes, inicio) => {
+    expect(errorsOf(presencaSchema, { pessoas, nomes }).nomes).toBe(
+      `${inicio} Escreva um nome por linha, um para cada pessoa.`,
+    );
+  });
+
+  it('aceita nomes de 2 a 100 caracteres e aponta o nome fora do limite', () => {
+    const nomes = (segundo) => ({ pessoas: '2', nomes: `Pessoa Um\n${segundo}` });
+    const mensagem = 'O 2º nome precisa ter de 2 a 100 caracteres.';
+
+    expect(errorsOf(presencaSchema, nomes('ab'))).toEqual({});
+    expect(errorsOf(presencaSchema, nomes('a'.repeat(100)))).toEqual({});
+    expect(errorsOf(presencaSchema, nomes('a'))).toEqual({ nomes: mensagem });
+    expect(errorsOf(presencaSchema, nomes('a'.repeat(101)))).toEqual({ nomes: mensagem });
+  });
+
+  it('mostra a diferença de quantidade junto com o erro de outro campo', () => {
+    const dados = { pessoas: '3', nomes: 'Pessoa Um', observacao: 'a'.repeat(501) };
+    expect(Object.keys(errorsOf(presencaSchema, dados)).sort()).toEqual(['nomes', 'observacao']);
   });
 });
