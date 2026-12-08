@@ -1,8 +1,9 @@
+/* Selo, texto e complemento empilhados e alinhados à esquerda, em qualquer largura. */
 .example-form-notice {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
   margin: 0 0 1.5rem;
   padding: 0.9rem 1rem;
   color: var(--color-text);
@@ -14,14 +15,9 @@
 
 .example-form-notice__text {
   margin: 0;
-  flex: 1 1 16rem;
 }
 
-/* Complemento opcional (children): ocupa a linha inteira, abaixo do texto padrão. */
-.example-form-notice__extra {
-  flex-basis: 100%;
-}
-
+/* Complemento opcional (children), abaixo do texto padrão. */
 .example-form-notice__extra > :first-child {
   margin-top: 0;
 }
