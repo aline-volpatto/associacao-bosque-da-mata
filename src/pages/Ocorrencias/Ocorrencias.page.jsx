@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ExampleFormNotice, { ExampleSubmitStatus } from '../../components/ExampleFormNotice/ExampleFormNotice.jsx';
 import ErrorSummary from '../../components/Form/ErrorSummary.jsx';
+import FileField from '../../components/Form/FileField.jsx';
 import FormField from '../../components/Form/FormField.jsx';
 import usePageTitle from '../../hooks/usePageTitle.js';
 import { useZodForm } from '../../hooks/useZodForm.js';
+import { acceptAttribute, PHOTO_RULES } from '../../lib/validation/files.js';
 import { ASSUNTOS, ocorrenciaSchema, PRIORIDADES } from '../../lib/validation/schemas.js';
 import { submitExemplo } from '../../services/index.js';
 import './Ocorrencias.css';
@@ -18,14 +20,14 @@ const NOTICE_ID = 'ocorrencia-aviso';
 const SUBMIT_NOTE_ID = 'ocorrencia-aviso-envio';
 
 // Ordem dos campos na tela (a do desenho), usada também no resumo de erros.
-const FIELD_ORDER = ['relato', 'assunto', 'prioridade', 'endereco', 'referencia'];
-const INITIAL_VALUES = Object.fromEntries(FIELD_ORDER.map((field) => [field, '']));
+const FIELD_ORDER = ['relato', 'assunto', 'prioridade', 'endereco', 'referencia', 'fotos'];
+const INITIAL_VALUES = { relato: '', assunto: '', prioridade: '', endereco: '', referencia: '', fotos: [] };
 
 const byScreenOrder = (a, b) => FIELD_ORDER.indexOf(a.field) - FIELD_ORDER.indexOf(b.field);
 
 export default function Ocorrencias({ title, documentTitle }) {
   usePageTitle(documentTitle);
-  const { values, errors, errorList, submitCount, handleChange, handleSubmit } = useZodForm(
+  const { values, errors, errorList, submitCount, setValue, handleChange, handleSubmit } = useZodForm(
     ocorrenciaSchema,
     INITIAL_VALUES,
   );
@@ -83,6 +85,18 @@ export default function Ocorrencias({ title, documentTitle }) {
         <FormField {...fieldProps('prioridade')} as="select" label="Prioridade" options={PRIORIDADES} required />
         <FormField {...fieldProps('endereco')} label="Endereço da ocorrência" placeholder="Rua ..." required />
         <FormField {...fieldProps('referencia')} label="Referência (opcional)" placeholder="perto do..." />
+        {/* Das fotos só se conferem nome, tipo e tamanho: não são lidas, enviadas nem guardadas. */}
+        <FileField
+          id="fotos"
+          label="Anexar fotos (opcional)"
+          buttonLabel="Escolher fotos"
+          multiple
+          accept={acceptAttribute(PHOTO_RULES)}
+          files={values.fotos}
+          onChange={(files) => setValue('fotos', files)}
+          error={errors.fotos}
+          hint="Até 3 fotos JPEG, PNG ou WebP, de até 5 MB cada. Elas não são abertas nem enviadas."
+        />
 
         <p id={SUBMIT_NOTE_ID} className="ocorrencias__submit-note">
           Exemplo: esta ocorrência não será enviada a ninguém.

@@ -30,6 +30,16 @@ const FIELDS = {
 const field = ({ role, label }) => screen.getByRole(role, { name: label });
 
 const submitButton = () => screen.getByRole('button', { name: 'ENVIAR' });
+// Há duas regiões "status" na tela: a contagem de fotos e o resultado do envio (a última).
+const submitStatus = () => screen.getAllByRole('status').at(-1);
+const photosInput = () => screen.getByLabelText(/^Anexar fotos/);
+
+// O conteúdo é irrelevante (nunca é lido): o tamanho é só declarado.
+function makePhoto(name, { type = 'image/jpeg', size = 1024 } = {}) {
+  const file = new File(['x'], name, { type, lastModified: 1 });
+  Object.defineProperty(file, 'size', { value: size });
+  return file;
+}
 
 async function fillValidForm(user) {
   await user.type(field(FIELDS.relato), 'Buraco grande no meio da rua.');
@@ -90,8 +100,8 @@ describe('Página Ocorrências', () => {
     expect(screen.getByRole('form', { name: 'Registrar ocorrência' })).toBeInTheDocument();
   });
 
-  it('tem os campos do desenho, as opções de assunto e prioridade e nenhum anexo (AB-032)', () => {
-    const { container } = renderPage();
+  it('tem os campos do desenho e as opções de assunto e prioridade', () => {
+    renderPage();
     const options = (name) => within(field(name)).getAllByRole('option').map((option) => option.textContent);
 
     expect(options(FIELDS.assunto)).toEqual([
@@ -106,7 +116,6 @@ describe('Página Ocorrências', () => {
     expect(field(FIELDS.relato)).toHaveAttribute('placeholder', 'Digite aqui o relato da sua ocorrência...');
     expect(field(FIELDS.referencia)).toHaveAttribute('placeholder', 'perto do...');
     expect(field(FIELDS.referencia)).not.toHaveAttribute('aria-required');
-    expect(container.querySelector('input[type="file"]')).toBeNull();
   });
 
   it('não permite envio nativo e desliga o preenchimento automático', () => {
@@ -140,7 +149,7 @@ describe('Página Ocorrências', () => {
     expect(field(FIELDS.prioridade)).toHaveAccessibleDescription(/Selecione a prioridade/);
     expect(field(FIELDS.endereco)).toHaveAccessibleDescription(/Preencha o endereço da ocorrência\./);
     expect(field(FIELDS.referencia)).not.toHaveAttribute('aria-invalid');
-    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    expect(submitStatus()).toBeEmptyDOMElement();
   });
 
   it('valida o tamanho da referência', async () => {
@@ -153,7 +162,7 @@ describe('Página Ocorrências', () => {
     await user.click(submitButton());
 
     expect(field(FIELDS.referencia)).toHaveAccessibleDescription(/pode ter no máximo 200 caracteres/);
-    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    expect(submitStatus()).toBeEmptyDOMElement();
   });
 
   it('no envio válido mostra a mensagem de exemplo e a limpa num envio inválido', async () => {
@@ -164,13 +173,13 @@ describe('Página Ocorrências', () => {
     await user.click(submitButton());
 
     expect(await screen.findByText(SENT_MESSAGE)).toBeVisible();
-    expect(screen.getByRole('status')).toHaveTextContent(SENT_MESSAGE);
+    expect(submitStatus()).toHaveTextContent(SENT_MESSAGE);
     expect(screen.queryByRole('group', { name: /Corrija os campos/ })).not.toBeInTheDocument();
 
     await user.clear(field(FIELDS.endereco));
     await user.click(submitButton());
 
-    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    expect(submitStatus()).toBeEmptyDOMElement();
   });
 
   it('não faz requisições nem grava nada no navegador', async () => {
@@ -204,6 +213,8 @@ describe('Página Ocorrências', () => {
       expect(field(name)).toHaveFocus();
     }
     await user.tab();
+    expect(photosInput()).toHaveFocus();
+    await user.tab();
     expect(submitButton()).toHaveFocus();
 
     await user.keyboard('{Enter}');
@@ -219,5 +230,118 @@ describe('Página Ocorrências', () => {
     await user.click(submitButton());
 
     await expectNoA11yViolations(container);
+  });
+
+  describe('Anexar fotos', () => {
+    const MAX_SIZE = 5 * 1024 * 1024;
+    // applyAccept: false simula quem ignora o filtro do seletor de arquivos.
+    const setup = () => userEvent.setup({ applyAccept: false });
+
+    it('é opcional, aceita só imagens e tem o botão "Escolher fotos"', () => {
+      renderPage();
+      const input = photosInput();
+
+      expect(input).toHaveAccessibleName('Anexar fotos (opcional)');
+      expect(input).toHaveAccessibleDescription(/Até 3 fotos JPEG, PNG ou WebP, de até 5 MB cada\./);
+      expect(input).toHaveAttribute('accept', 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp');
+      expect(input).toHaveAttribute('multiple');
+      expect(input).not.toHaveAttribute('aria-required');
+      expect(screen.getByText('Escolher fotos')).toBeVisible();
+    });
+
+    it('aceita 3 fotos, nos três formatos e no limite de tamanho', async () => {
+      const user = setup();
+      renderPage();
+      await fillValidForm(user);
+      await user.upload(photosInput(), [
+        makePhoto('rua.jpg', { size: MAX_SIZE }),
+        makePhoto('poste.png', { type: 'image/png' }),
+        makePhoto('muro.webp', { type: 'image/webp' }),
+      ]);
+
+      await user.click(submitButton());
+
+      expect(await screen.findByText(SENT_MESSAGE)).toBeVisible();
+      expect(photosInput()).not.toHaveAttribute('aria-invalid');
+    });
+
+    it.each([
+      ['tipo', [makePhoto('laudo.pdf', { type: 'application/pdf' })], /"laudo\.pdf" não é aceito/],
+      ['extensão que não combina com o tipo', [makePhoto('rua.exe')], /"rua\.exe" não é aceito/],
+      ['tamanho', [makePhoto('grande.jpg', { size: MAX_SIZE + 1 })], /"grande\.jpg" passa de 5 MB/],
+      ['arquivo vazio', [makePhoto('vazia.jpg', { size: 0 })], /"vazia\.jpg" está vazio/],
+      ['quantidade', ['1', '2', '3', '4'].map((n) => makePhoto(`${n}.jpg`)), /no máximo 3 fotos\. Você escolheu 4\./],
+    ])('rejeita %s com mensagem ligada ao campo e no resumo', async (_case, files, message) => {
+      const user = setup();
+      const { container } = renderPage();
+      await fillValidForm(user);
+      await user.upload(photosInput(), files);
+
+      await user.click(submitButton());
+
+      const summary = screen.getByRole('group', { name: /Corrija os campos/ });
+      expect(summary).toHaveFocus();
+      expect(within(summary).getByRole('link', { name: message })).toHaveAttribute('href', '#fotos');
+      expect(photosInput()).toHaveAttribute('aria-invalid', 'true');
+      expect(photosInput()).toHaveAccessibleDescription(message);
+      expect(screen.queryByText(SENT_MESSAGE)).not.toBeInTheDocument();
+      await expectNoA11yViolations(container);
+    });
+
+    it('lista as fotos e, ao remover a que sobra, libera o envio', async () => {
+      const user = setup();
+      renderPage();
+      await fillValidForm(user);
+      await user.upload(
+        photosInput(),
+        ['1', '2', '3', '4'].map((n) => makePhoto(`${n}.jpg`)),
+      );
+      await user.click(submitButton());
+
+      await user.click(screen.getByRole('button', { name: 'Remover 2.jpg' }));
+
+      const list = screen.getByRole('list', { name: '3 arquivos escolhidos.' });
+      expect(within(list).getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+        expect.stringContaining('1.jpg'),
+        expect.stringContaining('3.jpg'),
+        expect.stringContaining('4.jpg'),
+      ]);
+      expect(photosInput()).toHaveFocus();
+      expect(photosInput()).not.toHaveAttribute('aria-invalid');
+
+      await user.click(submitButton());
+
+      expect(await screen.findByText(SENT_MESSAGE)).toBeVisible();
+    });
+
+    it('não lê, não pré-visualiza, não envia nem guarda as fotos', async () => {
+      const readSpies = ['readAsArrayBuffer', 'readAsBinaryString', 'readAsDataURL', 'readAsText'].map((method) =>
+        vi.spyOn(FileReader.prototype, method),
+      );
+      const fetchSpy = vi.fn();
+      vi.stubGlobal('fetch', fetchSpy);
+      const objectUrlSpy = vi.fn(); // o jsdom não implementa createObjectURL
+      vi.stubGlobal('URL', Object.assign(class extends URL {}, { createObjectURL: objectUrlSpy }));
+      const xhrSpy = vi.spyOn(XMLHttpRequest.prototype, 'send');
+      const storageSpy = vi.spyOn(Storage.prototype, 'setItem');
+      const photo = makePhoto('rua.jpg');
+      const contentSpies = ['arrayBuffer', 'text', 'stream', 'slice'].map((method) => {
+        const spy = vi.fn();
+        Object.defineProperty(photo, method, { value: spy });
+        return spy;
+      });
+      const user = setup();
+      renderPage();
+      await fillValidForm(user);
+
+      await user.upload(photosInput(), photo);
+      await user.click(submitButton());
+      await screen.findByText(SENT_MESSAGE);
+
+      for (const spy of [...readSpies, ...contentSpies, fetchSpy, objectUrlSpy, xhrSpy, storageSpy]) {
+        expect(spy).not.toHaveBeenCalled();
+      }
+      expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    });
   });
 });

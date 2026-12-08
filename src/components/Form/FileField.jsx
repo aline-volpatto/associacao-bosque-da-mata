@@ -17,7 +17,8 @@ function countMessage(count) {
  * Os limites (tipo, tamanho, quantidade) são validados por quem usa o campo e descritos em `hint`.
  *
  * O input nativo fica visualmente escondido (continua focável pelo teclado e lido pelo leitor
- * de tela); no lugar aparece um botão "Escolher arquivo(s)" que é parte do rótulo.
+ * de tela); no lugar aparece um botão que é parte do rótulo. O texto dele é "Escolher arquivo(s)"
+ * ou o que vier em `buttonLabel`.
  *
  * Uso com o `useZodForm` (AB-014):
  *   <FileField id="fotos" label="Anexar fotos" multiple accept="image/jpeg,image/png,image/webp"
@@ -34,6 +35,7 @@ export default function FileField({
   hint,
   error,
   required = false,
+  buttonLabel = multiple ? 'Escolher arquivos' : 'Escolher arquivo',
 }) {
   const inputRef = useRef(null);
 
@@ -70,7 +72,7 @@ export default function FileField({
           className={`form-field__file-button${error ? ' form-field__file-button--invalid' : ''}`}
           aria-hidden="true"
         >
-          {multiple ? 'Escolher arquivos' : 'Escolher arquivo'}
+          {buttonLabel}
         </span>
       </label>
       <FieldMessages fieldId={id} hint={hint} error={error} />
