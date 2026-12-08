@@ -6,15 +6,15 @@ Consolidado em 08/12/2026, no fechamento da Entrega 1 (AB-036).
 
 - **Entrega atual:** 1. Nenhuma outra está autorizada.
 - **Issues:** 45 (AB-001 a AB-045). 44 fechadas; falta a AB-036 (#36), esta.
-- **PRs:** 44 com merge na `main`, feitos pela responsável. O PR da AB-036 ainda não foi aberto.
+- **PRs:** 44 com merge na `main`, feitos pela responsável. O PR da AB-036 (#90) está aberto, aguardando a revisão dela.
 - **CI da `main`:** verde na execução do merge do PR #89.
 - **Publicação:** não há registro de que o site tenha sido publicado.
 
 ## Prazo
 
-O prazo definido era 04/12/2026, com as ondas 4 e 5 podendo ficar para o dia seguinte (D3 e D15). Ele não foi cumprido: em 08/12/2026 ainda havia merges da onda 4, e a AB-036 está em andamento.
+O prazo definido era 04/12/2026, com as ondas 4 e 5 podendo ficar para o dia seguinte (D3 e D15). Ele não foi cumprido: em 08/12/2026 ainda havia merges da onda 4, e a AB-036 aguarda revisão.
 
-Falta: PR da AB-036, merge pela responsável, pendências abaixo e publicação. Novo prazo a definir pela responsável.
+Falta: revisão e merge do PR #90 pela responsável, pendências abaixo e publicação. Novo prazo a definir pela responsável.
 
 ## Autorizações recebidas
 
@@ -211,7 +211,7 @@ Todos os PRs abaixo têm merge, exceto o da AB-036. "Commits" não conta o commi
 | AB-033 (#33) | 4 | `AB-033-pagina-do-pet` | #88 | 2 |
 | AB-034 (#34) | 4 | `AB-034-espaco-pet-registrar` | #86 | 4 |
 | AB-035 (#35) | 4 | `AB-035-calendario-eventos-feriados` | #87 | 3 |
-| AB-036 (#36) | 5 | `AB-036-readme-status-final` | em andamento | — |
+| AB-036 (#36) | 5 | `AB-036-readme-status-final` | #90 (aberto) | 5 |
 | AB-037 (#38) | extra | `AB-037-configuracao-agentes` | #39 | 5 |
 | AB-038 (#59) | extra | `AB-038-logo-associacao` | #60 | 4 |
 | AB-039 (#61) | extra | `AB-039-texto-botao-tema` | #62 | 3 |
