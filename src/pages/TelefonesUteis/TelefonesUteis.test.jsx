@@ -38,6 +38,13 @@ describe('Página Telefones úteis', () => {
     expect(document.title).toBe(route.documentTitle);
   });
 
+  it('apresenta a lista como códigos nacionais e serviços de Tijucas/SC', async () => {
+    renderPage();
+    await callLinks();
+
+    expect(screen.getByText(/^Códigos nacionais e serviços de Tijucas\/SC/)).toBeInTheDocument();
+  });
+
   it('lê os dados pelo serviço e mostra um link tel: com nome acessível para cada número', async () => {
     renderPage();
     const links = await callLinks();

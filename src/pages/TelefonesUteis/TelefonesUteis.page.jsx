@@ -38,7 +38,9 @@ export default function TelefonesUteis({ title, documentTitle }) {
   return (
     <article className="telefones">
       <h1 tabIndex={-1}>{title}</h1>
-      <p>Telefones úteis de Tijucas/SC, com a fonte consultada e a data de verificação.</p>
+      <p>
+        Códigos nacionais e serviços de Tijucas/SC, com a fonte consultada e a data de verificação.
+      </p>
 
       {failed && <p role="alert">Não foi possível carregar os telefones. Recarregue a página.</p>}
       {!failed && !telefones && <p role="status">Carregando telefones…</p>}
