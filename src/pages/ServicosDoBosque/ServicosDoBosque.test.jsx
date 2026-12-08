@@ -87,7 +87,7 @@ describe('Página Serviços do Bosque', () => {
     expect(categoryLink('Bolos')).toHaveTextContent('2 profissionais');
   });
 
-  it('busca ao digitar, guarda o termo em ?q= e não mostra telefone nem link de profissional', async () => {
+  it('busca ao digitar, guarda o termo em ?q= e leva à página do profissional, sem mostrar telefone', async () => {
     const { user, container } = await renderPage();
 
     await user.type(searchBox(), 'bolos');
@@ -97,7 +97,11 @@ describe('Página Serviços do Bosque', () => {
     expect(screen.getByText('2 resultados para “bolos”')).toHaveAttribute('role', 'status');
     expect(queryCategories()).not.toBeInTheDocument();
     expect(container).not.toHaveTextContent('0000');
-    expect(within(container.querySelector('article')).queryByRole('link')).not.toBeInTheDocument();
+    const resultLinks = within(container.querySelector('article')).getAllByRole('link');
+    expect(resultLinks.map((link) => link.getAttribute('href'))).toEqual([
+      `${path}/profissional/1`,
+      `${path}/profissional/3`,
+    ]);
 
     await user.clear(searchBox());
     expect(url()).toBe('');

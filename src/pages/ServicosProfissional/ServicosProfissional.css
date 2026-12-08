@@ -1,0 +1,22 @@
+/* Tamanhos em em: o texto do .layout__main cresce com a tela. */
+.profissional {
+  overflow-wrap: anywhere;
+}
+
+.profissional__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.profissional__categories {
+  color: var(--color-muted);
+}
+
+.profissional__contacts {
+  padding: 1em 1.1em;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}

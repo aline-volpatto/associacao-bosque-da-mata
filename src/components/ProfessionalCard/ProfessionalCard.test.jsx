@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { expectNoA11yViolations } from '../../test/a11y.js';
 import ProfessionalCard from './ProfessionalCard.jsx';
 import { WHATSAPP_MESSAGE } from './whatsappMessage.js';
@@ -15,9 +16,11 @@ const professional = {
 
 const renderCard = (changes) =>
   render(
-    <ul>
-      <ProfessionalCard professional={{ ...professional, ...changes }} />
-    </ul>,
+    <MemoryRouter>
+      <ul>
+        <ProfessionalCard professional={{ ...professional, ...changes }} />
+      </ul>
+    </MemoryRouter>,
   );
 
 const whatsAppLinks = () => screen.queryAllByRole('link', { name: /^WhatsApp/ });
@@ -29,6 +32,11 @@ describe('ProfessionalCard', () => {
     expect(screen.getByText('Bolos · Descrição de exemplo')).toBeInTheDocument();
     expect(screen.getByText('(11) 99999-9999')).toBeInTheDocument();
     expect(screen.getByText('(11) 3333-3333')).toBeInTheDocument();
+  });
+
+  it('o nome leva à página do profissional', () => {
+    renderCard();
+    expect(screen.getByRole('link', { name: 'Exemplo Um' })).toHaveAttribute('href', '/servicos-do-bosque/profissional/1');
   });
 
   it('tem link de ligação para cada telefone, com o nome no rótulo', () => {

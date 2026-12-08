@@ -91,6 +91,9 @@ export function getCategories(professionals) {
   return [...map.values()].sort((a, b) => compareAlphabetically(a.nome, b.nome));
 }
 
+/** Endereço da página do profissional (rota /servicos-do-bosque/profissional/:id). */
+export const professionalPath = (id) => `/servicos-do-bosque/profissional/${id}`;
+
 export const findById = (professionals, id) => professionals.find((p) => p.id === String(id)) ?? null;
 
 export const findByCategory = (professionals, slug) =>

@@ -37,6 +37,7 @@ export const routes = [
   route('/faca-parte', 'Faça parte', MENU),
   route('/servicos-do-bosque', 'Serviços do Bosque', MENU),
   route('/servicos-do-bosque/categoria/:categoria', 'Categoria de serviços', { dynamic: true }),
+  route('/servicos-do-bosque/profissional/:id', 'Profissional', { dynamic: true }),
 ];
 
 export const notFoundRoute = route('*', 'Página não encontrada');
