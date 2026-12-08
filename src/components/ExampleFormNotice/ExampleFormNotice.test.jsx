@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -46,6 +48,16 @@ describe('ExampleFormNotice', () => {
     const notice = screen.getByRole('note');
     expect(notice).toHaveTextContent(NOTICE);
     expect(notice.textContent).toMatch(/guardado\.Nenhum arquivo é lido\.$/);
+  });
+
+  // O jsdom não calcula layout: a regra é conferida no próprio CSS.
+  it('empilha selo e texto, alinhados à esquerda, em qualquer largura', () => {
+    const css = readFileSync(resolve('src/components/ExampleFormNotice/ExampleFormNotice.css'), 'utf8');
+    const rule = css.match(/\.example-form-notice \{[^}]*\}/)[0];
+    expect(rule).toMatch(/display: flex;/);
+    expect(rule).toMatch(/flex-direction: column;/);
+    expect(rule).toMatch(/align-items: flex-start;/);
+    expect(css).not.toMatch(/@media|flex-basis|flex-wrap|text-align/);
   });
 
   it('liga o aviso ao formulário por aria-describedby', () => {
