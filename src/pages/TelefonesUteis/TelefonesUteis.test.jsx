@@ -5,7 +5,7 @@ import { telefones } from '../../data/telefones.js';
 import { routes } from '../../routes.js';
 import { getTelefones } from '../../services/index.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';
-import { formatNumber, sourceName, telHref } from './format.js';
+import { formatNumber, telHref } from './format.js';
 import TelefonesUteis, { path } from './TelefonesUteis.page.jsx';
 
 vi.mock('../../services/index.js', async (importOriginal) => {
@@ -42,7 +42,7 @@ describe('Página Telefones úteis', () => {
     renderPage();
     await callLinks();
 
-    expect(screen.getByText(/^Códigos nacionais e serviços de Tijucas\/SC/)).toBeInTheDocument();
+    expect(screen.getByText('Códigos nacionais e serviços de Tijucas/SC.')).toBeInTheDocument();
   });
 
   it('lê os dados pelo serviço e mostra um link tel: com nome acessível para cada número', async () => {
@@ -70,17 +70,24 @@ describe('Página Telefones úteis', () => {
     expect(screen.getByText('0800 048 0196')).toBeInTheDocument();
   });
 
-  it('mostra a fonte e a data de verificação de cada número', async () => {
+  it('mostra só o serviço, o número e o botão de ligar em cada item', async () => {
     renderPage();
     await callLinks();
     const items = screen.getAllByRole('listitem');
 
     expect(items).toHaveLength(telefones.length);
-    telefones.forEach(({ fonte }, index) => {
-      const item = within(items[index]);
-      expect(item.getByRole('link', { name: sourceName(fonte) })).toHaveAttribute('href', fonte);
-      expect(item.getByText('07/12/2026')).toHaveAttribute('datetime', '2026-12-07');
+    telefones.forEach(({ servico, numero }, index) => {
+      expect(items[index].textContent).toBe(`${servico}${formatNumber(numero)}Ligar`);
+      expect(within(items[index]).getAllByRole('link')).toHaveLength(1);
     });
+  });
+
+  it('não mostra fonte, link da fonte nem data de verificação', async () => {
+    const { container } = renderPage();
+    await callLinks();
+
+    expect(container).not.toHaveTextContent(/fonte|verifica|\d{2}\/\d{2}\/\d{4}/i);
+    expect(container.querySelector('a:not([href^="tel:"]), time')).toBeNull();
   });
 
   it('agrupa por categoria, na ordem dos dados', async () => {
