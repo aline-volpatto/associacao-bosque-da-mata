@@ -1,0 +1,32 @@
+.faca-parte {
+  max-width: 65ch;
+}
+
+.faca-parte p {
+  line-height: 1.7;
+}
+
+.faca-parte__submit {
+  min-height: 44px;
+  padding: 0.6rem 1.75rem;
+  font: inherit;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.faca-parte__submit:hover:enabled {
+  background: var(--color-primary-strong);
+}
+
+.faca-parte__submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.faca-parte__submit:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
