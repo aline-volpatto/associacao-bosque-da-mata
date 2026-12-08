@@ -94,6 +94,11 @@ src/
   services/          único caminho das páginas até os dados
   data/              conteúdo estático (eventos, feriados, telefones, prestadores etc.)
   lib/               regras puras (calendário, busca, validação)
+  content/           textos do Início e de Quem somos
+  hooks/             lógica reutilizada pelos componentes
+  styles/            tokens de cor, fontes e estilos globais
+  assets/            ilustrações dos pets de exemplo
+  test/              apoio aos testes
 scripts/             pré-renderização e exportação Excalidraw para PNG
 docs/                escopo, planejamento, fontes, publicação, status e imagens
 brand/referencia/    identidade visual herdada do Serviços do Bosque
@@ -124,7 +129,7 @@ As regras que os agentes seguem estão em [`CLAUDE.md`](CLAUDE.md).
 5. O PR registra o andamento em `docs/status/AB-XXX.md` e traz uma imagem Excalidraw em [`docs/excalidraw/`](docs/excalidraw/), com no máximo cinco commits.
 6. Só a responsável aprova e faz o merge.
 
-Os agentes trabalham em ambiente restrito ([`.claude/settings.json`](.claude/settings.json)): não fazem deploy nem merge, e instalar dependência exige autorização.
+Os agentes trabalham em ambiente restrito: não fazem deploy nem merge, e instalar dependência exige autorização.
 
 Limite conhecido: os agentes não conferiram o visual em navegador (temas claro e escuro, largura de 360 px, leitor de tela). Veja [`PROJECT_STATUS.md`](PROJECT_STATUS.md).
 

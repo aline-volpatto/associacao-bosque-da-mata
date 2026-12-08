@@ -14,7 +14,7 @@ Consolidado em 08/12/2026, no fechamento da Entrega 1 (AB-036).
 
 O prazo definido era 04/12/2026, com as ondas 4 e 5 podendo ficar para o dia seguinte (D3 e D15). Ele não foi cumprido: em 08/12/2026 ainda havia merges da onda 4, e a AB-036 está em andamento.
 
-Falta, sem data estimada: revisões e PR da AB-036, merge pela responsável, pendências abaixo e publicação.
+Falta: PR da AB-036, merge pela responsável, pendências abaixo e publicação. Novo prazo a definir pela responsável.
 
 ## Autorizações recebidas
 
@@ -29,7 +29,6 @@ Falta, sem data estimada: revisões e PR da AB-036, merge pela responsável, pen
 - Mudança de escopo: Serviços do Bosque dentro da plataforma (AB-041 a AB-044), com a confirmação de que os prestadores autorizaram a publicação.
 
 **08/12/2026**
-- Execução da AB-036.
 - Confirmações dadas no chat:
   - o rótulo do telefone 188 está ok;
   - a autorização dos prestadores cobre o site, o repositório público e o botão de WhatsApp;
@@ -51,16 +50,23 @@ A responsável aprovou no preview local o visual das AB-038, AB-039 e AB-040. De
 **Conteúdo a revisar**
 - [ ] Telefones (`docs/fontes/telefones.md`): abrir as três fontes e conferir número por número; plantão do SAMAE; se o SAMAE atende o Bosque da Mata; se SAMAE e Celesc (fora de `.gov.br`) valem como fonte; fonte da Celesc é notícia de 2024; a lista da Anatel não comprova atendimento em Tijucas (em especial 199, 198 e 181); categoria de 100, 180 e 181.
 - [ ] Feriados (`docs/fontes/feriados.md`): abrir as fontes; municipais de 2027 (20/01 e 13/06) inferidos como anuais; 13/06 sem lei identificada; Lei municipal 2.662/2016 não lida; Lei estadual 18.531/2022 lida só pela citação no decreto; Data Magna no domingo ou em 11/08; calendário do TRE-SC não consultado; 25/11 não pesquisado.
-- [ ] Textos redigidos pelos agentes: Início e Quem somos (ainda marcados como provisórios), Login, Cadastro, Ocorrências, Grupos de WhatsApp, Parceiros, Espaço Pet (lista, página e registro) e Faça parte.
+- [ ] Textos redigidos pelos agentes: Início e Quem somos (ainda marcados como provisórios), Login, Cadastro, Ocorrências, Grupos de WhatsApp, Parceiros, Espaço Pet (lista, página e registro), Faça parte, Fotos, Eventos, Código de conduta, Telefones úteis e Serviços do Bosque.
 - [ ] Regras de formulário a confirmar (`docs/status/AB-014.md`): senha, falta de confirmação de senha, espécies de pet, áreas de interesse, disponibilidade, limites de tamanho e campos obrigatórios.
 
 **Dados e privacidade**
 - [ ] Definir como o prestador pede correção ou remoção do cadastro. Um cadastro removido continua no histórico do Git.
 - [ ] Ainda não existe contato oficial da associação (o rodapé diz "em breve").
+- [ ] Guardar o registro da autorização dos prestadores.
+- [ ] Ao atender um pedido de remoção, remover o cadastro também no `servicos-do-bairro`.
+- [ ] Decidir sobre um aviso de privacidade.
 
 **Publicação** (`docs/PUBLICACAO.md`)
+- [ ] Configurações do repositório no GitHub (AB-002): exigir aprovação para workflows de colaboradores externos, manter o token padrão só de leitura e, opcionalmente, ativar o Dependabot para as Actions.
 - [ ] Criar o projeto no Netlify e aplicar os ajustes de segurança do passo 3.1.
 - [ ] Verificar no site publicado os cabeçalhos, a CSP, o `noindex` e o recarregamento de rotas.
+
+**Decisões pendentes**
+- [ ] Rodapé: manter só os ícones ou mostrar também os rótulos "GitHub" e "Portfólio" (`docs/status/AB-012.md`).
 
 **Capturas de tela** (`docs/screenshots/`, ainda não existe)
 - [ ] Não há navegador automatizado no projeto e instalar dependência não está autorizado. A lista de capturas sugeridas está no README.
@@ -68,7 +74,7 @@ A responsável aprovou no preview local o visual das AB-038, AB-039 e AB-040. De
 ## Limitações conhecidas
 
 **Conteúdo que depende de JavaScript**
-- O HTML pré-renderizado de Eventos, Fotos, Parceiros, Telefones úteis, Espaço Pet e página do pet mostra "Carregando…". Os telefones não aparecem sem JavaScript.
+- O HTML pré-renderizado de Eventos, Fotos, Parceiros, Telefones úteis, Espaço Pet, página do pet, Serviços do Bosque, categorias e profissionais mostra "Carregando…". Sem JavaScript, os telefones úteis e os contatos dos prestadores não aparecem.
 - Feriados e eventos do calendário também só aparecem com JavaScript.
 
 **Navegação**
@@ -95,12 +101,10 @@ A responsável aprovou no preview local o visual das AB-038, AB-039 e AB-040. De
 - O axe não mede contraste no jsdom.
 - A hidratação com o tema escuro não tem teste próprio em `src/lib/hydration.test.js`.
 - `docs/excalidraw/AB-037.png` não está no repositório (há só o `.excalidraw`).
-- O histórico do Git guarda, num commit da AB-017, números não confirmados que depois saíram do documento.
 
 **Ideias registradas para depois** (não autorizadas)
 - Responder 404 de verdade para endereço inexistente.
 - Usar o `ExampleBadge` nos selos de texto provisório.
-- Mostrar rótulos junto aos ícones do rodapé.
 - Remover o trecho de link externo sem uso no menu.
 - Serviços do Bosque: categorias como links na página do profissional, lista de telefones em componente próprio, mesma regra de identificador da pré-renderização e mais testes de navegação e acessibilidade.
 - Regra de ESLint impedindo páginas de importar `src/data`.
@@ -143,8 +147,7 @@ O cabeçalho `X-Robots-Tag` só pode ser confirmado no site publicado.
 - Os status não registram achado crítico em aberto.
 - AB-003: corrigida uma injeção de marcação no script Excalidraw.
 - AB-037: dois achados altos na configuração dos agentes. Um foi tratado com regras de negação e proteção da `main` (informada pela responsável); o outro foi registrado como mitigado.
-- AB-037, sem registro de solução (não reverificado): `-d` no fim do `git push`, alguns padrões de arquivo de segredo, espelhamento em `permissions.deny` e `node *` liberado.
-- AB-002, recomendações para as configurações do repositório: aprovar workflows de colaboradores externos, token só de leitura e, opcionalmente, Dependabot.
+- Há itens de endurecimento da AB-037 ainda em aberto (não reverificados).
 - LGPD: ver "Dados e privacidade" acima. Para a Entrega 2, o planejamento pede base legal, aviso de privacidade, acesso restrito e exclusão do comprovante após a aprovação do cadastro.
 
 ## Dependências e acessos externos
@@ -169,7 +172,7 @@ O cabeçalho `X-Robots-Tag` só pode ser confirmado no site publicado.
 
 ## Issues, branches e PRs
 
-Todos os PRs abaixo têm merge. "Commits" não conta o commit de merge. Nenhum passou de cinco.
+Todos os PRs abaixo têm merge, exceto o da AB-036. "Commits" não conta o commit de merge. Nenhum passou de cinco.
 
 | Issue | Onda | Branch (`feature/...`) | PR | Commits |
 |---|---|---|---|---|
