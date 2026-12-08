@@ -45,6 +45,18 @@ describe('pagesToRender', () => {
     ]);
   });
 
+  it('gera uma página por categoria de serviços, com o título dela', () => {
+    const categories = [{ slug: 'categoria-exemplo', documentTitle: 'Categoria exemplo · Site' }];
+    expect(pagesToRender(routes, [], categories).at(-1)).toEqual({
+      path: '/servicos-do-bosque/categoria/categoria-exemplo',
+      documentTitle: 'Categoria exemplo · Site',
+    });
+  });
+
+  it.each(['../fora', 'a/b', ''])('recusa slug de categoria inseguro %j', (slug) => {
+    expect(() => pagesToRender(routes, [], [{ slug }])).toThrow(/Slug de categoria inválido/);
+  });
+
   it.each(['../fora', 'Maiúscula', 'com espaço', 'a/b', ''])('recusa slug inseguro %j', (slug) => {
     expect(() => pagesToRender(routes, [{ slug }])).toThrow(/Slug de pet inválido/);
   });
@@ -194,6 +206,11 @@ describe('hidratação', () => {
     expect(await hydrationMessages(path)).toEqual([]);
   });
 
+  it('uma página de categoria hidrata sem avisos no console', async () => {
+    const [{ slug }] = await entryServer.getCategoriasDeServicos();
+    expect(await hydrationMessages(`/servicos-do-bosque/categoria/${slug}`)).toEqual([]);
+  });
+
   it('controle: HTML de outra rota gera aviso (por isso o main.jsx compara a rota antes de hidratar)', async () => {
     expect((await hydrationMessages('/', '/calendario')).length).toBeGreaterThan(0);
   });
@@ -223,7 +240,14 @@ describe('prerender', () => {
     const total = await prerender({ distDir, ssrDir, loadBundle });
 
     const pets = await entryServer.getPets();
-    expect(total).toBe(staticPaths.length + pets.length + 1);
+    const categories = await entryServer.getCategoriasDeServicos();
+    expect(categories.length).toBeGreaterThan(0);
+    expect(total).toBe(staticPaths.length + pets.length + categories.length + 1);
+    for (const { slug, nome } of categories) {
+      const html = readFileSync(outputFileFor(`/servicos-do-bosque/categoria/${slug}`, distDir), 'utf8');
+      expect(html).toContain(`<title>${escapeHtml(entryServer.documentTitleFor(nome))}</title>`);
+      expect(html).toContain('<meta name="robots" content="noindex, nofollow" />');
+    }
     for (const path of staticPaths) {
       const html = readFileSync(outputFileFor(path, distDir), 'utf8');
       expect(html).toContain(`<h1>${path}</h1>`);
