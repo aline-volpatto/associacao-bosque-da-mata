@@ -73,7 +73,7 @@ const searchBox = () => screen.getByRole('searchbox', { name: 'Buscar serviço, 
 const url = () => screen.getByTestId('url').textContent;
 const listedNames = () =>
   screen.queryAllByRole('listitem').map((item) => item.querySelector('.servicos__name').textContent);
-const categoryButton = (name) => screen.getByRole('button', { name: new RegExp(`^${name} `) });
+const categoryLink = (name) => screen.getByRole('link', { name: new RegExp(`^${name} `) });
 const queryCategories = () => screen.queryByRole('heading', { level: 2, name: 'Categorias' });
 
 describe('Página Serviços do Bosque', () => {
@@ -84,7 +84,7 @@ describe('Página Serviços do Bosque', () => {
     expect(document.title).toBe(route.documentTitle);
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['A', 'B']);
     expect(listedNames()).toEqual(['Árvores', 'Aulas', 'Bolos']);
-    expect(categoryButton('Bolos')).toHaveTextContent('2 profissionais');
+    expect(categoryLink('Bolos')).toHaveTextContent('2 profissionais');
   });
 
   it('busca ao digitar, guarda o termo em ?q= e não mostra telefone nem link de profissional', async () => {
@@ -128,28 +128,15 @@ describe('Página Serviços do Bosque', () => {
     expect(screen.queryByRole('heading', { name: 'Resultados' })).not.toBeInTheDocument();
   });
 
-  it('filtra por categoria só com o teclado, levando e devolvendo o foco', async () => {
+  it('cada categoria é um link para a própria página, usável pelo teclado', async () => {
     const { user } = await renderPage();
 
-    categoryButton('Bolos').focus();
-    await user.keyboard('{Enter}');
+    expect(categoryLink('Árvores')).toHaveAttribute('href', `${path}/categoria/arvores`);
+    expect(categoryLink('Bolos')).toHaveAttribute('href', `${path}/categoria/bolos`);
 
-    expect(screen.getByRole('heading', { level: 2, name: 'Bolos' })).toHaveFocus();
-    expect(listedNames()).toEqual(['Exemplo Um', 'Exemplo Três']);
-
-    await user.tab({ shift: true });
-    expect(screen.getByRole('button', { name: 'Ver todas as categorias' })).toHaveFocus();
-    await user.keyboard('{Enter}');
-    expect(categoryButton('Bolos')).toHaveFocus();
-  });
-
-  it('digitar na busca desfaz o filtro de categoria', async () => {
-    const { user } = await renderPage();
-    await user.click(categoryButton('Árvores'));
-    await user.type(searchBox(), 'aulas');
-    expect(listedNames()).toEqual(['Exemplo Três']);
-    await user.clear(searchBox());
-    expect(queryCategories()).toBeInTheDocument();
+    searchBox().focus();
+    await user.tab();
+    expect(categoryLink('Árvores')).toHaveFocus();
   });
 
   it('volta ao começo quando o link do menu é usado, e recupera o termo com Voltar', async () => {
