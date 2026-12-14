@@ -14,18 +14,14 @@ function readStoredTheme() {
   }
 }
 
-function systemTheme() {
-  const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-  return prefersDark ? THEMES.dark : THEMES.light;
-}
-
 // Fora do navegador (pré-renderização em Node) não há document/window: devolve o tema claro, neutro.
 export function initialTheme() {
   if (typeof window === 'undefined' || typeof document === 'undefined') return THEMES.light;
   const applied = document.documentElement.dataset.theme;
   if (isTheme(applied)) return applied;
   const stored = readStoredTheme();
-  return isTheme(stored) ? stored : systemTheme();
+  // Sem escolha salva, o padrão é sempre o claro: a preferência do sistema é ignorada (AB-059).
+  return isTheme(stored) ? stored : THEMES.light;
 }
 
 // Componentes que usam o tema são avisados quando ele muda.

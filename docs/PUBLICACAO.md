@@ -45,9 +45,28 @@ A partir daí, cada merge na `main` gera um novo deploy automático.
 
 Em **Project configuration** (ou **Site configuration**) → **Build & deploy** → **Continuous deployment**:
 
-- [ ] **Branches:** em *Branch deploys*, deixe publicando **só a `main`** (opção *Deploy only the production branch*).
+- [ ] **Branches:** a `main` é a branch de produção. Em *Branch deploys*, publique **só a `main` e a `staging`** (opção *Let me add individual branches*, adicionando `staging`; ver a seção "Site de teste"). Nenhuma outra branch deve ser publicada.
 - [ ] **Deploy Previews:** desative as prévias de PRs vindos de *forks* (cópias do repositório feitas por outras pessoas) ou exija aprovação antes de publicá-las. Assim ninguém de fora consegue publicar uma versão do site pelo seu Netlify.
 - [ ] **Logs de deploy:** em *Deploy log visibility*, deixe **privados** (*Logs are private*), para que só você veja os registros dos deploys.
+
+## 3.2. Site de teste (staging) e promoção para o site público
+
+Desde a AB-057, as mudanças passam por uma branch `staging` antes de chegar à `main`. A `main` é o site público; a `staging` é o site de teste.
+
+**Uma vez só, no Netlify** (a responsável faz):
+1. **Project configuration** → **Build & deploy** → **Continuous deployment** → **Branches and deploy contexts**.
+2. Em *Production branch*, confirme `main`.
+3. Em *Branch deploys*, escolha **Let me add individual branches** e adicione `staging`.
+4. Depois do primeiro deploy, o site de teste fica em `https://staging--<nome>.netlify.app` (o endereço aparece em **Deploys**).
+5. Confira nele os mesmos itens da seção 4: o `x-robots-tag: noindex, nofollow` vem do `netlify.toml` e vale também para o site de teste. O endereço é aberto a quem tiver o link; a proteção por senha do Netlify depende do plano, conferir antes de contar com ela.
+
+**No dia a dia**
+1. Cada PR de issue tem base `staging`. Quando você faz o merge, só o site de teste muda.
+2. Quando houver mudanças suficientes, peça a promoção. O agente abre um PR **`staging` → `main`** com a lista do que entra e o que conferir.
+3. Confira o site de teste. Se estiver tudo certo, faça o merge da promoção: o Netlify publica a `main` e o site público muda.
+4. Se algo precisar mudar, a correção entra por PR na `staging` e a promoção é atualizada.
+
+A `main` não tem proteção de branch (decisão da responsável). O freio é que só você faz merge.
 
 ## 4. Verificação depois do deploy
 

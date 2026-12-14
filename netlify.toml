@@ -30,9 +30,9 @@
     Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    # interest-cohort foi omitido: o recurso foi descontinuado e o Chrome registra
-    # aviso de "recurso não reconhecido" no console; browsing-topics é o sucessor.
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+    # interest-cohort e browsing-topics foram omitidos de propósito: o Chrome (158, em 14/12/2026)
+    # registra no console "Unrecognized feature" para os dois (AB-061).
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     X-Frame-Options = "DENY"
     # Isola a janela e os recursos do site de outras origens.
     Cross-Origin-Opener-Policy = "same-origin"
