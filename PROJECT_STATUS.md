@@ -1,22 +1,38 @@
 # Status do projeto
 
-Consolidado em 08/12/2026, no fechamento da Entrega 1 (AB-036).
+Consolidado em 14/12/2026, sobre a `staging` em `680f05b` (a `main` está em `bd414e4`).
 
 ## Resumo
 
-- **Entrega atual:** 1. Nenhuma outra está autorizada.
-- **Issues:** 45 (AB-001 a AB-045). 44 fechadas; falta a AB-036 (#36), esta.
-- **PRs:** 44 com merge na `main`, feitos pela responsável. O PR da AB-036 (#90) está aberto, aguardando a revisão dela.
-- **CI da `main`:** verde na execução do merge do PR #89.
-- **Publicação:** não há registro de que o site tenha sido publicado.
+- **Entrega atual:** 1. O escopo da Entrega 2 foi aprovado e incorporado ao `CLAUDE.md` (AB-056), mas **não está autorizado para execução**; o diagnóstico dela ainda não foi feito.
+- **Issues:** 60 (AB-001 a AB-060). 54 fechadas. Abertas: AB-049 (#94, senha forte) e AB-050 (#95, máscaras de CPF e telefone), não iniciadas; AB-057 a AB-059 (#111 a #113), já mergeadas na `staging`, que o GitHub só fecha na promoção para a `main`; AB-060 (#117), esta atualização.
+- **PRs:** 57 com merge, feitos pela responsável. Os de AB-057 a AB-059 (#114 a #116) estão na `staging`; o resto está na `main`.
+- **CI:** verde nos PRs #114 a #116 e na `main`.
+- **Publicação:** o site público **já está no ar** no Netlify (projeto `associacao-moradores-bosque`) e é atualizado a cada merge na `main`.
+
+## Fluxo de publicação (staging)
+
+- `main` é o site público; `staging` é o site de teste (AB-057). Os PRs das issues têm base `staging`; a promoção `staging` → `main` é um PR aberto pelo agente e mergeado só pela responsável. Regras em `CLAUDE.md`, seção "Staging e produção".
+- A `main` **não tem proteção de branch**, por decisão da responsável (o registro da AB-037 que citava um ruleset foi corrigido).
+- **Estado em 14/12/2026:** a `staging` está 3 PRs à frente da `main` (#114 logo, #115 tema claro, #116 fluxo de staging). Nada disso está no site público.
+- **Netlify:** o *Branch deploy* da `staging` foi configurado pela responsável; o primeiro build sai no próximo merge na `staging`. Endereço esperado: `https://staging--associacao-moradores-bosque.netlify.app`. Pelo que a documentação do Netlify informa (lida em 14/12), só deploy de produção custa créditos (15 cada; plano Free com 300 por mês, limite rígido); branch deploys e Deploy Previews custam 0.
+- Para a promoção, o PR deve trazer `Closes #111, #112, #113` etc., porque o GitHub só fecha issues quando o merge chega à branch padrão (`main`).
 
 ## Prazo
 
-O prazo definido era 04/12/2026, com as ondas 4 e 5 podendo ficar para o dia seguinte (D3 e D15). Ele não foi cumprido: em 08/12/2026 ainda havia merges da onda 4, e a AB-036 aguarda revisão.
+O prazo definido era 04/12/2026, com as ondas 4 e 5 podendo ficar para o dia seguinte (D3 e D15). Ele não foi cumprido: os últimos merges da Entrega 1 são de 08/12/2026, com ajustes em 14/12/2026.
 
-Falta: revisão e merge do PR #90 pela responsável, pendências abaixo e publicação. Novo prazo a definir pela responsável.
+Falta: AB-049, AB-050, as pendências abaixo e o fechamento formal da Entrega 1. Novo prazo a definir pela responsável.
+
+**Natal do Bosque:** aconteceu em 13/12/2026. A página Eventos ainda o mostra sem aviso de que já passou.
 
 ## Autorizações recebidas
+
+**14/12/2026**
+- Escopo da Entrega 2 (`docs/ENTREGA-2.md`, incorporado ao `CLAUDE.md` na AB-056): Firebase, sem backend próprio. Execução **não autorizada** ainda.
+- Fluxo com `staging` (AB-057), correção do nome acessível do logo (AB-058) e tema claro por padrão (AB-059).
+- Alterações nas configurações do repositório no GitHub: aprovação de workflows de **todos** os colaboradores externos; Dependabot com alertas e atualizações de segurança ativos.
+- A `main` continua sem proteção de branch.
 
 **04/12/2026**
 - Diagnóstico, arquitetura e backlog da Entrega 1 (`docs/PLANEJAMENTO.md`, decisões D1 a D18).
@@ -34,6 +50,10 @@ Falta: revisão e merge do PR #90 pela responsável, pendências abaixo e public
   - a autorização dos prestadores cobre o site, o repositório público e o botão de WhatsApp;
   - o calendário pode ficar sem a Sexta-feira Santa de 2027 e sem aviso das pendências dos feriados.
 
+- Ajustes pedidos: AB-046 a AB-055 (rodapé, senha, aviso de exemplo, seta de voltar, telefones, confirmação de presença, Reuniões e atas, teste instável).
+- Regra de senha da AB-049: 8 a 16 caracteres, com maiúscula, minúscula e caractere especial; número não é exigido.
+- Exceção na AB-054: a próxima reunião de "Reuniões e atas" é fictícia.
+
 `docs/fontes/telefones.md` e `docs/fontes/feriados.md` ainda mostram esses pontos como pendentes; vale o registro acima.
 
 ## Pendências antes de publicar
@@ -44,6 +64,7 @@ Nada abaixo tem aprovação registrada no repositório.
 - [ ] Temas claro e escuro, inclusive o contraste.
 - [ ] Larguras de 360 px (e 320 px, no logo) até telas grandes.
 - [ ] Teclado e leitor de tela, especialmente o menu lateral, os formulários e o calendário.
+- [ ] Ajustes de 08/12: rodapé (AB-046), ícone de olho (AB-047), aviso de exemplo (AB-048), seta "Voltar" (AB-051), telefones (AB-052), confirmação de presença (AB-053) e Reuniões e atas (AB-054).
 
 A responsável aprovou no preview local o visual das AB-038, AB-039 e AB-040. Depois da aprovação da AB-040 ainda houve ajustes pequenos, não medidos em navegador.
 
@@ -53,12 +74,17 @@ A responsável aprovou no preview local o visual das AB-038, AB-039 e AB-040. De
 - [ ] Textos redigidos pelos agentes: Início e Quem somos (ainda marcados como provisórios), Login, Cadastro, Ocorrências, Grupos de WhatsApp, Parceiros, Espaço Pet (lista, página e registro), Faça parte, Fotos, Eventos, Código de conduta, Telefones úteis e Serviços do Bosque.
 - [ ] Regras de formulário a confirmar (`docs/status/AB-014.md`): senha, falta de confirmação de senha, espécies de pet, áreas de interesse, disponibilidade, limites de tamanho e campos obrigatórios.
 
+- [ ] Reuniões e atas: aprovar a data e as pautas fictícias (10/03/2027, 19h) e a posição no menu.
+- [ ] Confirmar presença: o número de pessoas inclui quem confirma? Aprovar os textos novos.
+- [ ] Seta "Voltar": a página do pet e a página não encontrada ficam com duas voltas.
+
 **Dados e privacidade**
 - [ ] Definir como o prestador pede correção ou remoção do cadastro. Um cadastro removido continua no histórico do Git.
 - [ ] Ainda não existe contato oficial da associação (o rodapé diz "em breve").
 - [ ] Guardar o registro da autorização dos prestadores.
 - [ ] Ao atender um pedido de remoção, remover o cadastro também no `servicos-do-bairro`.
 - [ ] Decidir sobre um aviso de privacidade.
+- [ ] Entrega 2: definir o tratamento dos nomes informados na confirmação de presença (inclusive de crianças) e se Reuniões e atas será só de moradores.
 
 **Publicação** (`docs/PUBLICACAO.md`)
 - [ ] Configurações do repositório no GitHub (AB-002): exigir aprovação para workflows de colaboradores externos, manter o token padrão só de leitura e, opcionalmente, ativar o Dependabot para as Actions.
@@ -72,6 +98,9 @@ A responsável aprovou no preview local o visual das AB-038, AB-039 e AB-040. De
 - [ ] Não há navegador automatizado no projeto e instalar dependência não está autorizado. A lista de capturas sugeridas está no README.
 
 ## Limitações conhecidas
+
+**Confirmação de presença**
+- É um exemplo: nada é enviado nem guardado. Quem preencher não fica registrado para o evento.
 
 **Conteúdo que depende de JavaScript**
 - O HTML pré-renderizado de Eventos, Fotos, Parceiros, Telefones úteis, Espaço Pet, página do pet, Serviços do Bosque, categorias e profissionais mostra "Carregando…". Sem JavaScript, os telefones úteis e os contatos dos prestadores não aparecem.
@@ -112,35 +141,23 @@ A responsável aprovou no preview local o visual das AB-038, AB-039 e AB-040. De
 
 ## Revisões e testes
 
-Os arquivos `docs/status/AB-XXX.md` registram as revisões de QA e Security. Em algumas (AB-023, AB-024 e AB-029), o resultado foi informado ao agente pelo coordenador.
+Os arquivos `docs/status/AB-XXX.md` registram as revisões de QA e Security. Em algumas (AB-023, AB-024, AB-029, AB-046, AB-047, AB-053 e AB-054), o resultado foi informado ao agente pelo coordenador. A AB-055, só de teste, não teve revisão separada.
 
-Vários ajustes feitos depois das revisões passaram **só pelos testes automáticos**, sem nova revisão. Isso está explícito nas AB-026, AB-033 e AB-034.
+Vários ajustes feitos depois das revisões passaram **só pelos testes automáticos**, sem nova revisão. Isso está explícito nas AB-026, AB-033, AB-034, AB-046, AB-047, AB-053 e AB-054.
 
 O visual (claro/escuro, 360 px, leitor de tela) **não foi conferido em navegador pelos agentes**.
 
-## Validação local (08/12/2026, base `f0bfc47`)
+## Validação
 
-| Verificação | Resultado |
-|---|---|
-| `npm run check` | passou |
-| Lint | sem erros |
-| Testes | 843 em 57 arquivos, todos passando |
-| Build | 233 páginas geradas |
-| `npm audit --audit-level=high` | 0 vulnerabilidades |
+**Local (11/12/2026, base `c764518`):** `npm run check` passou; 830 testes em `src` e 93 em `scripts`; build com 234 páginas; `npm audit --audit-level=high` sem vulnerabilidades; `noindex` nas 234 páginas.
 
-### Verificação final de `noindex`
+**Depois dos ajustes de 14/12:** `src` com 831 testes passando e o CI dos PRs #114 a #116 verde.
 
-| Item | Resultado |
-|---|---|
-| Arquivos HTML em `dist/` | 233 |
-| Com `<meta name="robots" content="noindex, nofollow">` | 233 |
-| Sem a meta | 0 |
-| `netlify.toml` | `X-Robots-Tag: noindex, nofollow` no bloco `/*` |
-| `dist/robots.txt` | `Allow: /`, sem `Disallow` |
+**Em navegador real (14/12/2026):** 19 páginas × celular e computador × tema claro e escuro (76 combinações), com os cabeçalhos do `netlify.toml` simulados num servidor local. Resultado: 0 erros de console e de CSP, nenhuma rolagem horizontal de 320 a 1920 px, contraste medido sem falhas, tema sem "piscar", menu pelo teclado ok. Único achado do axe (nome do logo): corrigido na AB-058, com 0 violações depois e os 92 prints idênticos. Os prints e o relatório estão na branch `feature/validacao-entrega-1`, **sem PR**; o resumo está no comentário do PR #108.
 
-As 233 páginas são: 16 rotas fixas, 4 pets, 80 categorias, 132 profissionais e a página 404.
+**Conteúdo conferido em fontes oficiais (14/12/2026):** os três telefones do SAMAE, os feriados de 20/01 e 13/06 de Tijucas e os nomes dos códigos da Anatel. Seguem sem conferência: texto da Lei municipal 2.662/2016, Celesc no site oficial, cobertura dos códigos da Anatel em Tijucas e a regra da Data Magna (só por fonte secundária).
 
-O cabeçalho `X-Robots-Tag` só pode ser confirmado no site publicado.
+**Ainda não validado:** cabeçalhos e CSP no site real, leitor de tela de verdade, Safari e Firefox, celulares físicos.
 
 ## Segurança
 
@@ -172,7 +189,7 @@ O cabeçalho `X-Robots-Tag` só pode ser confirmado no site publicado.
 
 ## Issues, branches e PRs
 
-Todos os PRs abaixo têm merge, exceto o da AB-036. "Commits" não conta o commit de merge. Nenhum passou de cinco.
+Todos os PRs abaixo têm merge, exceto o da AB-060. AB-049 e AB-050 ainda não têm branch nem PR. "Commits" não conta o commit de merge. Nenhum passou de cinco.
 
 | Issue | Onda | Branch (`feature/...`) | PR | Commits |
 |---|---|---|---|---|
@@ -211,7 +228,7 @@ Todos os PRs abaixo têm merge, exceto o da AB-036. "Commits" não conta o commi
 | AB-033 (#33) | 4 | `AB-033-pagina-do-pet` | #88 | 2 |
 | AB-034 (#34) | 4 | `AB-034-espaco-pet-registrar` | #86 | 4 |
 | AB-035 (#35) | 4 | `AB-035-calendario-eventos-feriados` | #87 | 3 |
-| AB-036 (#36) | 5 | `AB-036-readme-status-final` | #90 (aberto) | 5 |
+| AB-036 (#36) | 5 | `AB-036-readme-status-final` | #90 | 5 |
 | AB-037 (#38) | extra | `AB-037-configuracao-agentes` | #39 | 5 |
 | AB-038 (#59) | extra | `AB-038-logo-associacao` | #60 | 4 |
 | AB-039 (#61) | extra | `AB-039-texto-botao-tema` | #62 | 3 |
@@ -221,5 +238,20 @@ Todos os PRs abaixo têm merge, exceto o da AB-036. "Commits" não conta o commi
 | AB-043 (#69) | extra | `AB-043-servicos-categoria` | #85 | 3 |
 | AB-044 (#70) | extra | `AB-044-pagina-profissional` | #89 | 3 |
 | AB-045 (#65) | extra | `AB-045-calendario-sem-frase` | #66 | 2 |
+| AB-046 (#91) | 6 | `AB-046-copyright-rodape` | #100 | 4 |
+| AB-047 (#92) | 6 | `AB-047-olho-senha` | #104 | 3 |
+| AB-048 (#93) | 6 | `AB-048-alinhar-aviso-exemplo` | #101 | 2 |
+| AB-049 (#94) | 7 | — (aberta) | — | — |
+| AB-050 (#95) | 8 | — (aberta) | — | — |
+| AB-051 (#96) | 6 | `AB-051-seta-voltar` | #105 | 4 |
+| AB-052 (#97) | 6 | `AB-052-telefones-so-numeros` | #102 | 3 |
+| AB-053 (#98) | 7 | `AB-053-confirmar-presenca` | #103 | 5 |
+| AB-054 (#99) | 6 | `AB-054-reunioes-e-atas` | #106 | 5 |
+| AB-055 (#107) | 6 | `AB-055-teste-pet` | #108 | 2 |
+| AB-056 (#109) | doc | `AB-056-escopo-entrega-2` | #110 (base `main`) | 2 |
+| AB-057 (#111) | fluxo | `AB-057-fluxo-staging` | #116 (base `staging`) | 1 |
+| AB-058 (#112) | extra | `AB-058-nome-acessivel-logo` | #114 (base `staging`) | 1 |
+| AB-059 (#113) | extra | `AB-059-tema-claro-padrao` | #115 (base `staging`) | 1 |
+| AB-060 (#117) | doc | `AB-060-status-14-12` | este PR (base `staging`) | 1 |
 
-"extra" são as issues criadas depois do backlog inicial.
+"extra" são as issues criadas depois do backlog inicial; "doc" e "fluxo" não mudam o site.
