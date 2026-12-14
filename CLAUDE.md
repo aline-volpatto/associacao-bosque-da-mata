@@ -126,19 +126,30 @@ Registre o diagnóstico em `docs/PLANEJAMENTO.md` (sem commit antes da aprovaç�
 - A responsável pelo produto aprova o diagnóstico e o backlog de cada entrega. Ela faz o merge de todos os PRs, e só ela.
 - **Issues no GitHub:** depois da aprovação do diagnóstico, o agente cria no GitHub todas as issues da entrega autorizada. Cada issue é uma **tarefa pequena**: um objetivo só, poucos arquivos, revisável em poucos minutos e entregável num PR de no máximo cinco commits. Se uma tarefa não cabe nisso, divida em mais issues.
 - Cada issue traz: identificador interno (`AB-XXX`) no título, entrega e onda, objetivo, escopo e fora de escopo, plano técnico curto, arquivos previstos, critérios de aceite, testes previstos e dependências (outras issues). A aprovação do backlog autoriza a execução das issues como estão escritas; se o trabalho exigir sair do escopo da issue, pare e pergunte.
-- **Fluxo de cada issue:** branch a partir da `main` atualizada → implementação → testes, lint e build → revisões independentes de QA e Security → imagem Excalidraw do PR → **abrir o PR já pronto para revisão** (não rascunho), com `Closes #N` → **enviar o link do PR para a responsável** no chat, com um resumo de 2 a 3 linhas e como testar localmente (comando e URL). Depois disso, a issue termina para o agente: o PR fica aberto esperando a revisão, aprovação e merge da responsável.
+- **Fluxo de cada issue:** branch a partir da `staging` atualizada → implementação → testes, lint e build → revisões independentes de QA e Security → imagem Excalidraw do PR → **abrir o PR já pronto para revisão** (não rascunho), com base `staging` e `Closes #N` → **enviar o link do PR para a responsável** no chat, com um resumo de 2 a 3 linhas e como testar localmente (comando e URL). Depois disso, a issue termina para o agente: o PR fica aberto esperando a revisão, aprovação e merge da responsável.
 - Uma issue gera um PR. Cada PR pode ter no máximo cinco commits.
-- Execução por ondas: issues de uma mesma onda podem ser feitas em paralelo, cada uma com seu PR a partir da `main` atualizada e tocando só os próprios arquivos; uma onda só começa depois do merge das issues de que depende. Enquanto espera um merge, o agente pode seguir com outras issues da mesma onda que não dependam dele. Nunca empilhar PRs (base sempre `main`).
+- Execução por ondas: issues de uma mesma onda podem ser feitas em paralelo, cada uma com seu PR a partir da `staging` atualizada e tocando só os próprios arquivos; uma onda só começa depois do merge das issues de que depende. Enquanto espera um merge, o agente pode seguir com outras issues da mesma onda que não dependam dele. Nunca empilhar PRs (base sempre `staging`; só a promoção tem base `main`).
 - A numeração real do GitHub é atribuída pelo GitHub; nunca tente forçá-la. Mantenha o identificador interno (`AB-001`, `AB-002`...) e registre o número real da issue e do PR.
 - Se a responsável pedir mudanças no PR, faça os ajustes na mesma branch (respeitando o limite de cinco commits) e envie o link de novo.
 - Não faça merge, não aprove o próprio PR e não feche issues manualmente: o merge com `Closes #N` fecha a issue.
+
+### Staging e produção (AB-057, decisão da responsável em 14/12/2026)
+
+- A `main` é o **site público** (o Netlify publica a cada merge nela). A `staging` é o **site de teste**: nada vai direto à `main`.
+- Os PRs das issues têm base `staging`. Depois do merge, a mudança aparece só no site de teste, onde a responsável confere.
+- **Promoção:** quando a responsável decidir que há mudanças suficientes, o agente abre um PR `staging` → `main` ("Promoção: ..."), listando as issues e os PRs incluídos e o que conferir no site de teste. Só a responsável faz o merge, que é um merge normal, sem squash.
+- Ajustes pedidos na revisão da promoção são feitos em PR para a `staging`, e a promoção é atualizada.
+- **Correção urgente no site público:** só com pedido expresso da responsável, em PR com base `main`; depois, um PR `main` → `staging` para as duas branches não divergirem.
+- Se a `main` receber qualquer merge que a `staging` não tenha, o agente abre um PR `main` → `staging` para sincronizar.
+- A `main` **não tem proteção de branch**, por decisão da responsável. Os freios são as regras acima: só ela faz merge e o agente nunca faz push para `main` nem para `staging`.
+- Vale para o site no Netlify. Na Entrega 2, o fluxo de staging e produção do Firebase (seção "Entrega 2") substitui esta regra quando a migração for feita; o diagnóstico da Entrega 2 propõe a adaptação.
 
 ### Autonomia operacional
 
 A aprovação do backlog autoriza todo o trabalho rotineiro de cada issue, sem pedir de novo a cada passo:
 - ler, criar e editar arquivos do projeto;
 - rodar comandos de desenvolvimento: testes, lint, build, diagnóstico, preview local;
-- Git na branch da issue: `status`, `diff`, `log`, criar/trocar branch, `add`, `commit` e `push` (nunca para `main`);
+- Git na branch da issue: `status`, `diff`, `log`, criar/trocar branch, `add`, `commit` e `push` (nunca para `main` nem para `staging`);
 - criar e atualizar a issue e o PR da issue, e comentar neles;
 - gerar documentação, diagramas e imagens, incluindo a imagem Excalidraw do PR.
 
@@ -189,7 +200,7 @@ Modo claro e escuro completos, consistentes, acessíveis e responsivos, respeita
 
 ## Git e PR
 
-- Branch por issue (`feature/AB-XXX-descricao-curta`).
+- Branch por issue (`feature/AB-XXX-descricao-curta`), criada a partir da `staging`; o PR da issue tem base `staging`.
 - Commits Conventional Commits, no máximo cinco por PR.
 - Não reescrever histórico compartilhado. Não usar `git push --force`.
 - Não fazer merge, squash merge, rebase merge ou auto-merge.
@@ -208,7 +219,7 @@ Só afirmar que a imagem aparece inline se o GitHub realmente a renderizar; caso
 
 ## GitHub remoto e publicação de PRs
 
-A rede do sandbox permite somente hosts do GitHub e o `registry.npmjs.org` (`.claude/settings.json`). Dentro da issue autorizada, push da branch de trabalho, criação/atualização da issue e do PR e comentários são rotina. Antes do push, confirme remoto, branch e estado do Git. Nunca faça push para `main` ou outra branch protegida, nunca use force push e nunca apague branches remotas. Se a autenticação ou a rede falhar, pare e informe o bloqueio com o diagnóstico; não tente contornar o sandbox.
+A rede do sandbox permite somente hosts do GitHub e o `registry.npmjs.org` (`.claude/settings.json`). Dentro da issue autorizada, push da branch de trabalho, criação/atualização da issue e do PR e comentários são rotina. Antes do push, confirme remoto, branch e estado do Git. Nunca faça push para `main`, `staging` ou outra branch protegida, nunca use force push e nunca apague branches remotas. Se a autenticação ou a rede falhar, pare e informe o bloqueio com o diagnóstico; não tente contornar o sandbox.
 
 ## Segurança e ferramentas
 
