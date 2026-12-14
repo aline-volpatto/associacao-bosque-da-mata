@@ -4,8 +4,6 @@ import MenuDrawer from '../MenuDrawer/MenuDrawer.jsx';
 import ThemeToggle from '../ThemeToggle/ThemeToggle.jsx';
 import './Header.css';
 
-const HOME_LINK_LABEL = 'Parque Residencial Bosque da Mata, Associação de Moradores: página inicial';
-
 // Cabeçalho do desenho (Tela 1): menu à esquerda, logo ao centro, "Área do morador" e tema à direita.
 // Mesmo logo do Serviços do Bosque; "Associação de Moradores" faz parte dele.
 export default function Header() {
@@ -22,10 +20,11 @@ export default function Header() {
           <ThemeToggle />
         </div>
       </div>
-      {/* aria-label: os textos do logo ficam em <span>s separados, sem espaço entre eles;
-          o nome acessível repete o texto visível (WCAG 2.5.3) e diz para onde o link leva. */}
-      <Link className="header__brand" to="/" aria-label={HOME_LINK_LABEL}>
+      {/* Sem aria-label: o nome vem do próprio texto do logo, então contém o que se vê na tela
+          (WCAG 2.5.3, AB-058). O trecho só para leitores de tela diz para onde o link leva. */}
+      <Link className="header__brand" to="/">
         <BrandLogo />
+        <span className="sr-only">, página inicial</span>
       </Link>
     </header>
   );
