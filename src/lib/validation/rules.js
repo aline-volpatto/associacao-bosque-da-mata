@@ -81,16 +81,40 @@ export const emailField = z
   .max(254, 'O e-mail pode ter no máximo 254 caracteres.')
   .pipe(z.email('Digite um e-mail válido, no formato nome@exemplo.com.'));
 
-/** Senha nova (cadastro): regra simples e explicada na própria mensagem. */
-export const PASSWORD_RULE = `A senha precisa ter de ${PASSWORD_MIN} a ${PASSWORD_MAX} caracteres, com pelo menos uma letra e um número.`;
+/** Senha nova (cadastro): 8 a 16 caracteres, com maiúscula, minúscula e especial. */
+export const NEW_PASSWORD_MAX = 16;
+
+export const PASSWORD_RULE = `A senha precisa ter de ${PASSWORD_MIN} a ${NEW_PASSWORD_MAX} caracteres, com pelo menos uma letra maiúscula, uma minúscula e um caractere especial (como ! @ # $ ?).`;
+
+const PASSWORD_REQUIREMENTS = [
+  { missing: 'uma letra maiúscula', met: (value) => /\p{Lu}/u.test(value) },
+  { missing: 'uma letra minúscula', met: (value) => /\p{Ll}/u.test(value) },
+  { missing: 'um caractere especial (como ! @ # $ ?)', met: (value) => /[^\p{L}\p{N}\s]/u.test(value) },
+];
+
+function joinWithE(items) {
+  return items.length > 1 ? `${items.slice(0, -1).join(', ')} e ${items.at(-1)}` : items[0];
+}
+
+/** Diz o que falta na senha, sem cortar o que foi digitado. */
+function passwordProblem(value) {
+  if (value.length < PASSWORD_MIN) {
+    return `A senha precisa ter pelo menos ${PASSWORD_MIN} caracteres; você digitou ${value.length}.`;
+  }
+  if (value.length > NEW_PASSWORD_MAX) {
+    return `A senha pode ter no máximo ${NEW_PASSWORD_MAX} caracteres; você digitou ${value.length}.`;
+  }
+  const missing = PASSWORD_REQUIREMENTS.filter((rule) => !rule.met(value)).map((rule) => rule.missing);
+  return missing.length ? `Faltou na senha: ${joinWithE(missing)}.` : null;
+}
 
 export const newPasswordField = z
   .string({ error: 'Crie uma senha.' })
   .min(1, 'Crie uma senha.')
-  .min(PASSWORD_MIN, PASSWORD_RULE)
-  .max(PASSWORD_MAX, PASSWORD_RULE)
-  .regex(/\p{L}/u, PASSWORD_RULE)
-  .regex(/\d/, PASSWORD_RULE);
+  .superRefine((value, ctx) => {
+    const message = passwordProblem(value);
+    if (message) ctx.addIssue({ code: 'custom', message });
+  });
 
 /** Senha no login: só exige o preenchimento (não revela a regra de criação). */
 export const loginPasswordField = z
