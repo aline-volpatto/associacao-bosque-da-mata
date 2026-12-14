@@ -58,10 +58,55 @@ Tela 1 com todas as páginas do menu e Tela 2 com login **não funcional** (sem 
 
 **CI:** GitHub Actions rodando lint, testes e build em cada PR (como o `ci.yml` do `servicos-do-bairro`). Sem revisão automática do Claude no GitHub e sem segredos no CI; a revisão é dos agentes locais.
 
-### Entregas futuras (somente roadmap; não implementar)
+### Entrega 2 — escopo aprovado (decisões da responsável em 11/12/2026)
 
-- **Entrega 2:** Tela 2 funcional e Tela 3. Itens com * só para moradores cadastrados, dentro da área do morador, e somem do menu público. Banco de dados para os moradores, já modelado pensando na Entrega 3. Backend em Python (FastAPI) no Google Cloud, com domínio próprio. Links reais dos grupos de WhatsApp (pergunta em aberto: quais números de administradores dos grupos serão inseridos?). Tela do administrador: ver todos os inscritos, aprovar ou recusar pedidos de inclusão e excluir moradores. O morador pode excluir a própria conta pelo seu login.
-- **Entrega 3:** ainda não definida pela responsável. Ideias já citadas: kanban do administrador (destino das ocorrências) e pagamento.
+Escopo aprovado, **ainda não autorizado para execução**: só a entrega listada em "Entrega atual autorizada" pode ser trabalhada. O texto completo está em `docs/ENTREGA-2.md` e prevalece sobre este resumo. Governança, permissões, fluxo de issues e PRs não mudam.
+
+**Infraestrutura**
+- **Firebase**, plano Blaze com alerta de orçamento; o objetivo é custo zero (tudo dentro das cotas gratuitas). Dois projetos: `staging` (alerta de R$ 10) e `produção` (alerta de R$ 50, avisos em 50%, 90% e 100%). Os alertas são criados pela responsável; o agente fornece o passo a passo.
+- Serviços: Firebase Hosting, Authentication (e-mail e senha), Firestore (`southamerica-east1`), Cloud Storage for Firebase (região dos EUA, para valer a cota gratuita) e App Check com reCAPTCHA.
+- **Sem backend próprio:** o site fala direto com o Firebase e a segurança fica nas regras do Firestore e do Storage. FastAPI e Cloud Functions ficam para uma entrega futura, quando algo exigir servidor (e-mail automático, tarefas agendadas, pagamentos).
+- Migração do Netlify para o Firebase Hosting, mantendo `noindex` e os redirecionamentos.
+
+**CI/CD (staging → produção)**
+- PR: lint, testes, build, testes das regras no emulador do Firebase e verificações de segurança (Dependabot, CodeQL, `npm audit`, `gitleaks`), com link de prévia no projeto de staging.
+- Merge na `main`: deploy automático em staging (site, regras e índices) e testes de fumaça. Produção: só depois da aprovação da responsável no GitHub Environment `production`, com o mesmo build testado em staging.
+- GitHub Actions autenticado no Google Cloud por Workload Identity Federation, sem chave guardada, com uma conta de serviço por ambiente e permissões mínimas.
+- Staging só com dados fictícios (script de seed); nunca dados reais de moradores.
+
+**MCP para desenvolvimento:** servidor MCP oficial do Firebase no `.mcp.json`, limitado a `auth,firestore,storage` e apontando **só para staging**. No `.claude/settings.json`: leitura liberada, alterações com confirmação, exclusão de dados e qualquer operação em produção negadas. O agente propõe a mudança de permissões e a responsável a aplica.
+
+**Papéis:** morador, administrador e desenvolvedor.
+- Administrador: aprova, recusa e exclui moradores; publica no mural; cria eventos, links de reunião, fotos e parceiros; modera pets.
+- Desenvolvedor: tudo o que o administrador faz, mais a mudança de papéis.
+- O papel e o status ficam em `usuarios/{uid}`, e as regras do Firestore e do Storage consultam esse documento em toda operação. Ninguém altera o próprio papel ou status; sempre existe ao menos um desenvolvedor, criado por script executado pela responsável, nunca pela interface.
+- Log de auditoria somente de inclusão: quem aprovou, recusou, excluiu ou mudou o papel de quem, e quando.
+
+**Cadastro e login**
+- Campos: os do `docs/PLANEJAMENTO.md` (D1–D18), mais o endereço no bairro e **uma foto** do comprovante de residência. **Sem CPF.** Qualquer outro campo passa pela aprovação da responsável.
+- Status `pendente` → `aprovado` ou `recusado`; o pendente só vê a tela "aguardando aprovação".
+- Comprovante: ao decidir, o painel apaga o arquivo e grava só "comprovante conferido em [data] por [administrador]"; uma regra de ciclo de vida apaga os de mais de 30 dias; só administradores e desenvolvedores o leem.
+- QR code `/cadastro?origem=<identificador>`: a origem é gravada no cadastro e o painel conta os cadastros por origem. A biblioteca de QR code depende de aprovação de dependência.
+- O morador pode excluir a própria conta (apaga os dados dele no Firestore e no Storage). Recuperação de senha e verificação de e-mail pelo Firebase Authentication.
+
+**Fotos (para manter custo zero):** a redução é feita no navegador, antes do envio, e descarta os metadados (inclusive a localização). As regras do Storage aceitam só `image/*`, até 2 MB, nos caminhos e nomes fixos. Limites: evento, até 30 fotos (1600 px) mais miniaturas (400 px), enviadas pelo administrador; pet, até 3 (800 px), enviadas por morador aprovado; comprovante, 1 (1200 px), apagado após a decisão.
+
+**Páginas:** as públicas da Entrega 1, exceto os itens com * do desenho, que vão para a área do morador (só aprovados).
+- Mural do bairro (página inicial da área): avisos, próximos eventos, links de reunião e atualizações de ocorrências, do mais novo para o mais antigo. **Só administradores publicam**; moradores leem e confirmam presença. Feed no padrão, com a identidade visual da plataforma; não copiar o visual de nenhuma rede social.
+- Grupos de WhatsApp com os links reais (pergunta em aberto: quais números de administradores dos grupos aparecem).
+- Ocorrências com envio real, acompanhadas pelo administrador num quadro no painel (recebida, em andamento, resolvida).
+- Eventos e fotos (galeria enviada pelo administrador), Espaço Pet (adoção e perdidos ou encontrados, com fotos) e Faça parte.
+- Painel do administrador: cadastros pendentes (com a foto do comprovante), moradores, mural, eventos e fotos, links de reunião, parceiros, quadro de ocorrências, moderação do Espaço Pet, QR codes por origem e log de auditoria. Painel do desenvolvedor: o mesmo, mais a gestão de papéis.
+
+**LGPD:** coletar o mínimo. Política de privacidade publicada antes de abrir o cadastro, dizendo quais dados são coletados e para quê, que fotos e comprovantes ficam temporariamente em servidores fora do Brasil, que o comprovante é apagado após a conferência e como o morador exclui a conta; o agente redige e a responsável aprova. Aceite da política obrigatório no cadastro.
+
+**Fora do escopo:** FastAPI, Cloud Functions, e-mail automático, pagamentos, publicações de moradores no mural e servidor MCP da própria plataforma.
+
+**Ordem sugerida das ondas:** (1) fundação: guia dos projetos e alertas, Workload Identity Federation, Firebase Hosting, pipeline staging → produção e MCP em staging; (2) identidade: login, cadastro com QR, papéis, regras com testes no emulador, primeiro desenvolvedor e política de privacidade; (3) painel: aprovação de moradores, log de auditoria e gestão de papéis; (4) área do morador: mural, grupos de WhatsApp, ocorrências com quadro, eventos e fotos, Espaço Pet e Faça parte.
+
+### Entrega 3 (somente roadmap; não implementar)
+
+Ainda não definida pela responsável. Pagamento já foi citado como ideia e está fora do escopo da Entrega 2.
 
 ## Regra de início
 
@@ -70,7 +115,7 @@ Na primeira execução, faça somente:
 2. Inventário do que já existe neste repositório.
 3. Requisitos confirmados, hipóteses e lacunas (perguntas para a responsável).
 4. Riscos (dados pessoais de moradores e LGPD, links falsos, telefones não verificados, custos de nuvem).
-5. Proposta de arquitetura da Entrega 1 na stack já decidida (ver "Stack e dependências"), preparada para a API da Entrega 2.
+5. Proposta de arquitetura da Entrega 1 na stack já decidida (ver "Stack e dependências"), preparada para a Entrega 2 (Firebase).
 6. Issues pequenas **apenas da Entrega 1**, ordenadas por dependência e agrupadas em ondas.
 7. Permissões externas, dependências e mudanças de `.claude/settings.json` necessárias para a Entrega 1.
 
@@ -117,9 +162,9 @@ Agentes não podem ampliar permissões, fazer merge ou deploy, nem instalar depe
 ## Stack e dependências
 
 - **Entrega 1: React**, com a mesma base técnica do `servicos-do-bairro`: Vite, React Router, Vitest + Testing Library, ESLint, fontes via `@fontsource` e pré-renderização das páginas (`scripts/prerender.mjs`). Validação de formulários com `zod`; testes de acessibilidade com `axe-core`. Clean Code e boas práticas. Não trocar a base por preferência.
-- **Entrega 2 (roadmap): backend em Python (FastAPI)** no Google Cloud, com banco de dados e domínio próprio. Não criar nada de backend na Entrega 1, mas organizar o front para consumir uma API depois (camada de dados isolada, sem lógica espalhada pelos componentes).
+- **Entrega 2 (roadmap): Firebase, sem backend próprio** (ver "Entrega 2 — escopo aprovado"). Não criar nada de Firebase nem de servidor na Entrega 1, mas manter a camada de dados isolada, sem lógica espalhada pelos componentes, para trocar só os serviços depois.
 - Mesmo com a base definida, **cada dependência precisa de autorização** antes de instalar: nome, versão pretendida, mantenedor/origem oficial, documentação oficial, motivo, alternativas nativas, custo, impacto e riscos. Prefira as mesmas versões usadas no `servicos-do-bairro`. Não use bibliotecas de procedência desconhecida.
-- O `.claude/settings.json` foi herdado do Velocikart e ajustado em 04/12/2026 (AB-037: `denyRead` específico e push de `feature/*` fora do sandbox): `npm install` pede confirmação, `npx` é negado (use scripts do `package.json`, como `npm test` e `npm run lint`) e a rede do sandbox libera só o GitHub e o `registry.npmjs.org`. Na Entrega 2, liberar `pip` e `pypi.org` exige proposta de mudança mínima e aprovação da responsável.
+- O `.claude/settings.json` foi herdado do Velocikart e ajustado em 04/12/2026 (AB-037: `denyRead` específico e push de `feature/*` fora do sandbox): `npm install` pede confirmação, `npx` é negado (use scripts do `package.json`, como `npm test` e `npm run lint`) e a rede do sandbox libera só o GitHub e o `registry.npmjs.org`. Na Entrega 2, as mudanças de `.claude/settings.json` (rede para o Firebase, MCP do Firebase em staging) são propostas pelo agente e aplicadas pela responsável.
 
 ## Marca e interface
 
