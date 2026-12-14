@@ -47,18 +47,24 @@ afterEach(() => {
 });
 
 describe('theme-init.js (antes do React, evita flash)', () => {
-  it('sem escolha salva, segue a preferência escura do sistema', () => {
+  it('sem escolha salva, abre no tema claro mesmo com o sistema no escuro', () => {
     mockSystemPrefersDark(true);
-    runThemeInit();
-    expect(appliedTheme()).toBe('escuro');
-  });
-
-  it('sem escolha salva, segue a preferência clara do sistema', () => {
     runThemeInit();
     expect(appliedTheme()).toBe('claro');
   });
 
-  it('a escolha salva vence a preferência do sistema', () => {
+  it('sem escolha salva e com o sistema no claro, abre no tema claro', () => {
+    runThemeInit();
+    expect(appliedTheme()).toBe('claro');
+  });
+
+  it('a escolha salva pelo botão vale, inclusive o tema escuro com o sistema no claro', () => {
+    localStorage.setItem('tema', 'escuro');
+    runThemeInit();
+    expect(appliedTheme()).toBe('escuro');
+  });
+
+  it('a escolha salva do tema claro vale com o sistema no escuro', () => {
     mockSystemPrefersDark(true);
     localStorage.setItem('tema', 'claro');
     runThemeInit();
@@ -69,14 +75,14 @@ describe('theme-init.js (antes do React, evita flash)', () => {
     localStorage.setItem('tema', '<script>');
     mockSystemPrefersDark(true);
     runThemeInit();
-    expect(appliedTheme()).toBe('escuro');
+    expect(appliedTheme()).toBe('claro');
   });
 
   it('não quebra com localStorage indisponível', () => {
     breakLocalStorage();
     mockSystemPrefersDark(true);
     expect(runThemeInit).not.toThrow();
-    expect(appliedTheme()).toBe('escuro');
+    expect(appliedTheme()).toBe('claro');
   });
 });
 
@@ -103,10 +109,10 @@ describe('ThemeToggle', () => {
     expect(getToggle().querySelector('circle')).not.toBeNull();
   });
 
-  it('sem preferência salva, segue prefers-color-scheme', () => {
+  it('sem escolha salva, mostra o tema claro mesmo com o sistema no escuro', () => {
     mockSystemPrefersDark(true);
     render(<ThemeToggle />);
-    expect(getToggle()).toHaveAccessibleName('Tema claro');
+    expect(getToggle()).toHaveAccessibleName('Tema escuro');
   });
 
   it('respeita o tema já aplicado pelo theme-init.js', () => {
