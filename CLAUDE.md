@@ -173,7 +173,7 @@ A identidade visual é a mesma do "Serviços do Bosque", já aprovada. Não reab
 - Cores e tokens claro/escuro: `styles.css` (`--color-*`, `--radius`, `--shadow`). Reutilizar os mesmos valores.
 - Fontes: Marcellus (texto, peso único, com `font-synthesis-weight: none`) e Cinzel 500/600 (marca). Carregadas via `@fontsource/marcellus` e `@fontsource/cinzel`, como no projeto de referência.
 
-Modo claro e escuro completos, consistentes, acessíveis e responsivos, respeitando a preferência do sistema na primeira visita, persistindo a escolha manual e evitando flash de tema incorreto (como no `theme-init.js` da referência). Se a implementação exigir mudança material na identidade, explique a razão e peça autorização.
+Modo claro e escuro completos, consistentes, acessíveis e responsivos. O site abre **sempre no tema claro**, em qualquer tela e sem olhar a preferência de tema do sistema (decisão da responsável em 14/12/2026, AB-059); o tema escuro continua disponível pelo botão, a escolha manual é persistida e o flash de tema incorreto é evitado (como no `theme-init.js` da referência). Se a implementação exigir mudança material na identidade, explique a razão e peça autorização.
 
 ## Qualidade
 
