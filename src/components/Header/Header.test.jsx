@@ -15,6 +15,15 @@ const getHomeLink = () => screen.getByRole('link', { name: /Bosque da Mata/ });
 const getMemberLink = () => screen.getByRole('link', { name: 'Área do morador' });
 
 describe('Header', () => {
+  it('o nome do link do logo contém o texto visível, sem aria-label (WCAG 2.5.3)', () => {
+    renderAt();
+    const homeLink = getHomeLink();
+    expect(homeLink).not.toHaveAttribute('aria-label');
+    const visibleText = homeLink.querySelector('.brand').textContent.replace(/\s+/g, ' ').trim();
+    expect(visibleText).toBe('Parque Residencial Bosque da Mata Associação de Moradores');
+    expect(homeLink).toHaveAccessibleName(expect.stringContaining(visibleText));
+  });
+
   it('é o landmark banner da página', () => {
     renderAt();
     expect(screen.getByRole('banner')).toBeInTheDocument();
@@ -25,7 +34,7 @@ describe('Header', () => {
     const homeLink = getHomeLink();
     expect(homeLink).toHaveAttribute('href', '/');
     expect(homeLink).toHaveAccessibleName(
-      'Parque Residencial Bosque da Mata, Associação de Moradores: página inicial',
+      'Parque Residencial Bosque da Mata Associação de Moradores, página inicial',
     );
     expect(within(homeLink).getByText('Mata', { exact: false })).toHaveClass('brand__name');
     expect(within(homeLink).getByText('Parque Residencial')).toHaveClass('brand__kicker');

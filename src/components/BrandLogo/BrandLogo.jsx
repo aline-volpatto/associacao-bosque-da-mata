@@ -1,6 +1,8 @@
 // Cópia de brand/referencia/BrandLogo.jsx (logo do Serviços do Bosque): não alterar desenho,
 // cores nem proporções. Adições: o import do CSS e a linha "Associação de Moradores", que a
-// responsável pediu como parte do logo (AB-038).
+// responsável pediu como parte do logo (AB-038) e os espaços entre os textos (AB-058): em um
+// contêiner flex eles não aparecem na tela, mas o texto do logo passa a ter espaços para
+// leitores de tela e para o axe.
 import { useId } from 'react';
 import './BrandLogo.css';
 
@@ -55,10 +57,10 @@ export function BrandLogo() {
   return (
     <span className="brand">
       <TreeMark className="brand__mark" />
-      <span className="brand__kicker">Parque Residencial</span>
+      <span className="brand__kicker">Parque Residencial</span>{' '}
       <span className="brand__name">
         Bosque <span className="brand__small">da</span> Mata
-      </span>
+      </span>{' '}
       <span className="brand__association">Associação de Moradores</span>
     </span>
   );
