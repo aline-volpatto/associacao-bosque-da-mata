@@ -7,6 +7,7 @@ import ErrorSummary from '../../components/Form/ErrorSummary.jsx';
 import FileField from '../../components/Form/FileField.jsx';
 import FormField from '../../components/Form/FormField.jsx';
 import PasswordField from '../../components/Form/PasswordField.jsx';
+import PhoneField from '../../components/Form/PhoneField.jsx';
 import usePageTitle from '../../hooks/usePageTitle.js';
 import { useZodForm } from '../../hooks/useZodForm.js';
 import { acceptAttribute, COMPROVANTE_RULES } from '../../lib/validation/files.js';
@@ -92,12 +93,10 @@ export default function Cadastro({ title, documentTitle }) {
         <ErrorSummary errors={form.errorList} submitCount={form.submitCount} />
         <FormField {...textField('nome')} label="Nome" autoComplete="name" />
         <FormField {...textField('email')} label="E-mail" type="email" autoComplete="email" />
-        <FormField
+        <PhoneField
           {...textField('telefone')}
           label="Telefone"
-          type="tel"
-          autoComplete="tel-national"
-          hint="Com DDD e sem o +55."
+          hint="Só números, com DDD e sem o +55. A máscara é automática."
         />
         <FormField
           {...textField('cpf')}

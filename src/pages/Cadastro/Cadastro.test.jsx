@@ -291,4 +291,42 @@ describe('Cadastro: nada é lido, enviado nem guardado', () => {
     for (const spy of Object.values(spies)) expect(spy).not.toHaveBeenCalled();
     expect(window.location.href).toBe(address);
   });
+
+  describe('máscara do telefone', () => {
+    it('usa teclado numérico e mascara conforme a pessoa digita', async () => {
+      const { user } = renderPage();
+      expect(field.telefone()).toHaveAttribute('inputmode', 'numeric');
+      await user.type(field.telefone(), '48999990000');
+      expect(field.telefone()).toHaveValue('(48) 99999-0000');
+      await user.clear(field.telefone());
+      await user.type(field.telefone(), '4832650123');
+      expect(field.telefone()).toHaveValue('(48) 3265-0123');
+    });
+
+    it('aceita colar com e sem pontuação', async () => {
+      const { user } = renderPage();
+      await user.click(field.telefone());
+      await user.paste('+55 (48) 99999-0000');
+      expect(field.telefone()).toHaveValue('(48) 99999-0000');
+      await user.clear(field.telefone());
+      await user.paste('48999990000');
+      expect(field.telefone()).toHaveValue('(48) 99999-0000');
+    });
+
+    it('mantém o cursor ao apagar no meio do número', async () => {
+      const { user } = renderPage();
+      await user.type(field.telefone(), '48999990000');
+      field.telefone().setSelectionRange(6, 6);
+      await user.keyboard('{Backspace}');
+      expect(field.telefone()).toHaveValue('(48) 9999-0000');
+      expect(field.telefone().selectionStart).toBe(5);
+    });
+
+    it('apaga o dígito ao dar Backspace sobre um símbolo', async () => {
+      const { user } = renderPage();
+      await user.type(field.telefone(), '489');
+      await user.keyboard('{Backspace}{Backspace}');
+      expect(field.telefone()).toHaveValue('(4');
+    });
+  });
 });
