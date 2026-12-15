@@ -7,6 +7,7 @@ import App from '../../App.jsx';
 import { routes } from '../../routes.js';
 import * as services from '../../services/index.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';
+import { setClock } from '../../lib/date.js';
 import Eventos, { path } from './Eventos.page.jsx';
 import { formatData, formatHora } from './formatEvento.js';
 
@@ -100,6 +101,53 @@ describe('Página Eventos', () => {
   });
 
   it('não tem violações de acessibilidade', async () => {
+    const { container } = renderPage();
+    await findNatal();
+
+    await expectNoA11yViolations(container);
+  });
+});
+
+describe('Evento realizado (AB-062)', () => {
+  afterEach(() => {
+    setClock();
+    vi.clearAllMocks();
+  });
+
+  it.each([
+    ['na véspera', new Date(2026, 11, 12, 23, 59), true],
+    ['no dia, de madrugada', new Date(2026, 11, 13, 0, 0), true],
+    ['no dia, à noite', new Date(2026, 11, 13, 23, 59), true],
+    ['no dia seguinte', new Date(2026, 11, 14, 0, 0), false],
+    ['meses depois', new Date(2027, 5, 1, 12, 0), false],
+  ])('%s: presença=%s, selo=%s', async (_, hoje, ainda) => {
+    setClock(() => hoje);
+    renderPage();
+    await findNatal();
+    const evento = within(natal());
+
+    expect(evento.queryAllByRole('button', { name: /confirmar presença/i })).toHaveLength(ainda ? 1 : 0);
+    expect(evento.queryAllByText('Evento realizado')).toHaveLength(ainda ? 0 : 1);
+  });
+
+  it('o evento continua na lista depois de realizado, com o selo em texto', async () => {
+    setClock(() => new Date(2026, 11, 14));
+    renderPage();
+    await findNatal();
+
+    expect(within(natal()).getByText('Evento realizado')).toBeVisible();
+    expect(within(natal()).getByRole('heading', { level: 2, name: 'Natal do Bosque' })).toBeInTheDocument();
+  });
+
+  it('o HTML pré-renderizado não traz o selo (sem data de hoje)', () => {
+    setClock(() => new Date(2026, 11, 14));
+    const html = renderToString(<MemoryRouter initialEntries={[path]}>{page()}</MemoryRouter>);
+
+    expect(html).not.toContain('Evento realizado');
+  });
+
+  it('não tem violações de acessibilidade com o selo', async () => {
+    setClock(() => new Date(2026, 11, 14));
     const { container } = renderPage();
     await findNatal();
 

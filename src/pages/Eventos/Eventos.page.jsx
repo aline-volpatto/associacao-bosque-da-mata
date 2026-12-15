@@ -38,11 +38,13 @@ export default function Eventos({ title, documentTitle }) {
       {falhou && <p role="alert">Não foi possível carregar os eventos. Tente novamente mais tarde.</p>}
       {!falhou && eventos === null && <p role="status">Carregando eventos…</p>}
       {eventos?.map((evento) => (
-        // A presença vale até o próprio dia do evento; o botão some no dia seguinte.
+        // A presença vale até o próprio dia do evento; no dia seguinte o botão some e entra o selo.
+        // Sem a data de hoje (pré-renderização), não há botão nem selo.
         <EventoCard
           key={evento.slug}
           evento={evento}
           aceitaPresenca={diaDeHoje !== null && diaDeHoje <= evento.data}
+          realizado={diaDeHoje !== null && diaDeHoje > evento.data}
         />
       ))}
     </div>
