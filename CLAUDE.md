@@ -10,7 +10,7 @@ O escopo desenhado pela responsável está em `docs/escopo/escopo-plataforma.exc
 
 **Só a entrega autorizada pode ser trabalhada.** Nunca adiantar código, issues, branches ou PRs de entregas futuras. Ao final de cada entrega, pare, apresente o resumo e aguarde a autorização da próxima.
 
-**Entrega atual autorizada: Entrega 1.**
+**Entrega atual autorizada: Entrega 2** (Ondas 1 a 4, autorizada pela responsável em 15/12/2026). A Entrega 1 está encerrada (resumo em `PROJECT_STATUS.md`). **Nenhuma issue de implementação da Entrega 2 é criada antes da aprovação do diagnóstico** (`docs/PLANEJAMENTO.md`, AB-066).
 
 ### Telas do desenho
 
@@ -60,7 +60,9 @@ Tela 1 com todas as páginas do menu e Tela 2 com login **não funcional** (sem 
 
 ### Entrega 2 — escopo aprovado (decisões da responsável em 11/12/2026)
 
-Escopo aprovado, **ainda não autorizado para execução**: só a entrega listada em "Entrega atual autorizada" pode ser trabalhada. O texto completo está em `docs/ENTREGA-2.md` e prevalece sobre este resumo. Governança, permissões, fluxo de issues e PRs não mudam.
+Escopo aprovado e **autorizado em 15/12/2026** (Ondas 1 a 4). O texto completo está em `docs/ENTREGA-2.md` e prevalece sobre este resumo, com as decisões de 15/12/2026 abaixo. Governança, permissões, fluxo de issues e PRs não mudam.
+
+**Decisões de 15/12/2026:** (1) o **endereço do site não muda**: a migração para o Firebase Hosting, que trocaria `netlify.app` por `web.app`, fica em reavaliação no diagnóstico (AB-066); (2) os números de administradores dos grupos de WhatsApp ficam para a entrega da plataforma (até lá, "links disponíveis em breve"); (3) até 29/12/2026 o Netlify está sem créditos: tudo vai só para a `staging` e **não há promoção** para a `main` antes dessa data.
 
 **Infraestrutura**
 - **Firebase**, plano Blaze com alerta de orçamento; o objetivo é custo zero (tudo dentro das cotas gratuitas). Dois projetos: `staging` (alerta de R$ 10) e `produção` (alerta de R$ 50, avisos em 50%, 90% e 100%). Os alertas são criados pela responsável; o agente fornece o passo a passo.
