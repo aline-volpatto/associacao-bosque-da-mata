@@ -1,5 +1,4 @@
 import {
-  PASSWORD_RULE,
   cpfField,
   emailField,
   isValidCpf,
@@ -125,17 +124,37 @@ describe('emailField', () => {
 });
 
 describe('newPasswordField', () => {
-  it('aceita senha com 8 caracteres, letra e número', () => {
-    expect(newPasswordField.safeParse('bosque26').success).toBe(true);
-    expect(newPasswordField.safeParse('Árvore 2026!').success).toBe(true);
+  const pad = (start, length) => start + 'x'.repeat(length - start.length);
+
+  it('aceita senhas válidas, sem exigir número', () => {
+    expect(newPasswordField.safeParse('Bosque!a').success).toBe(true);
+    expect(newPasswordField.safeParse('Árvore da Mata!').success).toBe(true);
   });
 
-  it('pede a senha quando vazia e explica a regra nos demais casos', () => {
+  it('respeita os limites de 8 e 16 caracteres', () => {
+    expect(messageOf(newPasswordField, pad('Ab!', 7))).toMatch(/pelo menos 8 caracteres; você digitou 7/);
+    expect(newPasswordField.safeParse(pad('Ab!', 8)).success).toBe(true);
+    expect(newPasswordField.safeParse(pad('Ab!', 16)).success).toBe(true);
+    expect(messageOf(newPasswordField, pad('Ab!', 17))).toMatch(/no máximo 16 caracteres; você digitou 17/);
+  });
+
+  it('pede a senha quando vazia', () => {
     expect(messageOf(newPasswordField, '')).toBe('Crie uma senha.');
-    expect(messageOf(newPasswordField, 'abc12')).toBe(PASSWORD_RULE);
-    expect(messageOf(newPasswordField, 'semnumeros')).toBe(PASSWORD_RULE);
-    expect(messageOf(newPasswordField, '12345678')).toBe(PASSWORD_RULE);
-    expect(messageOf(newPasswordField, `a1${'x'.repeat(127)}`)).toBe(PASSWORD_RULE);
+  });
+
+  it('diz o que falta: maiúscula, minúscula e caractere especial', () => {
+    expect(messageOf(newPasswordField, 'bosque!!')).toBe('Faltou na senha: uma letra maiúscula.');
+    expect(messageOf(newPasswordField, 'BOSQUE!!')).toBe('Faltou na senha: uma letra minúscula.');
+    expect(messageOf(newPasswordField, 'Bosque12')).toBe(
+      'Faltou na senha: um caractere especial (como ! @ # $ ?).',
+    );
+    expect(messageOf(newPasswordField, '12345678')).toBe(
+      'Faltou na senha: uma letra maiúscula, uma letra minúscula e um caractere especial (como ! @ # $ ?).',
+    );
+  });
+
+  it('não conta espaço nem número como caractere especial', () => {
+    expect(messageOf(newPasswordField, 'Bosque da 26')).toMatch(/caractere especial/);
   });
 });
 

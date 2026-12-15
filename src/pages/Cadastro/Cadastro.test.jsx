@@ -48,7 +48,7 @@ async function fillValid(user, comprovante = makeFile()) {
   await user.type(field.email(), 'pessoa@exemplo.com');
   await user.type(field.telefone(), '(48) 99999-0000');
   await user.type(field.cpf(), maskCpf(CPF));
-  await user.type(field.senha(), 'senha-teste-1');
+  await user.type(field.senha(), 'Senha-teste-1');
   await user.upload(field.comprovante(), comprovante);
 }
 
@@ -137,7 +137,8 @@ describe('Cadastro de moradores de exemplo', () => {
     ['cpf', '123', /precisa ter 11 dígitos/],
     ['cpf', maskCpf(withWrongCheckDigit(CPF)), /CPF inválido/],
     ['cpf', '111.111.111-11', /CPF inválido/],
-    ['senha', 'somenteletras', /Erro: A senha precisa ter/],
+    ['senha', 'somenteletras', /Erro: Faltou na senha: uma letra maiúscula e um caractere especial/],
+    ['senha', 'Aa!xxxxxxxxxxxxxx', /Erro: A senha pode ter no máximo 16 caracteres; você digitou 17/],
   ])('rejeita %s inválido: %s', async (name, value, message) => {
     const { user } = renderPage();
     await fillValid(user);
@@ -188,7 +189,7 @@ describe('Cadastro de moradores de exemplo', () => {
       ['email', 'pessoa@exemplo.com'],
       ['telefone', '48999990000'],
       ['cpf', CPF],
-      ['senha', 'senha-teste-1'],
+      ['senha', 'Senha-teste-1'],
     ];
     for (const [name, value] of typed) {
       await user.tab();
