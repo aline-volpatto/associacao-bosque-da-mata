@@ -257,3 +257,154 @@ Explicação detalhada na resposta do chat de 04/12/2026. Resumo:
 ## 9. Perguntas em aberto
 
 Nenhuma. P1 a P8 respondidas na 3ª rodada (D12–D18).
+
+---
+
+# Planejamento — Entrega 2 (diagnóstico de 15/12/2026)
+
+Registrado pela Regra de início, **sem consultar sites** (a Regra proíbe antes da aprovação). O que depende de documentação oficial está marcado "a confirmar" e vira trabalho das primeiras issues. O escopo aprovado é `docs/ENTREGA-2.md`; este texto só o adapta às decisões de 15/12/2026 e planeja a execução.
+
+## 0. Decisões da responsável (15/12/2026)
+1. Entrega 2 autorizada: Ondas 1 a 4.
+2. **O endereço do site não muda** (continua `associacao-moradores-bosque.netlify.app`).
+3. Os números de administradores dos grupos de WhatsApp ficam para a entrega da plataforma; até lá, "links disponíveis em breve".
+4. Netlify sem créditos até 29/12/2026: tudo só na `staging`, sem promoção.
+
+## 1. Consequência da decisão 2: a hospedagem (precisa da sua confirmação)
+
+`ENTREGA-2.md` manda migrar o site para o **Firebase Hosting**, que serve em `*.web.app`. Sem trocar o endereço, o site **continua no Netlify**. Proposta (opção A, recomendada):
+
+| | Como ficaria |
+|---|---|
+| Site | Fica no Netlify (endereço mantido). `netlify.toml`, `noindex` e redirecionamentos não mudam. |
+| Firebase | Só como backend: Authentication, Firestore, Storage e App Check. Dois projetos: staging e produção. |
+| Ambientes | As variáveis de configuração do Firebase mudam por contexto do Netlify: a branch `staging` e as prévias dos PRs usam o projeto de **staging**; a produção (`main`) usa o de **produção**. As chaves web do Firebase são públicas por desenho; a segurança está nas regras e no App Check. |
+| Prévia por PR | A do Netlify (0 crédito), no lugar do *preview channel* do Hosting. |
+| GitHub Actions | Não publica o site. Publica **regras e índices** do Firestore e do Storage: em staging ao mergear na `staging`; em produção só com a sua aprovação no Environment `production`. WIF, sem chave guardada. |
+| Custo | Firebase dentro das cotas gratuitas. Netlify: 15 créditos por deploy de produção (300 no plano Free, ou 20 promoções por mês); a `staging` custa 0. Promoções agrupadas bastam. |
+
+**O que se perde frente ao Firebase Hosting:** a produção do site publica assim que a promoção é mergeada, sem passar pelo Environment (o merge já é a sua aprovação). Para as regras não ficarem na frente do site, cada mudança de regra deve ser compatível com a versão anterior do site e vai a produção **antes** da promoção. Se o Netlify ficar sem créditos de novo, o site pausa (como agora até 29/12).
+
+**Alternativas:** B) Firebase Hosting, aceitando o endereço `web.app` (você disse que não); C) domínio próprio no Firebase Hosting (exige registrar domínio e mexer em DNS, hoje fora do escopo). Se a opção A for aprovada, a AB-069 atualiza `ENTREGA-2.md` e o `CLAUDE.md`.
+
+## 2. Inventário (o que a Entrega 1 deixa pronto)
+- **Camada de dados isolada** em `src/services/` (eventos, feriados, telefones, parceiros, pets, reuniões e serviços), hoje lendo arquivos de `src/data/`: o ponto de troca para o Firestore.
+- Formulários com `zod` (login, cadastro, Ocorrências, Espaço Pet, Faça parte), hoje sem envio. Pré-renderização de 234 páginas; tema claro/escuro; CI (lint, testes, build); `noindex`; `staging` e produção no Netlify.
+- **Não existe:** autenticação, papéis, rotas protegidas, projeto Firebase, `.mcp.json`, emulador, política de privacidade nem regras de segurança.
+- O `.claude/settings.json` só libera GitHub e `registry.npmjs.org`; é protegido contra escrita do agente.
+
+## 3. Requisitos, lacunas e perguntas
+**Confirmados:** tudo em `ENTREGA-2.md` (papéis, cadastro sem CPF, comprovante apagado após a decisão, QR com origem, limites de fotos, auditoria, LGPD, MCP só em staging).
+
+**Conflitos com a Entrega 1 a resolver:**
+- O cadastro de exemplo pede **CPF** e aceita **PDF** de até 5 MB; a Entrega 2 não tem CPF e aceita **uma foto** reduzida no navegador. O cadastro real (AB-081) troca isso; a validação do CPF sai.
+- `CLAUDE.md` diz "sem segredos no CI"; o WIF não guarda chave, mas usa variáveis de configuração. A AB-069 corrige o texto.
+- Os itens com * (Grupos de WhatsApp, Ocorrências, Eventos, Espaço Pet, Faça parte) passam para a área do morador; o menu público perde esses cinco itens.
+
+**Perguntas (numere a resposta):**
+1. **Hospedagem:** confirma a opção A da seção 1?
+2. **LGPD:** a política precisa de um canal de contato para o morador exercer direitos (e do nome de quem responde). Qual e-mail ou contato oficial da associação? Hoje o site diz "contato em breve".
+3. **Fotos:** a página Fotos é só para moradores aprovados ou pública? O desenho não a marca com *, mas a Entrega 2 coloca a galeria na área do morador. Recomendo só moradores (há fotos de pessoas).
+4. **Calendário público:** o evento aparece para quem não entrou? Recomendo mostrar o título e, no clique, pedir o login (já que Eventos fica na área do morador).
+5. **Cadastro recusado:** o morador recusado vê uma mensagem? Pode tentar de novo?
+6. **Ocorrências:** o morador vê só as próprias ou todas? Recomendo só as próprias; no mural, só atualizações gerais, sem endereço nem texto do relato.
+7. **Espaço Pet:** o administrador modera antes ou depois de publicar? Recomendo antes.
+8. **Conta Google e cobrança:** os projetos Firebase e o cartão do Blaze ficam em qual conta? Recomendo uma conta da associação (ou duas pessoas com acesso) para não depender de uma só pessoa.
+9. **Primeiros administradores e o primeiro desenvolvedor:** quem são? (O primeiro desenvolvedor é criado por script que você executa.)
+10. **Emulador local:** o emulador do Firestore costuma exigir Java instalado (a confirmar na documentação oficial). Sem Homebrew nesta máquina, você instala o JDK pelo instalador oficial, ou os testes das regras rodam só no CI?
+
+## 4. Riscos
+- **LGPD e dados pessoais:** comprovante de residência (foto), endereço e telefone. Mitigação: apagar o comprovante ao decidir, regra de 30 dias, acesso só para administradores, política publicada antes do cadastro, sem CPF, fotos sem metadados.
+- **Regras de segurança erradas** expõem dados: testes no emulador para cada papel e operação (negativos também), revisão de Security por onda.
+- **Tomada de conta de administrador:** ninguém muda o próprio papel; sempre um desenvolvedor; primeiro desenvolvedor só por script.
+- **Custo e abuso:** cadastros e uploads automatizados. App Check, limites de tamanho nas regras, alertas de orçamento.
+- **CSP:** hoje bloqueia tudo que não é do próprio site. Firebase e reCAPTCHA precisam de hosts liberados; abrir o mínimo e testar (AB-071).
+- **Peso do site:** o SDK do Firebase aumenta o pacote; usar só imports modulares e carregar só nas páginas que precisam.
+- **Conta única e dependência de uma pessoa** (pergunta 8). **Netlify sem créditos** (seção 1).
+- **Rotas protegidas e pré-renderização:** as páginas da área do morador não são pré-renderizadas; continuam `noindex`.
+
+## 5. Arquitetura proposta
+- Front em React + Vite como hoje, com a camada `src/services/` trocando os arquivos por Firestore e Storage sem lógica nos componentes. Configuração do Firebase por variáveis de ambiente do Vite, definidas por contexto no Netlify.
+- Firestore em `southamerica-east1`; Storage nos EUA (cota gratuita); Auth por e-mail e senha com verificação de e-mail; App Check com reCAPTCHA.
+- Coleções: `usuarios/{uid}` (papel, status, origem, data do aceite), `eventos`, `mural`, `ocorrencias`, `pets`, `parceiros`, `auditoria` (só inclusão). Papéis lidos pelas regras em toda operação.
+- Rotas: `/area-do-morador/*` exige login e status aprovado; `/painel/*` exige administrador ou desenvolvedor. Pendente só vê "aguardando aprovação".
+- A redução de fotos é feita no navegador com `canvas` (sem biblioteca), o que também descarta os metadados.
+- Testes: regras no emulador (CI), unitários e de componentes como hoje, validação em navegador real ao fim de cada onda (como a da Onda 0).
+
+## 6. Backlog (41 issues; números provisórios até a aprovação)
+P1 = caminho crítico, P2 = necessário, P3 = pode esperar. Uma onda só começa depois do merge das issues de que depende; dentro da onda, as issues andam em paralelo. Tudo com base `staging`.
+
+### Onda 1 — Fundação
+| Issue | O quê | Prio | Depende | Quem |
+|---|---|---|---|---|
+| AB-067 | Guia de criação dos projetos Firebase, Blaze e alertas (R$ 10 e R$ 50) | P1 | — | eu escrevo, você executa |
+| AB-068 | Pedido de autorização: dependências e permissões (`settings.json`, `.mcp.json`) | P1 | — | você aprova e aplica |
+| AB-069 | Adaptar `ENTREGA-2.md` e `CLAUDE.md` à hospedagem decidida e ao WIF | P1 | pergunta 1 | eu |
+| AB-070 | Camada de dados e configuração por ambiente (variáveis por contexto) | P1 | AB-068 | eu |
+| AB-071 | CSP e cabeçalhos para Firebase e reCAPTCHA | P1 | AB-070 | eu |
+| AB-072 | Emulador local e scripts npm | P2 | AB-068 | eu |
+| AB-073 | WIF: guia e workflow que publica regras e índices em staging | P2 | AB-067 | você cria no Google Cloud |
+| AB-074 | Pipeline do PR: testes das regras, CodeQL, `npm audit`, gitleaks, `dependabot.yml` | P2 | AB-072 | eu |
+| AB-075 | Publicação das regras em produção com o Environment `production` | P2 | AB-073 | você aprova |
+| AB-076 | Testes de fumaça contra o site de teste | P3 | AB-073 | eu |
+
+### Onda 2 — Identidade
+| Issue | O quê | Prio | Depende |
+|---|---|---|---|
+| AB-077 | Modelo `usuarios/{uid}`, regras do Firestore e testes no emulador | P1 | AB-072 |
+| AB-078 | Regras do Storage (`image/*`, 2 MB, caminhos fixos) e testes | P1 | AB-072 |
+| AB-079 | Política de privacidade e aceite obrigatório (você aprova o texto) | P1 | pergunta 2 |
+| AB-080 | Login real (Tela 2) | P1 | AB-070, AB-077 |
+| AB-081 | Cadastro real: sem CPF, com endereço e foto do comprovante reduzida | P1 | AB-077 a AB-080 |
+| AB-082 | "Aguardando aprovação", verificação de e-mail e recuperação de senha | P2 | AB-080 |
+| AB-083 | Script do primeiro desenvolvedor (você executa) | P2 | AB-077 |
+| AB-084 | App Check com reCAPTCHA | P2 | AB-071, AB-080 |
+| AB-085 | Origem do QR gravada no cadastro | P2 | AB-081 |
+| AB-086 | Script de seed com dados fictícios | P2 | AB-077 |
+| AB-087 | Excluir a própria conta | P3 | AB-081 |
+| AB-088 | Guia da regra de ciclo de vida de 30 dias (você aplica) | P3 | AB-067 |
+
+### Onda 3 — Painel
+| Issue | O quê | Prio | Depende |
+|---|---|---|---|
+| AB-089 | Estrutura do painel e rotas por papel | P1 | AB-080 |
+| AB-090 | Aprovar ou recusar cadastro, apagando o comprovante | P1 | AB-089, AB-081 |
+| AB-091 | Log de auditoria (somente inclusão) com tela | P1 | AB-090 |
+| AB-092 | Lista de moradores e exclusão | P2 | AB-089 |
+| AB-093 | Gestão de papéis (desenvolvedor) | P2 | AB-089 |
+| AB-094 | QR por reunião e contagem de cadastros por origem | P3 | AB-085, AB-089 |
+
+### Onda 4 — Área do morador
+| Issue | O quê | Prio | Depende |
+|---|---|---|---|
+| AB-095 | Tela 3: layout, menu e rotas só para aprovados | P1 | AB-082 |
+| AB-096 | Mural: leitura pelos moradores e publicação pelo administrador | P1 | AB-089, AB-095 |
+| AB-097 | Ocorrências: envio real | P1 | AB-095 |
+| AB-098 | Ocorrências: quadro no painel | P1 | AB-089, AB-097 |
+| AB-099 | Eventos criados pelo administrador, espelho do Calendário | P2 | AB-089, AB-095 |
+| AB-100 | Fotos de evento: envio reduzido e galeria | P2 | AB-078, AB-099 |
+| AB-101 | Confirmar presença e link de reunião | P2 | AB-099 |
+| AB-102 | Espaço Pet real, com fotos | P2 | AB-078, AB-095 |
+| AB-103 | Moderação do Espaço Pet | P2 | AB-102 |
+| AB-104 | Grupos de WhatsApp reais (placeholder até os números) | P3 | AB-095 |
+| AB-105 | Faça parte real | P3 | AB-095 |
+| AB-106 | Parceiros gerenciados pelo administrador | P3 | AB-089 |
+| AB-107 | Validação final da Entrega 2 em navegador real | P1 | todas |
+
+**Ordem prática:** o que não depende de contas externas já pode começar (AB-068, AB-069 e, depois da autorização das dependências, AB-070 e AB-072). O que publica no Firebase espera os projetos da AB-067.
+
+## 7. Dependências e permissões
+**Dependências a autorizar (cada uma com o pedido completo na AB-068: nome, versão, origem, documentação, motivo, alternativas, custo, impacto, riscos):** `firebase` (SDK web, Google), `firebase-tools` (dev: emulador e testes), `@firebase/rules-unit-testing` (dev) e uma biblioteca de QR code (opções comparadas na AB-068). Sem biblioteca de redução de imagem (`canvas` nativo).
+
+**Mudanças no `.claude/settings.json` e `.mcp.json` (propostas por mim, aplicadas por você; hosts "a confirmar" na documentação oficial na AB-068):**
+- Rede do sandbox: hosts do Google para o emulador e o MCP em staging (por exemplo `*.googleapis.com`; lista mínima a confirmar). `allowLocalBinding` já está ligado para o emulador.
+- `.mcp.json` com o servidor oficial do Firebase, `--only auth,firestore,storage` e **só o projeto de staging**.
+- Permissões: leitura do MCP liberada; escrita com confirmação; exclusão de dados e qualquer operação em produção negadas; `Bash(firebase deploy*)` negado para o agente (quem publica é o Actions). Liberar só os scripts do `package.json` do emulador.
+- A pasta de credenciais do Firebase fica coberta pelo `denyRead` de `~/.config` já existente.
+
+**Externo (você):** criar os dois projetos e os alertas (AB-067), ativar o Blaze, criar a Workload Identity no Google Cloud (AB-073), aplicar a regra de 30 dias no bucket (AB-088) e executar o script do primeiro desenvolvedor (AB-083).
+
+## 8. Próximos passos
+1. Você responde as perguntas 1 a 10 (as que faltarem viram issue com a decisão em aberto, mas a 1 trava a Onda 1) e aprova este diagnóstico.
+2. Eu crio as 41 issues no GitHub e envio a lista com os links.
+3. Começo pela Onda 1, só o que não depende de contas externas, com PRs só para a `staging`.
