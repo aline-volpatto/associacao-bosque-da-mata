@@ -6,6 +6,8 @@ Este guia leva você, passo a passo, a criar os **dois projetos Firebase** (um d
 
 Os projetos começam na **sua conta Google**. A troca para a conta da associação é outra tarefa (AB-109), então não se preocupe com isso agora.
 
+> **Antes de testar o login:** o login só funciona em **domínios autorizados** (veja a Parte 7). Teste sempre no endereço da branch `staging` (`staging--associacao-moradores-bosque.netlify.app`), **nunca nas prévias dos PRs** (`deploy-preview-N--...`). As prévias servem só para ver o visual.
+
 ## Como ler este guia
 
 Cada afirmação sobre o Firebase tem o link da documentação oficial e a **data da consulta** (todas em **16/12/2026**). Onde não foi possível confirmar algo na documentação oficial, está escrito **"a confirmar"**: nesses pontos, siga o que a tela mostrar e **me avise o que viu**, em vez de adivinhar. A documentação oficial descreve poucos botões, então não prometo o nome exato de cada um.
@@ -140,6 +142,29 @@ O orçamento do tipo **"limite de gasto" (spend cap)** é **outra coisa**: tem l
 
 > Nota sobre a consulta: a página de orçamentos do Cloud Billing redireciona (301) para `docs.cloud.google.com`, que não está na lista de hosts autorizados para a pesquisa. Por isso essa página **não foi aberta**; usei apenas o resumo que a busca restrita a `cloud.google.com` devolveu. Os passos de tela, o escopo por projeto e as permissões exigidas ficam como "a confirmar".
 
+## Parte 7: domínios autorizados do login (nos dois projetos)
+
+O login do Firebase Authentication só funciona nos sites que estão numa **lista de domínios autorizados** de cada projeto. Se o site abrir num endereço que não está na lista, o login falha, mesmo com tudo certo no resto. Você só precisa cadastrar dois endereços, um em cada projeto.
+
+**Onde fica a lista:** no console do Firebase, em **Authentication > Settings (Configurações) > Authorized domains (Domínios autorizados)**, com a opção de adicionar um domínio ([Login por link de e-mail na web](https://firebase.google.com/docs/auth/web/email-link-auth), consultado em 16/12/2026; [Login por telefone na web](https://firebase.google.com/docs/auth/web/phone-auth), consultado em 16/12/2026, que cita "Authorized domains" e "Add domain"). Os nomes exatos dos botões na tela: **a confirmar**. Digite só o endereço, sem `https://`: o exemplo da documentação é `www.example.com` (mesma página de login por link, 16/12/2026).
+
+**O que cadastrar em cada projeto:**
+
+| Projeto | Domínio a cadastrar | O que é |
+|---|---|---|
+| **Staging** | `staging--associacao-moradores-bosque.netlify.app` | endereço da branch `staging` no Netlify |
+| **Produção** | `associacao-moradores-bosque.netlify.app` | endereço do site de verdade |
+
+**E o `localhost`?** Atenção: a documentação diz que o Firebase Authentication **"no longer includes `localhost` as an authorized domain by default"** (não inclui mais o `localhost` por padrão) e que, em projetos criados depois de 28/04/2025, ele não vem na lista ([Login por link de e-mail na web](https://firebase.google.com/docs/auth/web/email-link-auth), consultado em 16/12/2026). Como nossos projetos são novos, **não conte com o `localhost` já na lista**: ao abrir a lista, confira se ele aparece. Só precisa dele quem testa no computador; se for o caso, a documentação desencoraja o uso do `localhost` em projetos de produção, então **adicione-o apenas no staging**. O que aparece na tela do projeto: **a confirmar**.
+
+**As prévias dos PRs NÃO entram na lista.** O endereço de cada prévia muda a cada PR (`deploy-preview-N--associacao-moradores-bosque.netlify.app`, com um número novo toda vez). Cadastrar um por um não faz sentido, e a lista ficaria cheia de endereços velhos. **Curinga de subdomínio** (algo como `*.netlify.app`): a documentação consultada **não diz** se a lista aceita (nas páginas de [redirecionamento](https://firebase.google.com/docs/auth/web/redirect-best-practices), [login por link](https://firebase.google.com/docs/auth/web/email-link-auth), [login por telefone](https://firebase.google.com/docs/auth/web/phone-auth) e [login com Google](https://firebase.google.com/docs/auth/web/google-signin), todas consultadas em 16/12/2026, não há nada sobre curinga): **a confirmar**. Mesmo que aceitasse, **não use**: liberaria o login para sites de terceiros no mesmo servidor de hospedagem.
+
+**O que isso muda nos testes:**
+
+- **Teste o login no endereço da branch `staging`**, não nas prévias dos PRs.
+- As prévias servem para **ver o visual** (telas, textos, cores). Se o login falhar numa prévia, **é esperado** e não é defeito do PR.
+- Depois que um PR entra na `staging`, o login é testado no endereço da `staging`.
+
 ## O que NÃO fazer
 
 - **Não crie chaves de conta de serviço** (arquivos `.json` de "Service Account Key"), nem baixe ou envie nenhuma. O deploy usará Workload Identity Federation, sem chave.
@@ -160,6 +185,7 @@ O orçamento do tipo **"limite de gasto" (spend cap)** é **outra coisa**: tem l
 - [ ] Firestore criado em `southamerica-east1`, em modo de produção
 - [ ] Storage criado em região dos EUA (`US-CENTRAL1`, `US-EAST1` ou `US-WEST1`)
 - [ ] Orçamento de R$ 10 criado, restrito ao projeto, e-mail ligado
+- [ ] Domínio `staging--associacao-moradores-bosque.netlify.app` na lista de domínios autorizados do Authentication (Parte 7)
 
 **Produção** (`bosque-da-mata` ou o ID que ficou)
 - [ ] Projeto criado, ID anotado
@@ -168,6 +194,7 @@ O orçamento do tipo **"limite de gasto" (spend cap)** é **outra coisa**: tem l
 - [ ] Firestore criado em `southamerica-east1`, em modo de produção
 - [ ] Storage criado em região dos EUA (`US-CENTRAL1`, `US-EAST1` ou `US-WEST1`)
 - [ ] Orçamento de R$ 50 criado, restrito ao projeto, avisos em 50%, 90% e 100%, e-mail ligado
+- [ ] Domínio `associacao-moradores-bosque.netlify.app` na lista de domínios autorizados do Authentication (Parte 7)
 
 **Conferência**
 - [ ] Nenhuma chave de conta de serviço foi criada
@@ -195,3 +222,4 @@ Só isto, por mensagem:
 - Região do Storage diferente da do Firestore (previsto no planejamento, não tratado na documentação consultada).
 - Passos de tela do orçamento, restrição por projeto, moeda (BRL) e permissões necessárias.
 - Papel de Owner automático para quem cria o projeto.
+- Domínios autorizados: nomes exatos dos botões; se o `localhost` aparece na lista (a documentação diz que projetos criados depois de 28/04/2025 não o trazem por padrão); se a lista aceita curinga de subdomínio (a documentação consultada não diz; não usar).
