@@ -2,6 +2,7 @@ import { useState, useSyncExternalStore } from 'react';
 import ExampleFormNotice, {
   ExampleSubmitStatus,
 } from '../../components/ExampleFormNotice/ExampleFormNotice.jsx';
+import AceitePolitica from '../../components/AceitePolitica/AceitePolitica.jsx';
 import CheckboxField from '../../components/Form/CheckboxField.jsx';
 import ErrorSummary from '../../components/Form/ErrorSummary.jsx';
 import FileField from '../../components/Form/FileField.jsx';
@@ -31,6 +32,7 @@ const INITIAL_VALUES = {
   senha: '',
   comprovante: [],
   voluntario: false,
+  aceitePolitica: false,
 };
 
 // Falso na pré-renderização e na hidratação, verdadeiro depois. Antes de o React assumir a
@@ -121,6 +123,11 @@ export default function Cadastro({ title, documentTitle }) {
           label="Quero ser voluntário"
           checked={form.values.voluntario}
           onChange={form.handleChange}
+        />
+        <AceitePolitica
+          checked={form.values.aceitePolitica}
+          onChange={form.handleChange}
+          error={form.errors.aceitePolitica}
         />
         <button type="submit" className="cadastro__submit" disabled={!ready}>
           Cadastrar

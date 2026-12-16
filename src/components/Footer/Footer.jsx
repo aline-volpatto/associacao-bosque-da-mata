@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './Footer.css';
 
 const AUTHOR = 'Aline Volpatto';
@@ -50,6 +51,9 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__inner">
         <p className="footer__contact">Contato da associação em breve</p>
+        <Link className="footer__privacy" to="/privacidade">
+          Política de privacidade
+        </Link>
         <div className="footer__credit">
           <p className="footer__author">Desenvolvido por {AUTHOR} © 2026</p>
           <ul className="footer__links">

@@ -34,6 +34,8 @@ const field = {
   senha: () => screen.getByLabelText(/^Senha/),
   comprovante: () => screen.getByLabelText(/^Comprovante de residência/),
   voluntario: () => screen.getByRole('checkbox', { name: 'Quero ser voluntário' }),
+  aceitePolitica: () =>
+    screen.getByRole('checkbox', { name: /^Li e aceito a política de privacidade/ }),
 };
 const submitButton = () => screen.getByRole('button', { name: 'Cadastrar' });
 
@@ -50,6 +52,7 @@ async function fillValid(user, comprovante = makeFile()) {
   await user.type(field.cpf(), maskCpf(CPF));
   await user.type(field.senha(), 'Senha-teste-1');
   await user.upload(field.comprovante(), comprovante);
+  await user.click(field.aceitePolitica());
 }
 
 describe('Cadastro de moradores de exemplo', () => {
@@ -78,6 +81,7 @@ describe('Cadastro de moradores de exemplo', () => {
       'senha',
       'comprovante',
       'voluntario',
+      'aceitePolitica',
     ]);
   });
 
@@ -117,6 +121,7 @@ describe('Cadastro de moradores de exemplo', () => {
       cpf: /Preencha o CPF\./,
       senha: /Crie uma senha\./,
       comprovante: /Anexe o comprovante/,
+      aceitePolitica: /Marque a caixa para aceitar a política de privacidade/,
     };
     for (const [name, message] of Object.entries(messages)) {
       expect(field[name]()).toHaveAttribute('aria-invalid', 'true');
@@ -209,6 +214,12 @@ describe('Cadastro de moradores de exemplo', () => {
     expect(field.voluntario()).toHaveFocus();
     await user.keyboard(' ');
     expect(field.voluntario()).toBeChecked();
+    await user.tab();
+    expect(field.aceitePolitica()).toHaveFocus();
+    await user.keyboard(' ');
+    expect(field.aceitePolitica()).toBeChecked();
+    await user.tab();
+    expect(screen.getByRole('link', { name: 'política de privacidade' })).toHaveFocus();
     await user.tab();
     expect(submitButton()).toHaveFocus();
     await user.keyboard('{Enter}');

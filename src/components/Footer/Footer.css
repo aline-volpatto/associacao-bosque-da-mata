@@ -20,6 +20,13 @@
   margin: 0;
 }
 
+.footer__privacy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-primary);
+}
+
 .footer__credit {
   display: flex;
   flex-wrap: wrap;
