@@ -75,6 +75,26 @@ describe('netlify.toml', () => {
   });
 });
 
+describe('netlify.toml: variáveis do Firebase por contexto (AB-071)', () => {
+  const variaveis = [
+    'VITE_FIREBASE_API_KEY',
+    'VITE_FIREBASE_AUTH_DOMAIN',
+    'VITE_FIREBASE_PROJECT_ID',
+    'VITE_FIREBASE_STORAGE_BUCKET',
+    'VITE_FIREBASE_APP_ID',
+    'VITE_FIREBASE_MESSAGING_SENDER_ID',
+  ];
+
+  it.each(['production', 'branch-deploy', 'deploy-preview'])('define as variáveis no contexto %s com placeholder', (contexto) => {
+    const inicio = configuracao.indexOf(`[context.${contexto}.environment]`);
+    expect(inicio).toBeGreaterThan(-1);
+    const bloco = configuracao.slice(inicio).split(/^\[/m)[1] ?? '';
+    for (const variavel of variaveis) {
+      expect(bloco).toMatch(new RegExp(`^\\s*${variavel}\\s*=\\s*"COLOQUE_AQUI"`, 'm'));
+    }
+  });
+});
+
 describe('robots.txt', () => {
   it('não bloqueia o rastreamento, para o buscador conseguir ler o noindex', () => {
     expect(robotsTxt).not.toMatch(/^\s*Disallow:\s*\/\*?\s*$/im);

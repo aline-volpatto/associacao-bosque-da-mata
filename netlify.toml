@@ -9,6 +9,35 @@
   # Deve ficar igual ao .nvmrc (e ao "engines" do package.json).
   NODE_VERSION = "22"
 
+# Firebase por contexto de deploy (AB-071). As chaves web do Firebase são públicas por
+# desenho: a segurança está nas regras do Firestore/Storage e no App Check, não em
+# escondê-las. Os valores abaixo são PLACEHOLDERS (COLOQUE_AQUI) até a responsável criar
+# os projetos; com placeholder o site ignora o Firebase e usa os dados de src/data/.
+# Produção usa o projeto de produção; staging e prévias usam o projeto de staging.
+[context.production.environment]
+  VITE_FIREBASE_API_KEY = "COLOQUE_AQUI"
+  VITE_FIREBASE_AUTH_DOMAIN = "COLOQUE_AQUI"
+  VITE_FIREBASE_PROJECT_ID = "COLOQUE_AQUI"
+  VITE_FIREBASE_STORAGE_BUCKET = "COLOQUE_AQUI"
+  VITE_FIREBASE_APP_ID = "COLOQUE_AQUI"
+  VITE_FIREBASE_MESSAGING_SENDER_ID = "COLOQUE_AQUI"
+
+[context.branch-deploy.environment]
+  VITE_FIREBASE_API_KEY = "COLOQUE_AQUI"
+  VITE_FIREBASE_AUTH_DOMAIN = "COLOQUE_AQUI"
+  VITE_FIREBASE_PROJECT_ID = "COLOQUE_AQUI"
+  VITE_FIREBASE_STORAGE_BUCKET = "COLOQUE_AQUI"
+  VITE_FIREBASE_APP_ID = "COLOQUE_AQUI"
+  VITE_FIREBASE_MESSAGING_SENDER_ID = "COLOQUE_AQUI"
+
+[context.deploy-preview.environment]
+  VITE_FIREBASE_API_KEY = "COLOQUE_AQUI"
+  VITE_FIREBASE_AUTH_DOMAIN = "COLOQUE_AQUI"
+  VITE_FIREBASE_PROJECT_ID = "COLOQUE_AQUI"
+  VITE_FIREBASE_STORAGE_BUCKET = "COLOQUE_AQUI"
+  VITE_FIREBASE_APP_ID = "COLOQUE_AQUI"
+  VITE_FIREBASE_MESSAGING_SENDER_ID = "COLOQUE_AQUI"
+
 # Fallback do SPA: rotas internas (ex.: /calendario) recarregadas no navegador
 # devolvem o index.html. Arquivos que existem em dist/ (incluindo as páginas
 # pré-renderizadas da AB-009) têm precedência, porque o redirect não é forçado.
