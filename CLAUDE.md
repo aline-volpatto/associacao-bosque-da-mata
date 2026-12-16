@@ -56,24 +56,25 @@ Tela 1 com todas as páginas do menu e Tela 2 com login **não funcional** (sem 
 
 **Publicação:** Netlify, feita pela responsável no fim da entrega. O agente prepara o `netlify.toml` (com fallback de rotas do SPA ou páginas pré-renderizadas) e um checklist de publicação. O site fica **fora dos buscadores**: `<meta name="robots" content="noindex, nofollow">` em todas as páginas e cabeçalho `X-Robots-Tag: noindex, nofollow` no `netlify.toml`. Não bloquear o rastreamento no `robots.txt`, senão o buscador não lê o `noindex`.
 
-**CI:** GitHub Actions rodando lint, testes e build em cada PR (como o `ci.yml` do `servicos-do-bairro`). Sem revisão automática do Claude no GitHub e sem segredos no CI; a revisão é dos agentes locais.
+**CI:** GitHub Actions rodando lint, testes e build em cada PR (como o `ci.yml` do `servicos-do-bairro`). Sem revisão automática do Claude no GitHub e **sem chaves guardadas** no CI (na Entrega 2, o acesso ao Google Cloud é por Workload Identity Federation); a revisão é dos agentes locais.
 
 ### Entrega 2 — escopo aprovado (decisões da responsável em 11/12/2026)
 
 Escopo aprovado e **autorizado em 15/12/2026** (Ondas 1 a 4). O texto completo está em `docs/ENTREGA-2.md` e prevalece sobre este resumo, com as decisões de 15/12/2026 abaixo. Governança, permissões, fluxo de issues e PRs não mudam.
 
-**Decisões de 15/12/2026:** (1) o **endereço do site não muda**: a migração para o Firebase Hosting, que trocaria `netlify.app` por `web.app`, fica em reavaliação no diagnóstico (AB-066); (2) os números de administradores dos grupos de WhatsApp ficam para a entrega da plataforma (até lá, "links disponíveis em breve"); (3) até 29/12/2026 o Netlify está sem créditos: tudo vai só para a `staging` e **não há promoção** para a `main` antes dessa data. Respostas de 15 e 16/12/2026 (detalhes em `docs/PLANEJAMENTO.md`): (4) o Firebase é só o backend e o site fica no Netlify; (5) e-mails, números de contato etc. entram **na entrega final**; (6) Fotos só para moradores; (7) todo evento tem visibilidade ("aberto a todos" ou "só moradores"), escolhida por quem o cria; (8) a mensagem do cadastro avisa que inquilino precisa da autorização do proprietário; (9) o morador vê só as próprias ocorrências e o Espaço Pet é moderado antes de publicar; (10) os projetos Firebase começam na conta da responsável e passam para a da associação antes da entrega final; (11) a responsável é a primeira desenvolvedora e o primeiro administrador será o André; (12) instalar ferramentas (como o Java do emulador) só depois de informar a fonte oficial e receber a permissão da responsável.
+**Decisões de 15/12/2026:** (1) o **endereço do site não muda**: não há migração para o Firebase Hosting, que trocaria `netlify.app` por `web.app` (confirmado em 16/12/2026, AB-070); (2) os números de administradores dos grupos de WhatsApp ficam para a entrega da plataforma (até lá, "links disponíveis em breve"); (3) até 29/12/2026 o Netlify está sem créditos: tudo vai só para a `staging` e **não há promoção** para a `main` antes dessa data. Respostas de 15 e 16/12/2026 (detalhes em `docs/PLANEJAMENTO.md`): (4) o Firebase é só o backend e o site fica no Netlify; (5) e-mails, números de contato etc. entram **na entrega final**; (6) Fotos só para moradores; (7) todo evento tem visibilidade ("aberto a todos" ou "só moradores"), escolhida por quem o cria; (8) a mensagem do cadastro avisa que inquilino precisa da autorização do proprietário; (9) o morador vê só as próprias ocorrências e o Espaço Pet é moderado antes de publicar; (10) os projetos Firebase começam na conta da responsável e passam para a da associação antes da entrega final; (11) a responsável é a primeira desenvolvedora e o primeiro administrador será o André; (12) instalar ferramentas (como o Java do emulador) só depois de informar a fonte oficial e receber a permissão da responsável.
 
 **Infraestrutura**
 - **Firebase**, plano Blaze com alerta de orçamento; o objetivo é custo zero (tudo dentro das cotas gratuitas). Dois projetos: `staging` (alerta de R$ 10) e `produção` (alerta de R$ 50, avisos em 50%, 90% e 100%). Os alertas são criados pela responsável; o agente fornece o passo a passo.
-- Serviços: Firebase Hosting, Authentication (e-mail e senha), Firestore (`southamerica-east1`), Cloud Storage for Firebase (região dos EUA, para valer a cota gratuita) e App Check com reCAPTCHA.
+- **O site continua no Netlify**, no mesmo endereço; o Firebase é só o backend.
+- Serviços: Authentication (e-mail e senha), Firestore (`southamerica-east1`), Cloud Storage for Firebase (região dos EUA, para valer a cota gratuita) e App Check com reCAPTCHA.
 - **Sem backend próprio:** o site fala direto com o Firebase e a segurança fica nas regras do Firestore e do Storage. FastAPI e Cloud Functions ficam para uma entrega futura, quando algo exigir servidor (e-mail automático, tarefas agendadas, pagamentos).
-- Migração do Netlify para o Firebase Hosting, mantendo `noindex` e os redirecionamentos.
+- **Sem Firebase Hosting.** `netlify.toml`, `noindex` e redirecionamentos não mudam. As variáveis do Firebase mudam por contexto do Netlify: a branch `staging` e as prévias dos PRs usam o projeto de staging; a `main` usa o de produção.
 
 **CI/CD (staging → produção)**
-- PR: lint, testes, build, testes das regras no emulador do Firebase e verificações de segurança (Dependabot, CodeQL, `npm audit`, `gitleaks`), com link de prévia no projeto de staging.
-- Merge na `main`: deploy automático em staging (site, regras e índices) e testes de fumaça. Produção: só depois da aprovação da responsável no GitHub Environment `production`, com o mesmo build testado em staging.
-- GitHub Actions autenticado no Google Cloud por Workload Identity Federation, sem chave guardada, com uma conta de serviço por ambiente e permissões mínimas.
+- PR: lint, testes, build, testes das regras no emulador do Firebase e verificações de segurança (Dependabot, CodeQL, `npm audit`, `gitleaks`), com link de prévia: o Deploy Preview do Netlify, ligado ao projeto de staging.
+- O GitHub Actions não publica o site (o Netlify publica a `staging` e a `main`); publica só **regras e índices** do Firestore e do Storage: em staging ao mergear na `staging`, com testes de fumaça; em produção só depois da aprovação da responsável no GitHub Environment `production`. A mudança de regra deve ser compatível com a versão anterior do site e vai a produção antes da promoção.
+- GitHub Actions autenticado no Google Cloud por Workload Identity Federation, **sem chaves guardadas**, com uma conta de serviço por ambiente e permissões mínimas.
 - Staging só com dados fictícios (script de seed); nunca dados reais de moradores.
 
 **MCP para desenvolvimento:** servidor MCP oficial do Firebase no `.mcp.json`, limitado a `auth,firestore,storage` e apontando **só para staging**. No `.claude/settings.json`: leitura liberada, alterações com confirmação, exclusão de dados e qualquer operação em produção negadas. O agente propõe a mudança de permissões e a responsável a aplica.
@@ -97,14 +98,14 @@ Escopo aprovado e **autorizado em 15/12/2026** (Ondas 1 a 4). O texto completo e
 - Mural do bairro (página inicial da área): avisos, próximos eventos, links de reunião e atualizações de ocorrências, do mais novo para o mais antigo. **Só administradores publicam**; moradores leem e confirmam presença. Feed no padrão, com a identidade visual da plataforma; não copiar o visual de nenhuma rede social.
 - Grupos de WhatsApp com os links reais (pergunta em aberto: quais números de administradores dos grupos aparecem).
 - Ocorrências com envio real, acompanhadas pelo administrador num quadro no painel (recebida, em andamento, resolvida).
-- Eventos e fotos (galeria enviada pelo administrador), Espaço Pet (adoção e perdidos ou encontrados, com fotos) e Faça parte.
+- Eventos e fotos (galeria enviada pelo administrador). Fotos é só para moradores aprovados. Todo evento tem visibilidade ("aberto a todos" ou "só moradores"), escolhida por quem o cria, Espaço Pet (adoção e perdidos ou encontrados, com fotos) e Faça parte.
 - Painel do administrador: cadastros pendentes (com a foto do comprovante), moradores, mural, eventos e fotos, links de reunião, parceiros, quadro de ocorrências, moderação do Espaço Pet, QR codes por origem e log de auditoria. Painel do desenvolvedor: o mesmo, mais a gestão de papéis.
 
 **LGPD:** coletar o mínimo. Política de privacidade publicada antes de abrir o cadastro, dizendo quais dados são coletados e para quê, que fotos e comprovantes ficam temporariamente em servidores fora do Brasil, que o comprovante é apagado após a conferência e como o morador exclui a conta; o agente redige e a responsável aprova. Aceite da política obrigatório no cadastro.
 
 **Fora do escopo:** FastAPI, Cloud Functions, e-mail automático, pagamentos, publicações de moradores no mural e servidor MCP da própria plataforma.
 
-**Ordem sugerida das ondas:** (1) fundação: guia dos projetos e alertas, Workload Identity Federation, Firebase Hosting, pipeline staging → produção e MCP em staging; (2) identidade: login, cadastro com QR, papéis, regras com testes no emulador, primeiro desenvolvedor e política de privacidade; (3) painel: aprovação de moradores, log de auditoria e gestão de papéis; (4) área do morador: mural, grupos de WhatsApp, ocorrências com quadro, eventos e fotos, Espaço Pet e Faça parte.
+**Ordem sugerida das ondas:** (1) fundação: guia dos projetos e alertas, Workload Identity Federation, ambientes por contexto do Netlify, pipeline de regras e índices staging → produção e MCP em staging; (2) identidade: login, cadastro com QR, papéis, regras com testes no emulador, primeiro desenvolvedor e política de privacidade; (3) painel: aprovação de moradores, log de auditoria e gestão de papéis; (4) área do morador: mural, grupos de WhatsApp, ocorrências com quadro, eventos e fotos, Espaço Pet e Faça parte.
 
 ### Entrega 3 (somente roadmap; não implementar)
 
@@ -144,7 +145,7 @@ Registre o diagnóstico em `docs/PLANEJAMENTO.md` (sem commit antes da aprovaç�
 - **Correção urgente no site público:** só com pedido expresso da responsável, em PR com base `main`; depois, um PR `main` → `staging` para as duas branches não divergirem.
 - Se a `main` receber qualquer merge que a `staging` não tenha, o agente abre um PR `main` → `staging` para sincronizar.
 - A `main` **não tem proteção de branch**, por decisão da responsável. Os freios são as regras acima: só ela faz merge e o agente nunca faz push para `main` nem para `staging`.
-- Vale para o site no Netlify. Na Entrega 2, o fluxo de staging e produção do Firebase (seção "Entrega 2") substitui esta regra quando a migração for feita; o diagnóstico da Entrega 2 propõe a adaptação.
+- Vale para o site no Netlify, que continua na Entrega 2. O fluxo de staging e produção do Firebase se encaixa neste: `staging` ↔ projeto Firebase de staging e `main` ↔ projeto de produção (variáveis por contexto do Netlify); as regras e os índices seguem a seção "Entrega 2".
 
 ### Autonomia operacional
 
