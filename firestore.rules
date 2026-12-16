@@ -1,8 +1,145 @@
 rules_version = '2';
 
-// Regras iniciais (AB-073): negam tudo. As regras reais entram nas issues AB-078 e AB-079.
+// Regras do Firestore (AB-078). Tudo que não está descrito aqui continua NEGADO.
+// Papel e status vêm de usuarios/{uid}, lido pelas regras em toda operação (get/exists).
+// Limitações (regras não contam documentos nem apagam dados em outros serviços):
+// - "sempre existe um desenvolvedor": nenhum cliente rebaixa, recusa ou apaga um documento
+//   de papel desenvolvedor (nem o próprio). O primeiro desenvolvedor e qualquer mudança em
+//   desenvolvedores só por script administrativo (o Admin SDK ignora as regras).
+// - Apagar a conta do Authentication, os arquivos do Storage e gravar a auditoria junto
+//   com cada decisão não é garantido por regras: fica para a camada de serviço/função.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function logado() {
+      return request.auth != null;
+    }
+
+    function docUsuario(uid) {
+      return /databases/$(database)/documents/usuarios/$(uid);
+    }
+
+    // Documento de quem faz a requisição (só chamar depois de logado()).
+    function eu() {
+      return get(docUsuario(request.auth.uid)).data;
+    }
+
+    function aprovado() {
+      return logado() && exists(docUsuario(request.auth.uid)) && eu().status == 'aprovado';
+    }
+
+    // Morador, administrador ou desenvolvedor, desde que aprovados.
+    function moradorAprovado() {
+      return aprovado() && eu().papel in ['morador', 'administrador', 'desenvolvedor'];
+    }
+
+    function ehAdmin() {
+      return aprovado() && eu().papel in ['administrador', 'desenvolvedor'];
+    }
+
+    function ehDev() {
+      return aprovado() && eu().papel == 'desenvolvedor';
+    }
+
+    function mudou(chaves) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(chaves);
+    }
+
+    // Campos de cadastro que o próprio morador informa (sem CPF).
+    function cadastroValido(d) {
+      return d.nome is string && d.nome.size() >= 2 && d.nome.size() <= 120
+        && d.email is string && d.email.size() >= 5 && d.email.size() <= 254
+        && d.telefone is string && d.telefone.matches('^[0-9]{10,11}$')
+        && d.endereco is string && d.endereco.size() >= 3 && d.endereco.size() <= 200
+        && d.voluntario is bool
+        && d.origem is string && d.origem.matches('^[a-z0-9-]{1,60}$');
+    }
+
+    match /usuarios/{uid} {
+      // Cada um lê o próprio documento (inclusive pendente e recusado, para ver o status);
+      // só administrador e desenvolvedor leem os demais e listam.
+      allow get: if logado() && (request.auth.uid == uid || ehAdmin());
+      allow list: if ehAdmin();
+
+      // Cadastro: só o próprio documento, sempre como morador pendente, com aceite da política.
+      allow create: if logado()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nome', 'email', 'telefone', 'endereco',
+             'voluntario', 'origem', 'papel', 'status', 'aceitePoliticaEm', 'criadoEm'])
+        && request.resource.data.keys().hasAll(['nome', 'email', 'telefone', 'endereco',
+             'voluntario', 'origem', 'papel', 'status', 'aceitePoliticaEm', 'criadoEm'])
+        && request.resource.data.papel == 'morador'
+        && request.resource.data.status == 'pendente'
+        && request.resource.data.aceitePoliticaEm is timestamp
+        && request.resource.data.aceitePoliticaEm == request.time
+        && request.resource.data.criadoEm == request.time
+        && cadastroValido(request.resource.data);
+
+      allow update: if logado() && (
+        // 1) O próprio usuário edita só dados de cadastro (nunca papel, status, origem, datas),
+        //    e só enquanto não estiver recusado.
+        (request.auth.uid == uid
+          && resource.data.status in ['pendente', 'aprovado']
+          && mudou(['nome', 'telefone', 'endereco', 'voluntario'])
+          && cadastroValido(request.resource.data))
+        // 2) Administrador aprova ou recusa moradores (nunca a si mesmo).
+        || (ehAdmin()
+          && request.auth.uid != uid
+          && resource.data.papel == 'morador'
+          && mudou(['status'])
+          && request.resource.data.status in ['aprovado', 'recusado'])
+        // 3) Desenvolvedor também decide sobre administradores (nunca sobre si nem sobre desenvolvedores).
+        || (ehDev()
+          && request.auth.uid != uid
+          && resource.data.papel in ['morador', 'administrador']
+          && mudou(['status'])
+          && request.resource.data.status in ['aprovado', 'recusado'])
+        // 4) Só desenvolvedor muda papel; nunca o próprio nem o de outro desenvolvedor.
+        || (ehDev()
+          && request.auth.uid != uid
+          && resource.data.papel in ['morador', 'administrador']
+          && mudou(['papel'])
+          && request.resource.data.papel in ['morador', 'administrador', 'desenvolvedor'])
+      );
+
+      // Excluir: a própria conta (menos desenvolvedor), morador por administrador,
+      // morador e administrador por desenvolvedor. Documento de desenvolvedor nunca cai por regra.
+      allow delete: if logado() && (
+        (request.auth.uid == uid && resource.data.papel != 'desenvolvedor')
+        || (ehAdmin() && request.auth.uid != uid && resource.data.papel == 'morador')
+        || (ehDev() && request.auth.uid != uid && resource.data.papel in ['morador', 'administrador'])
+      );
+    }
+
+    // Auditoria: só inclusão por administrador e desenvolvedor; leitura só deles; nunca update/delete.
+    match /auditoria/{id} {
+      allow get, list: if ehAdmin();
+      allow create: if ehAdmin()
+        && request.resource.data.keys().hasOnly(['acao', 'alvoUid', 'porUid', 'em'])
+        && request.resource.data.keys().hasAll(['acao', 'alvoUid', 'porUid', 'em'])
+        && request.resource.data.acao in ['aprovou', 'recusou', 'excluiu', 'mudou_papel']
+        && request.resource.data.alvoUid is string
+        && request.resource.data.alvoUid.size() > 0
+        && request.resource.data.porUid == request.auth.uid
+        && request.resource.data.em == request.time;
+      allow update, delete: if false;
+    }
+
+    // Eventos: 'aberto' é público; 'moradores' só para aprovados; escrita só administrador/desenvolvedor.
+    // Atenção: consultas precisam filtrar por visibilidade (regras não filtram resultados).
+    match /eventos/{id} {
+      allow read: if resource.data.visibilidade == 'aberto'
+        || (resource.data.visibilidade == 'moradores' && moradorAprovado())
+        || ehAdmin();
+      allow create, update: if ehAdmin()
+        && request.resource.data.visibilidade in ['aberto', 'moradores']
+        && request.resource.data.titulo is string
+        && request.resource.data.titulo.size() > 0
+        && request.resource.data.titulo.size() <= 150;
+      allow delete: if ehAdmin();
+    }
+
+    // Todo o resto: negado.
     match /{document=**} {
       allow read, write: if false;
     }
