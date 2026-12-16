@@ -47,7 +47,7 @@ Pesquisa feita em 16/12/2026, só nos hosts que você autorizou (firebase.google
 
 | Campo | Informação |
 |---|---|
-| Versão pretendida | **5.0.2** segundo a busca em [www.npmjs.com](https://www.npmjs.com/package/@firebase/rules-unit-testing) (16/12/2026). **A confirmar com `npm view`**, junto com a compatibilidade (peer) com `firebase` 13.x. |
+| Versão pretendida | **6.0.0**, conferida com `npm view` no registro do npm em 16/12/2026 (a busca web havia indicado 5.0.2, que estava desatualizada). Licença Apache-2.0, 174 KB, publicada em 10/12/2026. **Ainda a confirmar:** a compatibilidade (peer) com `firebase` 13.x. |
 | Mantenedor/origem | Google / Firebase (repositório `firebase/firebase-js-sdk`). Licença Apache-2.0 e 0 dependências, segundo a mesma busca; a confirmar. |
 | Documentação | [Testes unitários das regras](https://firebase.google.com/docs/rules/unit-tests) (16/12/2026): "Use o módulo `@firebase/rules-unit-testing` para interagir com o emulador que roda localmente." |
 | Motivo | Escrever testes que provam o que cada papel (morador, administrador, desenvolvedor, visitante) pode ou não fazer nas regras do Firestore e do Storage, rodando no Vitest que já usamos. |
@@ -199,7 +199,7 @@ Como garantir "só staging":
 |---|---|---|---|
 | 1 | `firebase` 13.5.1 (produção) | Aprovo instalar com imports modulares e carregamento só nas rotas do morador? | Médio: pacote grande se mal usado; chave pública por desenho, protegida por regras e App Check |
 | 2 | `firebase-tools` 15.40.0 (dev, versão exata) | Aprovo instalar como devDependency? | Médio: árvore grande de dependências; baixa JARs do emulador; deploy negado ao agente |
-| 3 | `@firebase/rules-unit-testing` 5.0.2 (dev; versão a confirmar) | Aprovo instalar, depois de eu confirmar a versão e o peer com `firebase`? | Baixo: só testes |
+| 3 | `@firebase/rules-unit-testing` 6.0.0 (dev; peer com `firebase` a confirmar) | Aprovo instalar, depois de eu confirmar o peer com `firebase`? | Baixo: só testes |
 | 4 | Biblioteca de QR code: `uqr` (plano B `qrcode-generator`) | Aprovo `uqr`, depois de eu confirmar licença, última versão e tamanho? | Baixo: 0 dependências, mas versão 0.x |
 | 5 | Java 21 (emulador) | (a) Autoriza consultar `jdk.java.net` (host fora da lista) para confirmar a fonte oficial? (b) Depois, autoriza baixar e instalar em `~/.local/` sem `sudo`? | Baixo a médio: arquivo grande; compatibilidade com macOS 12 a confirmar |
 | 6 | Rede do sandbox: hosts do download do emulador e do MCP | Autoriza descobrir pelo bloqueio real e trazer os hosts um a um para você aprovar? | Médio: liberar host errado amplia a rede do agente |
