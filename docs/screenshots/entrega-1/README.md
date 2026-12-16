@@ -94,3 +94,6 @@ Página inteira. "Celular" = 360 px; "computador" = 1440 px.
 - Menu aberto (360 px): [claro](interacoes/menu-aberto-360-claro.jpg), [escuro](interacoes/menu-aberto-360-escuro.jpg) · menu pelo teclado: [computador](interacoes/menu-teclado-computador.jpg)
 - Formulários vazios com erros: [ocorrências, celular](interacoes/ocorrencias-erros-celular.jpg), [ocorrências, computador](interacoes/ocorrencias-erros-computador.jpg), [cadastro, celular](interacoes/cadastro-erros-celular.jpg)
 - Foco do teclado: [início](interacoes/foco-teclado-inicio.jpg)
+
+## Correção de 16/12/2026 — tema escuro nas validações posteriores à AB-059
+As validações feitas **depois** da AB-059 (14/12/2026, no site de teste e no público) emulavam a preferência de tema do sistema para o "escuro", que o site ignora desde essa mudança; esses casos "escuro" repetiram o claro. A validação de 76 combinações com o escuro de verdade foi refeita em 16/12/2026 (0 violações do axe, contraste medido): ver `docs/screenshots/onda-0/README.md`. Os prints desta pasta, feitos antes da AB-059, não são afetados.
