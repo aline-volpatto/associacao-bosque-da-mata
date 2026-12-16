@@ -38,3 +38,8 @@ A dica com a regra aparece antes do campo, e o erro vem em vermelho com `aria-in
 
 ## Não verificado
 Teclado de celular real, leitor de tela, Safari e Firefox.
+
+## Correção de 16/12/2026 — tema escuro
+Desde a AB-059 o site abre sempre no tema claro e **ignora a preferência do sistema**. O roteiro desta validação emulava justamente a preferência do sistema para o "escuro", então os casos "escuro" de 15/12 (e os de 14/12 na Entrega 1) **repetiram o tema claro**. Os prints `eventos/*-dark.jpg` e `fotos/computador-escuro.jpg` desta pasta foram **substituídos** por prints do tema escuro de verdade, e `resultado-regressao-76.json` foi refeito.
+
+**Revalidação em 16/12/2026 no site de teste:** 19 páginas × celular e computador × claro e escuro (76 combinações), com o escuro escolhido pela mesma chave que o botão grava (`tema=escuro`): **38 de 38 casos escuros e 38 de 38 claros** com o tema certo aplicado, **0 violações do axe com contraste medido** e 0 avisos ou erros de console. Os demais resultados desta pasta (máscara de telefone, senha, Calendário) não dependem do tema.

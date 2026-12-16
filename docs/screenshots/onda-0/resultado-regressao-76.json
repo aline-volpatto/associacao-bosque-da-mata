@@ -1,1 +1,12 @@
-{"paginas": 19, "casos": 76, "issues": [], "axe": [], "contraste_medido_em_todos": true, "overflow": {"320": [], "360": [], "768": [], "1440": [], "1920": []}, "tema_com_sistema_escuro": ["claro"], "noindex": true, "menu": ["true", "false"]}
+{
+ "data": "2026-12-16",
+ "site": "staging (Netlify)",
+ "paginas": 19,
+ "casos": 76,
+ "tema_escuro_real": 38,
+ "tema_claro_real": 38,
+ "violacoes_axe": [],
+ "contraste_medido_em_todos": true,
+ "avisos_e_erros_de_console": 0,
+ "nota": "Substitui o resultado de 15/12/2026: aquele \"escuro\" emulava a preferência do sistema, que o site ignora desde a AB-059. Aqui o escuro vem da escolha salva pelo botão (chave tema=escuro)."
+}
