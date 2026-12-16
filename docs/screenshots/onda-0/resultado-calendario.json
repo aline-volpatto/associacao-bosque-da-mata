@@ -1,0 +1,20 @@
+{
+ "celular": {
+  "href": "/eventos#natal-do-bosque-2026",
+  "label": "13evento, evento: Natal do Bosque"
+ },
+ "celularAxe": [],
+ "celularClique": {
+  "clicou": true,
+  "destino": "/eventos#natal-do-bosque-2026"
+ },
+ "computador": {
+  "href": "/eventos#natal-do-bosque-2026",
+  "label": "13evento, evento: Natal do Bosque"
+ },
+ "computadorAxe": [],
+ "computadorClique": {
+  "clicou": true,
+  "destino": "/eventos#natal-do-bosque-2026"
+ }
+}
