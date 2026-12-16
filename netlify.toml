@@ -54,9 +54,38 @@
     # Sem 'unsafe-inline': o tema é aplicado por /theme-init.js (arquivo externo)
     # e as fontes (@fontsource) saem do bundle do Vite como arquivos em /assets.
     # img-src aceita data: para imagens pequenas que o Vite possa embutir.
-    # form-action 'none': nenhum formulário da Entrega 1 envia dados, então um
-    # envio acidental é bloqueado pelo navegador. A Entrega 2 (com API) revisa isso.
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+    # form-action 'none': e-mail e senha do Firebase Auth são chamadas por fetch, não por
+    # envio de formulário, então um envio acidental continua bloqueado pelo navegador.
+    #
+    # Firebase e App Check (AB-072). Só hosts literais e exatos, nenhum curinga.
+    # NÃO foi testado contra o SDK real nem num navegador com o Firebase (ainda não há
+    # projeto): cada host abaixo é confirmado na documentação ou fica "a confirmar".
+    # Fonte e data de cada host (consulta de 16/12/2026):
+    #  script-src https://www.google.com/recaptcha/ e https://www.gstatic.com/recaptcha/:
+    #    confirmados em https://developers.google.com/recaptcha/docs/faq (16/12/2026).
+    #  frame-src https://www.google.com/recaptcha/ e https://recaptcha.google.com/recaptcha/:
+    #    confirmados em https://developers.google.com/recaptcha/docs/faq (16/12/2026).
+    #  connect-src https://www.google.com/recaptcha/:
+    #    confirmado em https://developers.google.com/recaptcha/docs/faq (16/12/2026).
+    #  connect-src https://identitytoolkit.googleapis.com e https://securetoken.googleapis.com:
+    #    endpoints da API do Firebase Auth em https://firebase.google.com/docs/reference/rest/auth
+    #    (16/12/2026); o uso real pelo SDK fica a confirmar com o primeiro uso real (AB-081).
+    #  connect-src https://firestore.googleapis.com:
+    #    endpoint em https://firebase.google.com/docs/firestore/use-rest-api (16/12/2026);
+    #    o uso real pelo SDK fica a confirmar com o primeiro uso real (AB-081).
+    #  connect-src https://firebasestorage.googleapis.com:
+    #    aparece só como exemplo de referência em
+    #    https://firebase.google.com/docs/storage/web/download-files (16/12/2026);
+    #    a confirmar com o primeiro uso real (AB-081).
+    #  connect-src https://firebaseinstallations.googleapis.com:
+    #    a confirmar com o primeiro uso real (AB-081); não achado na documentação consultada.
+    #  connect-src https://content-firebaseappcheck.googleapis.com:
+    #    a confirmar com o primeiro uso real (AB-081); não achado na documentação consultada.
+    #  img-src do Storage: NÃO liberado. Só entra se as fotos forem exibidas de lá
+    #    (a confirmar com o primeiro uso real, AB-081).
+    #  frame-src do firebaseapp.com: NÃO liberado (e-mail e senha não usa redirect nem popup).
+    # Se o reCAPTCHA pedir estilo inline: esconder o badge ou usar nonce, sem liberar global.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://www.google.com/recaptcha/ https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://firebasestorage.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     # interest-cohort e browsing-topics foram omitidos de propósito: o Chrome (158, em 14/12/2026)

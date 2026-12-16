@@ -75,6 +75,82 @@ describe('netlify.toml', () => {
   });
 });
 
+describe('netlify.toml: CSP para o Firebase e o reCAPTCHA (AB-072)', () => {
+  const csp = valorDoCabecalho('Content-Security-Policy') ?? '';
+  const diretivas = Object.fromEntries(
+    csp
+      .split(';')
+      .map((parte) => parte.trim().split(/\s+/))
+      .filter(([nome]) => nome)
+      .map(([nome, ...fontes]) => [nome, fontes]),
+  );
+  const todasAsFontes = Object.values(diretivas).flat();
+
+  it('não libera curingas, https: solto, unsafe-inline, unsafe-eval nem data: em script-src', () => {
+    expect(todasAsFontes).not.toContain('*');
+    expect(todasAsFontes).not.toContain('https:');
+    expect(todasAsFontes).not.toContain('http:');
+    expect(todasAsFontes.filter((fonte) => fonte.includes('*'))).toEqual([]);
+    expect(csp).not.toContain('unsafe-inline');
+    expect(csp).not.toContain('unsafe-eval');
+    expect(diretivas['script-src']).not.toContain('data:');
+  });
+
+  it('libera só hosts https literais e exatos', () => {
+    const externas = todasAsFontes.filter((fonte) => !fonte.startsWith("'") && fonte !== 'data:');
+    expect(externas.length).toBeGreaterThan(0);
+    for (const fonte of externas) {
+      expect(fonte).toMatch(/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+(\/[a-z]+\/)?$/);
+    }
+  });
+
+  it('libera o reCAPTCHA nas três diretivas confirmadas na documentação', () => {
+    expect(diretivas['script-src']).toEqual(
+      expect.arrayContaining(["'self'", 'https://www.google.com/recaptcha/', 'https://www.gstatic.com/recaptcha/']),
+    );
+    expect(diretivas['frame-src']).toEqual(['https://www.google.com/recaptcha/', 'https://recaptcha.google.com/recaptcha/']);
+    expect(diretivas['connect-src']).toContain('https://www.google.com/recaptcha/');
+  });
+
+  it.each([
+    'https://identitytoolkit.googleapis.com',
+    'https://securetoken.googleapis.com',
+    'https://firestore.googleapis.com',
+    'https://firebasestorage.googleapis.com',
+    'https://firebaseinstallations.googleapis.com',
+    'https://content-firebaseappcheck.googleapis.com',
+  ])('libera %s em connect-src', (host) => {
+    expect(diretivas['connect-src']).toContain(host);
+  });
+
+  it('não libera o Storage em img-src nem o firebaseapp.com em frame-src', () => {
+    expect(diretivas['img-src']).toEqual(["'self'", 'data:']);
+    expect(csp).not.toContain('firebaseapp.com');
+  });
+
+  it('mantém default-src self e as diretivas restritivas', () => {
+    expect(diretivas['default-src']).toEqual(["'self'"]);
+    expect(diretivas['object-src']).toEqual(["'none'"]);
+    expect(diretivas['form-action']).toEqual(["'none'"]);
+    expect(diretivas['frame-ancestors']).toEqual(["'none'"]);
+    expect(diretivas['base-uri']).toEqual(["'self'"]);
+    expect(diretivas['style-src']).toEqual(["'self'"]);
+  });
+
+  it('comenta a fonte ou "a confirmar" para cada host do Firebase e do reCAPTCHA', () => {
+    const toml = lerArquivo('netlify.toml');
+    const hosts = csp.match(/https:\/\/[a-z0-9.-]+/g) ?? [];
+    for (const host of new Set(hosts)) {
+      const linhas = toml.split('\n');
+      const inicio = linhas.findIndex((linha) => linha.trim().startsWith('#') && linha.includes(host.replace('https://', '')));
+      expect(inicio, `${host} sem comentário`).toBeGreaterThan(-1);
+      // A fonte pode estar na linha do host ou nas duas seguintes.
+      const comentarios = linhas.slice(inicio, inicio + 3).join('\n');
+      expect(comentarios, host).toMatch(/16\/12\/2026|a confirmar/);
+    }
+  });
+});
+
 describe('netlify.toml: variáveis do Firebase por contexto (AB-071)', () => {
   const variaveis = [
     'VITE_FIREBASE_API_KEY',
