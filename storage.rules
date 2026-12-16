@@ -1,0 +1,10 @@
+rules_version = '2';
+
+// Regras iniciais (AB-073): negam tudo. As regras reais entram nas issues AB-078 e AB-079.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
