@@ -22,6 +22,7 @@ export const routes = [
   { ...route('/', 'Associação Moradores Bosque da Mata'), documentTitle: SITE_TITLE },
   route('/area-do-morador', 'Área do morador'),
   route('/cadastro', 'Cadastro'),
+  route('/privacidade', 'Política de privacidade'),
   route('/quem-somos', 'Quem somos', MENU),
   route('/calendario', 'Calendário', MENU),
   route('/reunioes-e-atas', 'Reuniões e atas', MENU),

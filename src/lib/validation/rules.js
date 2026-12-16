@@ -168,6 +168,11 @@ export function multiChoiceField(options, message) {
 /** Caixa de seleção opcional (ex.: "quero ser voluntário"). */
 export const optionalCheckbox = z.boolean().optional().default(false);
 
+/** Aceite da política de privacidade: obrigatório, só vale marcado (AB-080). */
+export const aceitePoliticaField = z.boolean().refine((accepted) => accepted === true, {
+  message: 'Marque a caixa para aceitar a política de privacidade.',
+});
+
 function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }

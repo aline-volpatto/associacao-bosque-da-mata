@@ -59,6 +59,7 @@ describe('cadastroSchema (D12)', () => {
     senha: 'Bosque@2026',
     comprovante: [pdf],
     voluntario: true,
+    aceitePolitica: true,
   };
 
   it('aceita um cadastro completo e normaliza telefone e CPF para dígitos', () => {

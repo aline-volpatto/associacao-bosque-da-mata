@@ -38,9 +38,17 @@ describe('Footer', () => {
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
+  it('tem o link para a política de privacidade', () => {
+    render(<Footer />);
+    expect(screen.getByRole('link', { name: 'Política de privacidade' })).toHaveAttribute(
+      'href',
+      '/privacidade',
+    );
+  });
+
   it('tem só os dois links externos, com ícones ocultos dos leitores de tela', () => {
     render(<Footer />);
-    const links = screen.getAllByRole('link');
+    const links = screen.getAllByRole('link').filter((link) => link.target === '_blank');
 
     expect(links).toHaveLength(2);
     links.forEach((link) => {

@@ -50,6 +50,9 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__inner">
         <p className="footer__contact">Contato da associação em breve</p>
+        <a className="footer__privacy" href="/privacidade">
+          Política de privacidade
+        </a>
         <div className="footer__credit">
           <p className="footer__author">Desenvolvido por {AUTHOR} © 2026</p>
           <ul className="footer__links">
