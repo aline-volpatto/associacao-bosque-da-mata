@@ -193,7 +193,7 @@ describe('usuarios: atualizar o próprio documento', () => {
     ['dev', { papel: 'morador' }],
     ['dev', { status: 'recusado' }],
     ['morador', { origem: 'outra' }],
-    ['morador', { aceitePoliticaEm: AGORA }],
+    ['morador', { aceitePoliticaEm: new Date('2026-12-17T12:00:00Z') }],
     ['morador', { cpf: '12345678909' }],
   ])('%s não altera o próprio %j', async (uid, mudanca) => {
     await assertFails(updateDoc(doc(como(uid), `usuarios/${uid}`), mudanca));
