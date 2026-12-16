@@ -78,12 +78,11 @@ Custo: gratuito. Riscos: (1) 0.x pode mudar a API: fixar a versão exata. (2) Co
 
 ## 2. Java do emulador do Firestore
 
-- **Versão mínima: Java 21.** A CLI 15.0.0 (10/12/2025) removeu o suporte a emuladores com Java abaixo de 21, e a 14.19.0 (08/10/2025) já avisava ([notas da CLI](https://firebase.google.com/support/release-notes/cli), 16/12/2026). A [doc do emulador do Firestore](https://firebase.google.com/docs/emulator-suite/connect_firestore) diz "Upgrade to Java 21 or later" (16/12/2026), e a [doc do Google Cloud](https://docs.cloud.google.com/firestore/native/docs/emulator) repete (16/12/2026).
-- Atenção: a página de instalação do Emulator Suite ([link](https://firebase.google.com/docs/emulator-suite/install_and_configure), 16/12/2026) ainda diz "JDK 11 ou superior". Está **desatualizada**; vale a exigência de 21 das notas da CLI.
-- **Fonte oficial do download para macOS: a confirmar.** A doc do Firebase aponta para `jdk.java.net` (builds OpenJDK), mas esse host **não está na lista de pesquisa autorizada**: a consulta foi bloqueada e não a contornei. **A confirmar: pedir autorização para consultar `jdk.java.net`** (JDK 21 e a build para o seu Mac). Outros fornecedores (por exemplo `adoptium.net`) também exigiriam pedir o host.
-- Também **a confirmar**: se o JDK 21 roda no macOS 12 deste Mac e qual build usar (Apple Silicon `aarch64` ou Intel `x64`; o `gitleaks` de `~/.local/bin` já mostrou que um executável de arquitetura errada não roda aqui).
-- Sem Homebrew neste Mac: o plano é baixar o arquivo `.tar.gz` oficial, descompactar em `~/.local/` e apontar `JAVA_HOME`, sem `sudo`. **Nada foi baixado.** Só instalo depois de informar a fonte oficial confirmada e você dar a permissão.
-- Se faltar memória: `export JAVA_TOOL_OPTIONS="-Xmx4g"` ([doc](https://firebase.google.com/docs/emulator-suite/install_and_configure), 16/12/2026).
+**Decisão da responsável (16/12/2026): não instalar Java no Mac por enquanto.** Os testes do emulador rodam **só no CI**, com `actions/setup-java` (Temurin 21). Se depois for preciso rodar local, o agente pede a permissão de novo, informando a fonte oficial. O Mac é um **M4 (Apple Silicon, arm64)**.
+
+- **Versão mínima: Java 21.** A CLI 15.0.0 (10/12/2025) removeu o suporte a emuladores com Java abaixo de 21 ([notas da CLI](https://firebase.google.com/support/release-notes/cli), 16/12/2026). A página de instalação do Emulator Suite ainda diz "JDK 11 ou superior", mas está desatualizada; vale o 21.
+- **No CI:** `actions/setup-java` fixada por SHA de commit, `distribution: temurin`, `java-version: 21`, como o repositório já faz com as outras actions (o SHA exato é conferido na AB-073). O job de testes mantém `permissions: contents: read` e **não recebe** credenciais nem `id-token: write`; o emulador usa um projeto fictício `demo-*`.
+- Nada de `jdk.java.net`, `JAVA_HOME` ou download de JDK no Mac. **Nada foi baixado.**
 
 ## 3. Mudanças propostas (você aplica)
 
@@ -94,7 +93,12 @@ Custo: gratuito. Riscos: (1) 0.x pode mudar a API: fixar a versão exata. (2) Co
 - **MCP do Firebase em staging:** a [doc do servidor MCP](https://firebase.google.com/docs/cli/mcp-server) (16/12/2026) diz que o servidor roda local e que "algumas ferramentas (como certas do Firestore) repassam pedidos a um servidor MCP remoto ou serviço de backend", **sem listar hosts**. Hosts **a confirmar**. Os únicos nomes que a documentação oficial dá, só como serviços de API do Firebase, são `firestore.googleapis.com` e `firebase.googleapis.com` ([chaves de API](https://firebase.google.com/docs/projects/api-keys), 16/12/2026). Que a CLI/MCP use exatamente esses, e se também precisa de `identitytoolkit.googleapis.com` ou do host de login do Google, **não consegui confirmar**. Proponho liberar só depois de confirmar pelo bloqueio real do sandbox, um host por vez.
 - Também **a confirmar**: se o MCP precisa de `registry.npmjs.org` (já liberado) para baixar o `firebase-tools` ao subir via `npx`.
 
-Por isso **nenhum host novo entra no JSON hoje**. A lista continua igual à atual; cada host confirmado e aprovado por você é acrescentado nela:
+Por isso **nenhum host novo entra no JSON**, e a revisão de Security (16/12/2026) reforça:
+- O servidor MCP é um processo do Claude Code. Provavelmente o `allowedDomains` do sandbox vale só para os comandos Bash, e **não** para ele (**a confirmar**). Se for isso, liberar `firestore.googleapis.com` e afins não ajuda o MCP e só amplia a rede do Bash do agente, o que facilita contornar os bloqueios da seção 3.2.
+- Como o emulador só roda no CI, **nenhum host do Google é necessário no Mac**.
+- Nunca usar curinga como `*.googleapis.com` (inclui `storage.googleapis.com`, rota de saída para qualquer bucket). Se um dia for preciso, **um host literal por vez**, com a evidência do bloqueio real.
+
+A lista continua exatamente a atual:
 
 ```json
 "allowedDomains": [
@@ -108,9 +112,11 @@ Por isso **nenhum host novo entra no JSON hoje**. A lista continua igual à atua
 ]
 ```
 
-### 3.2 Permissões (allow/ask/deny)
+### 3.2 Permissões (allow/ask/deny): versão revisada pela Security
 
-Nomes das ferramentas conforme a [doc do MCP](https://firebase.google.com/docs/cli/mcp-server) (16/12/2026). A classificação leitura/escrita/exclusão é **inferência a partir das descrições**; a doc não a rotula. Conferir ao listar as ferramentas. A chave do servidor é `firebase`. Acrescentar às listas existentes:
+Nomes das ferramentas conforme a [doc do MCP](https://firebase.google.com/docs/cli/mcp-server) (16/12/2026). A classificação leitura/escrita/exclusão vem das descrições; a doc não a rotula. A doc também diz que `--only` **não remove** as ferramentas "core" (`firebase_login`, `firebase_init` etc.), por isso elas precisam estar listadas aqui.
+
+**Princípio:** os padrões de `Bash(...)` são um freio, não uma barreira: o agente consegue contornar o texto com `node node_modules/.bin/firebase`, `npm exec`, `bash -c` ou um script novo no `package.json`. A proteção firme é: (1) nenhum host do Google no sandbox, (2) credenciais fora do alcance do agente, (3) uma conta Google sem papel algum na produção. Os `deny` abaixo reduzem o risco, mas não o substituem.
 
 ```json
 {
@@ -118,32 +124,46 @@ Nomes das ferramentas conforme a [doc do MCP](https://firebase.google.com/docs/c
     "allow": [
       "mcp__firebase__firebase_get_environment",
       "mcp__firebase__firebase_get_project",
-      "mcp__firebase__firebase_list_projects",
       "mcp__firebase__firebase_list_apps",
       "mcp__firebase__firebase_get_sdk_config",
       "mcp__firebase__firebase_get_security_rules",
       "mcp__firebase__firebase_validate_security_rules",
       "mcp__firebase__firebase_read_resources",
       "mcp__firebase__firebase_deploy_status",
-      "mcp__firebase__firestore_get_document",
-      "mcp__firebase__firestore_list_documents",
-      "mcp__firebase__firestore_list_collections",
-      "mcp__firebase__firestore_query_collection",
-      "mcp__firebase__firestore_run_aggregation_query",
       "mcp__firebase__firestore_get_database",
       "mcp__firebase__firestore_list_databases",
       "mcp__firebase__firestore_get_index",
       "mcp__firebase__firestore_list_indexes",
-      "mcp__firebase__storage_get_object_download_url"
+      "mcp__firebase__firestore_list_collections"
     ],
     "ask": [
-      "mcp__firebase"
+      "mcp__firebase__firebase_list_projects",
+      "mcp__firebase__firestore_get_document",
+      "mcp__firebase__firestore_list_documents",
+      "mcp__firebase__firestore_query_collection",
+      "mcp__firebase__firestore_run_aggregation_query",
+      "mcp__firebase__firestore_add_document",
+      "mcp__firebase__firestore_update_document",
+      "mcp__firebase__firestore_create_index",
+      "mcp__firebase__storage_get_object_download_url",
+      "mcp__firebase__auth_get_users",
+      "Edit(.github/workflows/**)",
+      "Edit(.firebaserc)",
+      "Edit(firebase.json)"
     ],
     "deny": [
       "mcp__firebase__firebase_deploy",
       "mcp__firebase__firebase_create_project",
+      "mcp__firebase__firebase_login",
       "mcp__firebase__firebase_logout",
+      "mcp__firebase__firebase_init",
       "mcp__firebase__firebase_update_environment",
+      "mcp__firebase__firebase_create_app",
+      "mcp__firebase__firebase_create_android_sha",
+      "mcp__firebase__firestore_create_database",
+      "mcp__firebase__firestore_update_database",
+      "mcp__firebase__firestore_create_backup_schedule",
+      "mcp__firebase__firestore_update_backup_schedule",
       "mcp__firebase__firestore_delete_document",
       "mcp__firebase__firestore_delete_database",
       "mcp__firebase__firestore_delete_index",
@@ -156,31 +176,50 @@ Nomes das ferramentas conforme a [doc do MCP](https://firebase.google.com/docs/c
       "Bash(firebase projects:*)",
       "Bash(firebase login*)",
       "Bash(firebase use*)",
-      "Bash(npm run deploy*)"
+      "Bash(npm run deploy*)",
+      "Bash(npm exec*)",
+      "Bash(npm x *)",
+      "Bash(*node_modules/.bin*)",
+      "Bash(*node_modules/firebase-tools*)",
+      "Bash(bash -c*)",
+      "Bash(sh -c*)",
+      "Bash(zsh -c*)",
+      "Edit(.claude/**)",
+      "Edit(.mcp.json)",
+      "Read(~/.config/**)",
+      "Read(~/.config/configstore/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(**/firebase-debug.log)",
+      "Read(**/.firebase/**)"
     ]
   }
 }
 ```
 
-Como funciona: leituras no staging sem pergunta; qualquer outra ferramenta do servidor (escritas como `firestore_add_document` e `firestore_update_document`) cai na regra `ask` e pergunta; exclusões, deploy, troca de projeto e mudança de usuários ficam **negados**. `firebase deploy` pelo terminal fica negado ao agente: o deploy de staging é do GitHub Actions e o de produção só depois da sua aprovação no ambiente `production`. As regras `deny` têm precedência sobre `allow` e `ask`. `auth_get_users` (lê dados de usuários) não está no `allow` de propósito: fica em `ask`; no staging só há dados fictícios, mas prefiro a pergunta.
+**O que mudou frente à primeira versão, por achado da Security:**
+- **Contorno do deny de deploy (alto):** acrescentados `npm exec`, `node_modules/.bin`, `bash/sh/zsh -c`. O `allow` atual `Bash(npm run *)` deve ser **trocado por uma lista fechada de scripts** (`npm run lint`, `npm run check`, `npm run build`, `npm test*`), senão o agente cria um script novo no `package.json` que chama o deploy. Mudanças nos `scripts` do `package.json` passam por revisão no PR.
+- **Ferramentas core de escrita (alto):** `firebase_login`, `firebase_init`, `firebase_create_app`, `firebase_create_android_sha`, `firestore_create_database`, `firestore_update_database` e os agendamentos de backup passam de `ask` para `deny`. Ficam em `ask` só as escritas de documento e de índice.
+- **Leituras com dados pessoais (médio):** leitura de documentos, consultas, `auth_get_users`, `firebase_list_projects` e URL de download do Storage (traz token) passam de `allow` para `ask`. Em staging o dado é fictício, mas "só staging" depende da conta e do `.firebaserc`.
+- **Guardrails editáveis pelo agente (médio):** `Edit` em `.claude/**` e `.mcp.json` negado; em `.github/workflows/**`, `.firebaserc` e `firebase.json` fica `ask`, porque as próximas issues precisam alterar os workflows. `enableAllProjectMcpServers` deve ficar **desligado** e o servidor do `.mcp.json` aprovado à mão.
+- **Credenciais (médio):** `Read` negado para `~/.config`, o `configstore` e o `gcloud` (onde ficam o refresh token da CLI e as credenciais padrão), e para `firebase-debug.log` e `.firebase/`; esses logs entram no `.gitignore`.
+- Retirado o padrão `Bash(*firebase-tools*)` que a revisão sugeriu, porque bloquearia `npm install firebase-tools` e `npm view`, que as próximas issues usam.
 
-Ponto a confirmar: `Bash(npx *)` já é negado hoje e o `.mcp.json` abaixo usa `npx`. **A confirmar** se a negação do Bash também bloqueia o lançamento do servidor MCP pelo Claude Code (acredito que não, mas não verifiquei). Se bloquear, uma alternativa é chamar o binário local depois que o `firebase-tools` estiver instalado.
+**Ainda a confirmar:** o comportamento real de `ask: "mcp__firebase__..."` com o prefixo do servidor (testar com `/permissions` depois de aplicar); se o deny de `Bash(npx *)` afeta o MCP (a Security acha que não, porque o MCP não passa pela ferramenta Bash); e se o `denyRead` do sandbox vale para a ferramenta Read, motivo dos `Read(...)` acima.
 
-### 3.3 `.mcp.json` (servidor oficial do Firebase, só staging)
+### 3.3 `.mcp.json` (servidor oficial do Firebase, só staging): versão revisada
 
-Modelo baseado na [doc do servidor MCP](https://firebase.google.com/docs/cli/mcp-server) (16/12/2026), que mostra `npx -y firebase-tools@latest mcp`, `--only "auth,firestore,storage"` e `--dir <pasta com firebase.json>`. Fixei a versão em vez de `@latest`, para ninguém receber uma versão nova sem aprovação:
+Modelo baseado na [doc do servidor MCP](https://firebase.google.com/docs/cli/mcp-server) (16/12/2026), com **duas diferenças** em relação à primeira versão, por pedido da Security: **sem `npx -y`** (que baixa e executa código sem lockfile e contorna a política de "sem npx") e `--dir` **absoluto**, como a doc pede. O `firebase-tools` entra como devDependency com **versão exata e lockfile** (instalado com `npm ci --ignore-scripts`, como o CI já faz); o MCP é lançado a partir dele.
 
 ```json
 {
   "mcpServers": {
     "firebase": {
-      "command": "npx",
+      "command": "node",
       "args": [
-        "-y",
-        "firebase-tools@15.40.0",
+        "node_modules/firebase-tools/lib/bin/firebase.js",
         "mcp",
         "--dir",
-        ".",
+        "/Users/alinev/Desktop/projetos_pessoais/associacao-bosque-da-mata",
         "--only",
         "auth,firestore,storage"
       ]
@@ -189,9 +228,13 @@ Modelo baseado na [doc do servidor MCP](https://firebase.google.com/docs/cli/mcp
 }
 ```
 
-Como garantir "só staging":
-- O servidor usa as credenciais do `firebase login` ([doc](https://firebase.google.com/docs/cli/mcp-server), 16/12/2026), e a doc não traz um parâmetro para fixar o projeto. Proposta: o `firebase.json`/`.firebaserc` do repositório terá só o alias de staging como projeto padrão (o ID real, `<ID-DO-PROJETO-STAGING>`, vem do guia de criação dos projetos, que ainda não existe), e o `firebase_update_environment` (que troca de projeto) fica **negado** acima. Se isso basta para impedir acesso à produção: **a confirmar** na issue que configurar o MCP.
-- Cuidado extra: a conta usada no login pode ter acesso à produção também. Sugestão a decidir: uma conta Google separada, só com acesso ao staging, para o agente (item 10 do quadro).
+O caminho exato do binário (`lib/bin/firebase.js`) é **a confirmar depois de instalar** o `firebase-tools` (AB-073). A chave `firebase` deve combinar com o prefixo `mcp__firebase__` da seção 3.2.
+
+**Como garantir "só staging" (defesa em camadas):**
+- **Conta separada (decisão da responsável, item 10):** uma conta Google só para o login do MCP, **sem nenhum papel no projeto de produção**. O melhor é dar a ela só papéis de leitura no Firestore, no Auth e no Storage de staging, em vez de Editor. Teste de aceite: `firebase_list_projects` não pode listar a produção.
+- **IDs:** o `.firebaserc` do repositório guarda só o alias `staging`. O ID do projeto de produção **não** aparece no repositório local: fica só nas variáveis do Environment `production` do GitHub, usado no CI via `--project`.
+- **Credenciais:** nunca rodar `firebase login` com a conta pessoal nesta máquina (a CLI guarda a conta em `~/.config/configstore/`, compartilhada). Iniciar o login do MCP com `GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_CLOUD_PROJECT`, `GCLOUD_PROJECT` e `FIREBASE_TOKEN` não definidas.
+- **Risco restante:** o MCP roda fora do sandbox (**a confirmar**) e pode ser induzido, por dado do Firestore, a usar a conta. Por isso a conta tem o menor privilégio possível e os dados do staging são fictícios.
 
 ## 4. Quadro-resumo: responda "aprovo" ou "não"
 
@@ -201,11 +244,29 @@ Como garantir "só staging":
 | 2 | `firebase-tools` 15.40.0 (dev, versão exata) | Aprovo instalar como devDependency? | Médio: árvore grande de dependências; baixa JARs do emulador; deploy negado ao agente |
 | 3 | `@firebase/rules-unit-testing` 6.0.0 (dev; peer com `firebase` a confirmar) | Aprovo instalar, depois de eu confirmar o peer com `firebase`? | Baixo: só testes |
 | 4 | Biblioteca de QR code: `uqr` (plano B `qrcode-generator`) | Aprovo `uqr`, depois de eu confirmar licença, última versão e tamanho? | Baixo: 0 dependências, mas versão 0.x |
-| 5 | Java 21 (emulador) | (a) Autoriza consultar `jdk.java.net` (host fora da lista) para confirmar a fonte oficial? (b) Depois, autoriza baixar e instalar em `~/.local/` sem `sudo`? | Baixo a médio: arquivo grande; compatibilidade com macOS 12 a confirmar |
-| 6 | Rede do sandbox: hosts do download do emulador e do MCP | Autoriza descobrir pelo bloqueio real e trazer os hosts um a um para você aprovar? | Médio: liberar host errado amplia a rede do agente |
+| 5 | Java 21 (emulador) | **Resolvido (16/12/2026):** sem Java no Mac; testes do emulador só no CI (`actions/setup-java`, Temurin 21). | — |
+| 6 | Rede do sandbox: hosts do download do emulador e do MCP | **Resolvido (16/12/2026):** nenhum host do Google entra no sandbox; se um dia for preciso, um host literal por vez. | — |
 | 7 | Permissões do MCP (`allow`/`ask`/`deny` da seção 3.2) | Aprova o texto para você aplicar no `.claude/settings.json`? | Médio: a classificação leitura/escrita é inferência; revisar ao listar as ferramentas |
 | 8 | `firebase deploy`, `login` e `use` negados ao agente | Aprova (deploy só pelo GitHub Actions e por você)? | Baixo |
 | 9 | `.mcp.json` fixado em `firebase-tools@15.40.0`, `--only auth,firestore,storage`, só staging | Aprova o texto para você criar o arquivo? | Médio: "só staging" depende do `.firebaserc` e da conta; a confirmar |
 | 10 | Conta Google separada, só com acesso ao staging, para o login do MCP | Aprova essa conta separada? | Baixo; reduz o risco de tocar produção |
 
 Depois das respostas, as instalações e as configurações viram issues próprias da Onda 1, cada uma com plano aprovado por você antes de começar.
+
+## 5. Respostas da responsável (16/12/2026) e revisão de Security
+
+**Correção da responsável:** o Mac é um M4 (Apple Silicon, aarch64), não macOS 12 com Intel.
+
+| # | Resposta |
+|---|---|
+| 1 e 2 | Aprovados: `firebase` e `firebase-tools`. |
+| 3 | Aprovado após confirmar o peer com `firebase` 13: `npm view` mostra `peerDependencies: firebase ^13.0.0` para o `@firebase/rules-unit-testing` 6.0.0. **Condição cumprida.** |
+| 4 | Aprovado o `uqr` após `npm view`: versão 0.1.3, licença MIT, 79 KB, **sem dependências de execução**. Plano B: `qrcode-generator`. **Condição cumprida.** |
+| 5 | Sem Java no Mac por enquanto; testes do emulador só no CI (Temurin 21). Se depois precisar local, o agente pede de novo. |
+| 6 | Aprovado, um host por vez. |
+| 7, 8 e 9 | Texto aprovado; a responsável aplica. **Atenção:** as seções 3.2 e 3.3 acima são a versão **revisada pela Security**, que substitui a primeira; ela deve ser a aplicada. |
+| 10 | Aprovado: a responsável cria uma conta Google só com acesso ao staging. |
+
+**Revisão de Security (agente independente, 16/12/2026):** o PR pode ser mergeado, mas o JSON da primeira versão **não devia ser aplicado**. Achados altos: o `deny` era contornável por `node` e `npm run`; o `ask` deixava ferramentas core de escrita (`firebase_login`, `firebase_init`, `firestore_create_database`…) só com pergunta; a premissa dos hosts de rede estava errada. Médios: produção alcançável por outros caminhos, leituras de dados pessoais em `allow`, `npx -y` sem lockfile, o agente poder editar os próprios guardrails e credenciais legíveis. Todos tratados nas seções 3.1 a 3.3. Fica **a confirmar** (a Security não conseguiu verificar): se o MCP roda fora do sandbox de Bash, se o `denyRead` vale para a ferramenta Read, se as ferramentas de Firestore e Storage aceitam um parâmetro de projeto, o SHA do `actions/setup-java`, o host de download dos JARs do emulador e o comportamento de `--dir`.
+
+**Próximas issues (cada uma com plano aprovado antes de começar):** AB-071 (instala `firebase`, camada de dados), AB-073 (instala `firebase-tools` e `@firebase/rules-unit-testing`, emulador no CI) e a do QR code na AB-095 (instala o `uqr`).
