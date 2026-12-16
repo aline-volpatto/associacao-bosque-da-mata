@@ -1,0 +1,10 @@
+rules_version = '2';
+
+// Regras iniciais (AB-073): negam tudo. As regras reais entram nas issues AB-078 e AB-079.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
