@@ -33,6 +33,7 @@ Os pontos de atenção são de quatro tipos:
 | 2. Componentes, hooks, estilos | ~3 mil linhas em 82 arquivos | testes; `src/lib/servicos`, `src/lib/validation` |
 | 3. Dados, serviços, rotas, scripts | ~40 arquivos, ~1,9 mil linhas | testes dos serviços e do prerender; não rodou lint, testes nem build |
 | 4. Segurança | ~45 arquivos, ~2,2 mil linhas; `gitleaks`, `npm audit` | execução das regras; HSTS no Netlify; configurações do GitHub |
+| 6. Responsabilidade única (seção 7b) | medição com ESLint em 114 arquivos e leitura das funções mais complexas | as demais funções, uma a uma |
 | 5. Testes e CI | ~20 arquivos, ~1,5 mil linhas | ~65 arquivos de teste (só contagem e `grep`); `codeql.yml` inteiro |
 
 ## 4. Segurança (frente 4)
@@ -108,6 +109,27 @@ Os pontos de atenção são de quatro tipos:
 | C5 | média | `Eventos.test.jsx:178` altera `Element.prototype.scrollIntoView` sem restaurar; vaza para os testes seguintes. | `Eventos.test.jsx:178` | `vi.spyOn` e `restoreAllMocks`. |
 | C6 | baixa | Dependência de tempo real: `getToday()` contra `Date.now()` com `< 1000` ms; espera de 10 ms para provar que "nada muda". | `services.test.js:88-100`, `Eventos.test.jsx:29` | `vi.useFakeTimers()` e `setSystemTime`. |
 | C7 | baixa | Nomes de teste vagos (`it('pluralize')`); `import ... from 'vitest'` redundante com `globals: true` (25 arquivos sim, outros não); `lib/validation/test-cpf.js` só serve a testes. | `text.test.js`, `categories.test.js` | Padronizar; mover para `src/test/`. |
+
+## 7b. Responsabilidade única das funções (medição objetiva, 17/12/2026)
+
+A pedido da responsável, as funções foram **medidas** com o ESLint que o projeto já usa, com regras temporárias de medição (nada foi instalado nem alterado): mais de 40 linhas de código por função, complexidade ciclomática acima de 8, mais de 4 parâmetros, mais de 15 instruções, aninhamento acima de 3. Escopo: `src/` e `scripts/`, **114 arquivos de código** (testes, `src/test` e `src/regras-test` fora). Depois, as funções mais complexas foram **lidas** para julgar se fazem uma coisa só.
+
+**Resultado da medição:** só **22 funções** passaram de algum limite (17 de tamanho, 12 de complexidade, 1 de parâmetros, 2 de instruções, 0 de aninhamento; algumas em mais de um limite). O resto do código está dentro dos limites.
+
+| Função | Medida | Julgamento (lido) |
+|---|---|---|
+| `ProfessionalById` (`ServicosProfissional.page.jsx:22`) | complexidade 15 | **Faz mais de uma coisa:** carrega o dado, calcula o título, decide o link de volta e mostra 4 estados. Dividir: hook de carga (T1) e componente de estado. |
+| `ServicosDoBosque`, `ServicosCategoria` | complexidade 15 e 14; 62 e 44 linhas | **Mais de uma coisa:** carga em dupla, busca, filtro e estados. Mesmo remédio (T1) e separar a busca. |
+| `Reunioes` | complexidade 11; 56 linhas | Carga, regra "ainda vale no próprio dia" e lista juntas. A regra pode ir para `lib/`. |
+| `DayCell` (`MonthTable.jsx:51`) | complexidade 14; 48 linhas | Monta classes, o conteúdo e o link. **Dá para separar** (`dayCellClass`, conteúdo do dia). Legível como está. |
+| `PresencaForm`, `RegistrarPet`, `Cadastro`, `Ocorrencias`, `FileField`, `MenuDrawer` | 74 a 93 linhas | Quase só JSX de formulário e atributos de acessibilidade; **uma responsabilidade** (renderizar o formulário), mas longos. Dividir por seção só se for ficar mais legível; o ganho real vem de T2 (`useExampleSubmit`) e T4. |
+| `Calendario`, `EspacoPet`, `FacaParte`, `Login`, `Fotos`, `Privacidade` | 42 a 71 linhas | Tamanho vem do JSX. Aceitável. `Privacidade` pelo texto dentro do componente (T18). |
+| `elementToSvg` e `normalizeElement` (`excalidraw-to-svg.mjs`) | complexidade 19 e 12; 44 linhas e 25 instruções; `arrowHead` com 5 parâmetros | **Faz muitas coisas** (um `switch` com geometria e montagem de texto por tipo). Extrair uma função por tipo (D8). Ferramenta interna, baixo risco. |
+| `isValidProfessional`, `fileProblems`, `formatPhoneMask`, `FormField`, `useSearchState` | complexidade 9 a 13 | **Aceitável:** são listas planas de condições ou ramos de formato, cada uma com um propósito (validar, formatar). Não vale dividir só pelo número. |
+
+**Leitura honesta da medição:** a complexidade nas páginas vem em boa parte de `&&` e ternários no JSX, o que infla o número sem esconder lógica. As funções que de fato misturam responsabilidades são as de carga mais exibição (`ProfessionalById`, `ServicosDoBosque`, `ServicosCategoria`, `Reunioes`) e o gerador de SVG. Isso coincide com o achado T1 e D8: **corrigir a duplicação de carga (Onda C) resolve a maior parte do problema de responsabilidade única.** Funções de menos de 40 linhas que não passaram nos limites **não foram lidas uma a uma**: um número baixo não prova uma responsabilidade só.
+
+**Issue proposta** (junto à Onda C): dividir `ProfessionalById`, `ServicosDoBosque`, `ServicosCategoria` e `Reunioes` em carga e exibição, e `elementToSvg` em uma função por tipo; fixar os limites medidos como regras de lint de aviso (`max-lines-per-function` 60 para componentes, `complexity` 12, `max-params` 4), para a medição virar rotina.
 
 ## 8. Issues propostas, em ondas (para a responsável aprovar)
 
