@@ -43,8 +43,9 @@ Decisões da responsável em 11/12/2026, adaptadas às de 15 e 16/12/2026 (hospe
 ## Cadastro e login
 
 - Campos do cadastro: os definidos no `PLANEJAMENTO.md` (D1–D18), mais o endereço no bairro e **uma foto** do comprovante de residência. **Sem CPF.** Qualquer outro campo novo passa pela aprovação da responsável.
-- Status: `pendente` → `aprovado` ou `recusado`. O usuário pendente entra no sistema, mas só vê a tela "aguardando aprovação".
-- **Comprovante:** ao aprovar ou recusar, o painel apaga o arquivo do Storage e grava apenas "comprovante conferido em [data] por [administrador]". Uma regra de ciclo de vida do bucket apaga comprovantes com mais de 30 dias (rede de segurança). O comprovante só pode ser lido por administradores e desenvolvedores.
+- Status: `pendente` → `aprovado`. **Recusar é excluir** (decisão de 18/12/2026, AB-125): o painel apaga o comprovante no Storage e o documento do cadastro, e a auditoria registra só quem recusou e quando, sem dados do recusado; não existe status `recusado` gravado. Recadastro com o mesmo e-mail depois da recusa: risco aceito. O usuário pendente entra no sistema, mas só vê a tela "aguardando aprovação".
+- **Comprovante obrigatório** (AB-125): sem comprovante não há cadastro. O documento é criado já com `comprovante: true` e o arquivo é enviado em seguida (documento primeiro, arquivo depois); a aprovação é negada sem esse campo. O campo é uma declaração: as regras não conferem o arquivo, quem aprova confere no painel.
+- **Comprovante:** ao aprovar, o painel apaga o arquivo do Storage e grava apenas "comprovante conferido em [data] por [administrador]". Uma regra de ciclo de vida do bucket apaga comprovantes com mais de 30 dias (rede de segurança). O comprovante só pode ser lido por administradores e desenvolvedores.
 - **QR code:** aponta para `/cadastro?origem=<identificador>` (ex.: `reuniao-2027-01`). A origem é gravada no cadastro, e o painel mostra quantos cadastros vieram de cada origem. O administrador gera o QR de cada reunião no painel (biblioteca de QR code sujeita à aprovação de dependência).
 - O morador pode excluir a própria conta. A exclusão apaga os dados dele no Firestore e no Storage.
 - Recuperação de senha e verificação de e-mail pelo Firebase Authentication.
