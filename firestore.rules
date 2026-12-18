@@ -132,6 +132,7 @@ service cloud.firestore {
         || (resource.data.visibilidade == 'moradores' && moradorAprovado())
         || ehAdmin();
       allow create, update: if ehAdmin()
+        && request.resource.data.keys().hasOnly(['titulo', 'visibilidade', 'data', 'hora', 'local', 'detalhes'])
         && request.resource.data.visibilidade in ['aberto', 'moradores']
         && request.resource.data.titulo is string
         && request.resource.data.titulo.size() > 0

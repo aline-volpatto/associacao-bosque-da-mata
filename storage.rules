@@ -47,10 +47,14 @@ service firebase.storage {
         && request.resource.size <= 2 * 1024 * 1024;
     }
 
-    // Comprovante de residência: só o próprio uid envia; só admin lê e apaga.
+    // Comprovante de residência: só o próprio uid envia, e só enquanto o cadastro está
+    // pendente (ou ainda sem documento em usuarios/, no momento do cadastro); depois da
+    // decisão (aprovado ou recusado) não se reenvia. Só admin lê e apaga.
     match /comprovantes/{uid}/comprovante {
       allow create, update: if request.auth != null
         && request.auth.uid == uid
+        && (!firestore.exists(/databases/(default)/documents/usuarios/$(uid))
+            || firestore.get(/databases/(default)/documents/usuarios/$(uid)).data.status == 'pendente')
         && imagemValida();
       allow read, delete: if ehAdmin();
     }
