@@ -25,7 +25,7 @@ const USUARIOS = {
 
 beforeAll(async () => {
   ambiente = await initializeTestEnvironment({
-    projectId: 'demo-bosque-comprovante',
+    projectId: 'demo-bosque', // o mesmo do emulador: o Storage lê o Firestore do projeto do emulators:exec
     firestore: { rules: readFileSync('firestore.rules', 'utf8') },
     storage: { rules: readFileSync('storage.rules', 'utf8') },
   });
