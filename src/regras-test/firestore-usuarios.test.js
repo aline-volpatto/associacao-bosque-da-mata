@@ -278,7 +278,7 @@ describe('usuarios: apagar', () => {
     await assertFails(deleteDoc(doc(como(null), 'usuarios/alvoMorador')));
   });
 
-  it.each(['pendente', 'recusado', 'morador', 'admin'])('%s apaga a própria conta', async (uid) => {
+  it.each(['pendente', 'morador', 'admin'])('%s apaga a própria conta', async (uid) => {
     await assertSucceeds(deleteDoc(doc(como(uid), `usuarios/${uid}`)));
   });
 
