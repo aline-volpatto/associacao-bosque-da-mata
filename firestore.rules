@@ -8,6 +8,9 @@ rules_version = '2';
 //   desenvolvedores só por script administrativo (o Admin SDK ignora as regras).
 // - Apagar a conta do Authentication, os arquivos do Storage e gravar a auditoria junto
 //   com cada decisão não é garantido por regras: fica para a camada de serviço/função.
+// - Recusa vale (AB-114, decisão de 18/12/2026: "se foi recusado, não há conta"): o recusado
+//   não apaga o próprio documento, e assim não volta como pendente com o mesmo uid. Só
+//   administrador ou desenvolvedor remove a recusa. Pendente e aprovado apagam a própria conta.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -102,10 +105,11 @@ service cloud.firestore {
           && request.resource.data.papel in ['morador', 'administrador', 'desenvolvedor'])
       );
 
-      // Excluir: a própria conta (menos desenvolvedor), morador por administrador,
+      // Excluir: a própria conta (menos desenvolvedor e menos recusado), morador por administrador,
       // morador e administrador por desenvolvedor. Documento de desenvolvedor nunca cai por regra.
       allow delete: if logado() && (
-        (request.auth.uid == uid && resource.data.papel != 'desenvolvedor')
+        (request.auth.uid == uid && resource.data.papel != 'desenvolvedor'
+          && resource.data.status != 'recusado')
         || (ehAdmin() && request.auth.uid != uid && resource.data.papel == 'morador')
         || (ehDev() && request.auth.uid != uid && resource.data.papel in ['morador', 'administrador'])
       );
