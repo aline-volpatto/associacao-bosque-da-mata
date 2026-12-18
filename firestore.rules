@@ -134,6 +134,8 @@ service cloud.firestore {
 
     // Eventos: 'aberto' é público; 'moradores' só para aprovados; escrita só administrador/desenvolvedor.
     // Atenção: consultas precisam filtrar por visibilidade (regras não filtram resultados).
+    // A lista hasOnly abaixo é um contrato MANUAL com src/data/eventos.js (campos do modelo,
+    // sem slug, mais visibilidade); src/data/eventos-regra.test.js quebra se divergirem.
     match /eventos/{id} {
       allow read: if resource.data.visibilidade == 'aberto'
         || (resource.data.visibilidade == 'moradores' && moradorAprovado())
