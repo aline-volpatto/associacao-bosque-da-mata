@@ -7,7 +7,8 @@ rules_version = '2';
 // documento usuarios/{uid} do Firestore (campos `papel` e `status`).
 //
 // Caminhos:
-//   comprovantes/{uid}/comprovante          envia: o próprio uid (cadastro)
+//   comprovantes/{uid}/comprovante          envia: o próprio uid, com cadastro pendente que
+//                                           declara o comprovante (AB-125: o documento vem antes)
 //                                           lê e apaga: administrador/desenvolvedor aprovado
 //   pets/{donoUid}/{petId}/{1|2|3}          lê: morador (ou superior) aprovado
 //                                           envia e apaga: o dono (uid no caminho, aprovado)
@@ -47,14 +48,16 @@ service firebase.storage {
         && request.resource.size <= 2 * 1024 * 1024;
     }
 
-    // Comprovante de residência: só o próprio uid envia, e só enquanto o cadastro está
-    // pendente (ou ainda sem documento em usuarios/, no momento do cadastro); depois da
-    // decisão (aprovado ou recusado) não se reenvia. Só admin lê e apaga.
+    // Comprovante de residência (AB-125): "documento primeiro, arquivo depois". Só o próprio uid
+    // envia, e só se já existe o cadastro pendente com `comprovante == true`; não há mais a exceção
+    // "sem documento" (ela deixava arquivo com dado pessoal sem cadastro por trás). Depois da
+    // decisão (aprovado) não se reenvia; recusar apaga o documento e o arquivo. Só admin lê e apaga.
     match /comprovantes/{uid}/comprovante {
       allow create, update: if request.auth != null
         && request.auth.uid == uid
-        && (!firestore.exists(/databases/(default)/documents/usuarios/$(uid))
-            || firestore.get(/databases/(default)/documents/usuarios/$(uid)).data.status == 'pendente')
+        && firestore.exists(/databases/(default)/documents/usuarios/$(uid))
+        && firestore.get(/databases/(default)/documents/usuarios/$(uid)).data.status == 'pendente'
+        && firestore.get(/databases/(default)/documents/usuarios/$(uid)).data.get('comprovante', false) == true
         && imagemValida();
       allow read, delete: if ehAdmin();
     }
