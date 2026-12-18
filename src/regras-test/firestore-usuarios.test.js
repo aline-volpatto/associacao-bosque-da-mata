@@ -249,8 +249,8 @@ describe('usuarios: mudar papel', () => {
     await assertSucceeds(updateDoc(doc(como('dev'), 'usuarios/alvoMorador'), { papel: 'administrador' }));
   });
 
-  it('desenvolvedor promove administrador a desenvolvedor e rebaixa administrador a morador', async () => {
-    await assertSucceeds(updateDoc(doc(como('dev'), 'usuarios/alvoAdmin'), { papel: 'desenvolvedor' }));
+  it('desenvolvedor rebaixa administrador a morador', async () => {
+    await assertSucceeds(updateDoc(doc(como('dev'), 'usuarios/alvoAdmin'), { papel: 'morador' }));
     await assertSucceeds(updateDoc(doc(como('dev'), 'usuarios/alvoMorador'), { papel: 'morador' }));
   });
 

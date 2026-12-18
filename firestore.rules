@@ -4,8 +4,10 @@ rules_version = '2';
 // Papel e status vêm de usuarios/{uid}, lido pelas regras em toda operação (get/exists).
 // Limitações (regras não contam documentos nem apagam dados em outros serviços):
 // - "sempre existe um desenvolvedor": nenhum cliente rebaixa, recusa ou apaga um documento
-//   de papel desenvolvedor (nem o próprio). O primeiro desenvolvedor e qualquer mudança em
-//   desenvolvedores só por script administrativo (o Admin SDK ignora as regras).
+//   de papel desenvolvedor (nem o próprio). Desenvolvedores só são criados pela responsável,
+//   por script administrativo (o Admin SDK ignora as regras): nenhuma operação do cliente
+//   cria ou promove um desenvolvedor, nem um desenvolvedor a outro. A mudança de papel pelo
+//   painel vale só entre morador e administrador (docs/firebase/CRIAR-DESENVOLVEDOR.md).
 // - Apagar a conta do Authentication, os arquivos do Storage e gravar a auditoria junto
 //   com cada decisão não é garantido por regras: fica para a camada de serviço/função.
 service cloud.firestore {
@@ -94,12 +96,13 @@ service cloud.firestore {
           && resource.data.papel in ['morador', 'administrador']
           && mudou(['status'])
           && request.resource.data.status in ['aprovado', 'recusado'])
-        // 4) Só desenvolvedor muda papel; nunca o próprio nem o de outro desenvolvedor.
+        // 4) Só desenvolvedor muda papel, e só entre morador e administrador; nunca o próprio,
+        //    nunca o de outro desenvolvedor e nunca para desenvolvedor (isso é só por script).
         || (ehDev()
           && request.auth.uid != uid
           && resource.data.papel in ['morador', 'administrador']
           && mudou(['papel'])
-          && request.resource.data.papel in ['morador', 'administrador', 'desenvolvedor'])
+          && request.resource.data.papel in ['morador', 'administrador'])
       );
 
       // Excluir: a própria conta (menos desenvolvedor), morador por administrador,
