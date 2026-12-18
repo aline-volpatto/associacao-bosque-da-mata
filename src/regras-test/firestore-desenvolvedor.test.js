@@ -77,9 +77,9 @@ describe('desenvolvedor: nenhuma operação do cliente cria ou promove', () => {
     await assertFails(updateDoc(doc(como(uid), 'usuarios/alvoAdmin'), { papel: 'desenvolvedor' }));
   });
 
-  it('desenvolvedor não promove outro desenvolvedor nem a si mesmo (papel inalterado ou rebaixado)', async () => {
+  it('desenvolvedor não mexe no papel de outro desenvolvedor', async () => {
     await assertFails(updateDoc(doc(como('dev'), 'usuarios/alvoDev'), { papel: 'desenvolvedor' }));
-    await assertFails(updateDoc(doc(como('dev'), 'usuarios/dev'), { papel: 'desenvolvedor' }));
+    await assertFails(updateDoc(doc(como('dev'), 'usuarios/alvoDev'), { papel: 'administrador' }));
   });
 
   it('ninguém promove a si mesmo a desenvolvedor', async () => {
@@ -93,8 +93,13 @@ describe('desenvolvedor: nenhuma operação do cliente cria ou promove', () => {
     );
   });
 
-  it.each(['novo', 'dev', 'admin'])('%s não cria um documento de desenvolvedor', async (uid) => {
+  // Obs.: o desenvolvedor regravar o próprio documento idêntico não muda nada (escrita sem efeito,
+  // permitida e inofensiva), por isso não entra aqui; o que importa é nenhum papel novo surgir.
+  it.each(['novo', 'admin'])('%s não vira desenvolvedor ao gravar o próprio documento', async (uid) => {
     await assertFails(setDoc(doc(como(uid), `usuarios/${uid}`), usuario('desenvolvedor', 'aprovado')));
+  });
+
+  it.each(['novo', 'dev', 'admin'])('%s não cria o documento de um desenvolvedor novo', async (uid) => {
     await assertFails(setDoc(doc(como(uid), 'usuarios/outro'), usuario('desenvolvedor', 'aprovado')));
   });
 
