@@ -94,25 +94,60 @@ describe('comprovante: só com cadastro pendente que o declara', () => {
   });
 });
 
-describe('recusa: apaga o arquivo e depois o documento', () => {
-  it('o administrador apaga o arquivo e, em seguida, o documento do pendente (a ordem do fluxo)', async () => {
+describe('recusa: documento, arquivo, auditoria (nessa ordem)', () => {
+  it('com o documento já apagado, o morador não reenvia o arquivo (sem órfão entre as duas operações)', async () => {
     await semear('pendente');
-    await assertSucceeds(lerComoAdmin('pendente'));
-    await assertSucceeds(deleteObject(ref(ambiente.authenticatedContext('admin').storage(), caminho('pendente'))));
-    exigir(!(await arquivoExiste('pendente')), 'o arquivo deveria ter sido apagado');
     await ambiente.withSecurityRulesDisabled((ctx) => deleteDoc(doc(ctx.firestore(), 'usuarios', 'pendente')));
+    await assertFails(
+      uploadBytes(ref(ambiente.authenticatedContext('pendente').storage(), caminho('pendente')), new Uint8Array(20), JPEG),
+    );
   });
 
-  it('o próprio pendente não apaga o arquivo (quem recusa é o administrador)', async () => {
+  it('o administrador apaga o arquivo depois que o documento já foi apagado', async () => {
     await semear('pendente');
-    await assertFails(deleteObject(ref(ambiente.authenticatedContext('pendente').storage(), caminho('pendente'))));
+    await ambiente.withSecurityRulesDisabled((ctx) => deleteDoc(doc(ctx.firestore(), 'usuarios', 'pendente')));
+    await assertSucceeds(deleteObject(ref(ambiente.authenticatedContext('admin').storage(), caminho('pendente'))));
+    exigir(!(await arquivoExiste('pendente')), 'o arquivo deveria ter sido apagado');
+  });
+});
+
+describe('o dono apaga o próprio comprovante só enquanto pendente (exclusão da própria conta)', () => {
+  const apagarComo = (uid, alvo) =>
+    deleteObject(ref(ambiente.authenticatedContext(uid).storage(), caminho(alvo)));
+
+  it('o pendente apaga o próprio arquivo, e ele some de fato', async () => {
+    await semear('pendente');
+    await assertSucceeds(apagarComo('pendente', 'pendente'));
+    exigir(!(await arquivoExiste('pendente')), 'o arquivo deveria ter sido apagado');
+  });
+
+  it('o dono apaga o arquivo e depois o próprio documento (a ordem da exclusão da conta)', async () => {
+    await semear('pendente');
+    await assertSucceeds(apagarComo('pendente', 'pendente'));
+    await assertSucceeds(deleteDoc(doc(ambiente.authenticatedContext('pendente').firestore(), 'usuarios/pendente')));
+  });
+
+  it('aprovado não apaga o próprio arquivo', async () => {
+    await semear('aprovado');
+    await assertFails(apagarComo('aprovado', 'aprovado'));
+    exigir(await arquivoExiste('aprovado'), 'o arquivo deveria continuar lá');
+  });
+
+  it('outro pendente não apaga o arquivo de alguém', async () => {
+    await semear('pendente');
+    await assertFails(apagarComo('semDeclarar', 'pendente'));
     exigir(await arquivoExiste('pendente'), 'o arquivo deveria continuar lá');
   });
 
-  it('o administrador ainda apaga o arquivo depois que o documento já foi apagado', async () => {
+  it('quem não tem documento não apaga nem o arquivo no próprio caminho', async () => {
+    await semear('novato');
+    await assertFails(apagarComo('novato', 'novato'));
+    exigir(await arquivoExiste('novato'), 'o arquivo deveria continuar lá');
+  });
+
+  it('o dono não lê o próprio comprovante (só apaga)', async () => {
     await semear('pendente');
-    await ambiente.withSecurityRulesDisabled((ctx) => deleteDoc(doc(ctx.firestore(), 'usuarios', 'pendente')));
-    await assertSucceeds(deleteObject(ref(ambiente.authenticatedContext('admin').storage(), caminho('pendente'))));
-    exigir(!(await arquivoExiste('pendente')), 'o arquivo deveria ter sido apagado');
+    await assertFails(getBytes(ref(ambiente.authenticatedContext('pendente').storage(), caminho('pendente'))));
+    exigir(await arquivoExiste('pendente'), 'o arquivo deveria continuar lá');
   });
 });

@@ -116,7 +116,8 @@ describe('comprovante de residência', () => {
 
   it('só administrador e desenvolvedor aprovados apagam', async () => {
     await semear(caminho);
-    for (const uid of [null, 'novato', 'pendente', 'recusado', 'adminPendente', 'morador']) {
+    // O dono pendente (aqui 'pendente') apaga o próprio arquivo desde a AB-125: ver storage-comprovante-obrigatorio.
+    for (const uid of [null, 'novato', 'recusado', 'adminPendente', 'morador']) {
       await assertFails(apagar(uid, caminho));
     }
     await assertSucceeds(apagar('admin', caminho));

@@ -12,7 +12,8 @@ rules_version = '2';
 //   com cada decisão não é garantido por regras: fica para a camada de serviço/função.
 // - Recusar é EXCLUIR (AB-125, decisão de 18/12/2026: "na hora que é recusado os dados são
 //   excluídos"): o cliente não grava status 'recusado'; o administrador apaga o documento e o
-//   comprovante (Storage) e registra a auditoria 'recusou' SEM o uid do recusado. As regras não
+//   comprovante (Storage) e registra a auditoria 'recusou' SEM o uid do recusado. Ordem: documento,
+//   arquivo, auditoria (sem documento o upload é negado, então o morador não deixa arquivo órfão). As regras não
 //   amarram essas três operações entre si nem apagam a conta do Authentication: isso é da camada
 //   de serviço (Admin SDK ou função). Substitui a regra da AB-114 (recusado não se apaga).
 // - Comprovante obrigatório (AB-125): o documento nasce com `comprovante == true` e a aprovação
