@@ -9,8 +9,9 @@ rules_version = '2';
 // Caminhos:
 //   comprovantes/{uid}/comprovante          envia: o próprio uid (cadastro)
 //                                           lê e apaga: administrador/desenvolvedor aprovado
-//   pets/{petId}/{1|2|3}                    envia e lê: morador (ou superior) aprovado
-//                                           apaga: administrador/desenvolvedor aprovado
+//   pets/{donoUid}/{petId}/{1|2|3}          lê: morador (ou superior) aprovado
+//                                           envia e apaga: o dono (uid no caminho, aprovado)
+//                                           ou administrador/desenvolvedor aprovado (AB-115)
 //   eventos/{eventoId}/fotos/{1..30}        envia e apaga: administrador/desenvolvedor aprovado
 //   eventos/{eventoId}/miniaturas/{1..30}   lê: morador (ou superior) aprovado
 service firebase.storage {
@@ -34,6 +35,11 @@ service firebase.storage {
       return aprovado() && usuario().papel in ['administrador', 'desenvolvedor'];
     }
 
+    // Dono do pet: o uid do caminho é o do usuário e ele é morador aprovado.
+    function ehDono(donoUid) {
+      return ehMorador() && request.auth.uid == donoUid;
+    }
+
     function imagemValida() {
       return request.resource.contentType != null
         && request.resource.contentType.matches('image/.*')
@@ -49,13 +55,14 @@ service firebase.storage {
       allow read, delete: if ehAdmin();
     }
 
-    // Pet: até 3 fotos por pet (1, 2 e 3).
-    match /pets/{petId}/{numero} {
+    // Pet: até 3 fotos por pet (1, 2 e 3), presas ao dono pelo uid no caminho
+    // (sem leitura extra no Firestore). Só o dono ou um administrador grava e apaga.
+    match /pets/{donoUid}/{petId}/{numero} {
       allow create, update: if numero in ['1', '2', '3']
-        && ehMorador()
+        && (ehDono(donoUid) || ehAdmin())
         && imagemValida();
       allow read: if numero in ['1', '2', '3'] && ehMorador();
-      allow delete: if numero in ['1', '2', '3'] && ehAdmin();
+      allow delete: if numero in ['1', '2', '3'] && (ehDono(donoUid) || ehAdmin());
     }
 
     // Evento: até 30 fotos e 30 miniaturas, índices 1 a 30.

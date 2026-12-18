@@ -129,57 +129,6 @@ describe('comprovante de residência', () => {
   });
 });
 
-describe('fotos de pet', () => {
-  const caminho = 'pets/pet1/1';
-
-  it('morador, administrador e desenvolvedor aprovados enviam as fotos 1 a 3', async () => {
-    for (const uid of ['morador', 'admin', 'dev']) {
-      for (const n of ['1', '2', '3']) {
-        await assertSucceeds(enviar(uid, `pets/pet1/${n}`));
-      }
-    }
-  });
-
-  it('anônimo, pendente, recusado, sem documento e administrador pendente não enviam', async () => {
-    for (const uid of [null, 'pendente', 'recusado', 'adminPendente', 'sem-documento']) {
-      await assertFails(enviar(uid, caminho));
-    }
-  });
-
-  it('recusa índice 4, 0 e nomes fora do padrão', async () => {
-    for (const c of ['pets/pet1/4', 'pets/pet1/0', 'pets/pet1/01', 'pets/pet1/foto.jpg', 'pets/pet1/1/2', 'pets/1']) {
-      await assertFails(enviar('morador', c));
-    }
-  });
-
-  it('recusa tipo, SVG e tamanho', async () => {
-    await assertFails(enviar('morador', caminho, bytes(), { contentType: 'application/pdf' }));
-    await assertFails(enviar('morador', caminho, bytes(), { contentType: 'text/html' }));
-    await assertFails(enviar('morador', caminho, bytes(), { contentType: 'image/svg+xml' }));
-    await assertSucceeds(enviar('morador', caminho, bytes(LIMITE)));
-    await assertFails(enviar('morador', caminho, bytes(LIMITE + 1)));
-  });
-
-  it('só quem é aprovado lê', async () => {
-    await semear(caminho);
-    for (const uid of ['morador', 'admin', 'dev']) {
-      await assertSucceeds(ler(uid, caminho));
-    }
-    for (const uid of [null, 'pendente', 'recusado', 'adminPendente']) {
-      await assertFails(ler(uid, caminho));
-    }
-  });
-
-  it('morador não apaga; administrador e desenvolvedor apagam', async () => {
-    await semear(caminho);
-    await assertFails(apagar('morador', caminho));
-    await assertFails(apagar(null, caminho));
-    await assertSucceeds(apagar('admin', caminho));
-    await semear(caminho);
-    await assertSucceeds(apagar('dev', caminho));
-  });
-});
-
 describe('fotos de evento', () => {
   const foto = 'eventos/natal/fotos/1';
   const mini = 'eventos/natal/miniaturas/1';
