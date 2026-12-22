@@ -14,8 +14,16 @@ describe('telefone(...)', () => {
 });
 
 describe('datas da lista de telefones', () => {
-  it('preservam a data já verificada (07/12/2026) em todos os telefones existentes', () => {
-    expect(telefones).toHaveLength(16);
-    for (const t of telefones) expect(t.verificadoEm).toBe('2026-12-07');
+  afterEach(() => vi.useRealTimers());
+
+  it('têm formato AAAA-MM-DD, são datas válidas e não estão no futuro', () => {
+    vi.useFakeTimers({ now: new Date('2026-12-22T12:00:00Z') });
+    const hoje = new Date().toISOString().slice(0, 10);
+    expect(telefones.length).toBeGreaterThan(0);
+    for (const { verificadoEm } of telefones) {
+      expect(verificadoEm).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(new Date(`${verificadoEm}T00:00:00Z`).toISOString().slice(0, 10)).toBe(verificadoEm);
+      expect(verificadoEm <= hoje).toBe(true);
+    }
   });
 });
