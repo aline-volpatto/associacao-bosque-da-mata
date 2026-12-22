@@ -1,11 +1,10 @@
-import { act } from 'react';
-import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { setClock } from '../../lib/date.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';
+import { hydratePrerendered } from '../../test/hydrate.jsx';
 import Calendario, { path } from './Calendario.page.jsx';
 
 function LocationProbe() {
@@ -157,23 +156,11 @@ describe('Página Calendário', () => {
     async function hydrate(today) {
       setClock(() => new Date(today));
       const html = renderToString(page());
-      const container = document.createElement('div');
-      container.innerHTML = html;
-      document.body.append(container);
-
-      const recoverableErrors = [];
-      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-      let root;
-      await act(async () => {
-        root = hydrateRoot(container, page(), {
-          onRecoverableError: (error) => recoverableErrors.push(error),
-        });
-      });
-      const cleanup = () => {
-        act(() => root.unmount());
-        container.remove();
-        consoleError.mockRestore();
-      };
+      const { container, recoverableErrors, consoleError, cleanup } = await hydratePrerendered(
+        html,
+        page(),
+        { silenceConsole: true },
+      );
       return { html, container, recoverableErrors, consoleError, cleanup };
     }
 

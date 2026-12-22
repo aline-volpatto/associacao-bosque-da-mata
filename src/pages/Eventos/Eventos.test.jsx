@@ -26,7 +26,12 @@ function renderPage(url = path) {
 
 const natal = () => screen.getByRole('article', { name: 'Natal do Bosque' });
 const findNatal = () => screen.findByRole('article', { name: 'Natal do Bosque' });
-const afterTimers = () => new Promise((resolve) => setTimeout(resolve, 10));
+// Relógio falso só para o setTimeout: o adiamento do foco (useEventoAnchor) é avançado à mão,
+// sem esperar tempo real. Quem usa este helper chama `vi.useFakeTimers` antes de renderizar.
+const afterTimers = () =>
+  act(async () => {
+    await vi.advanceTimersByTimeAsync(10);
+  });
 
 describe('Página Eventos', () => {
   afterEach(() => vi.clearAllMocks());
@@ -157,11 +162,14 @@ describe('Evento realizado (AB-062)', () => {
 
 describe('Eventos: âncora por evento', () => {
   afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
     vi.clearAllMocks();
     delete Element.prototype.scrollIntoView;
   });
 
   it('foca a âncora só quando os dados chegam', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     let entregar;
     const lista = await services.getEventos();
     vi.mocked(services.getEventos).mockReturnValueOnce(new Promise((resolve) => (entregar = resolve)));
@@ -170,12 +178,14 @@ describe('Eventos: âncora por evento', () => {
     await afterTimers();
     expect(document.body).toHaveFocus();
     await act(async () => entregar(lista));
-    await waitFor(() => expect(natal()).toHaveFocus());
+    await afterTimers();
+    expect(natal()).toHaveFocus();
   });
 
   it('leva a tela e o foco ao evento de /eventos#<slug>', async () => {
-    const scrollIntoView = vi.fn();
-    Element.prototype.scrollIntoView = scrollIntoView;
+    // O jsdom não implementa scrollIntoView: cria o método e o espia; o afterEach restaura e remove.
+    Element.prototype.scrollIntoView = () => {};
+    const scrollIntoView = vi.spyOn(Element.prototype, 'scrollIntoView');
     renderPage(`${path}#${NATAL}`);
 
     await waitFor(() => expect(natal()).toHaveFocus());
@@ -185,8 +195,10 @@ describe('Eventos: âncora por evento', () => {
   it.each(['', '#nao-existe', '#conteudo', '#%E0%A4%A', `#${NATAL}-titulo`])(
     'não move o foco com o hash "%s"',
     async (hash) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
       renderPage(`${path}${hash}`);
-      await findNatal();
+      await afterTimers();
+      expect(natal()).toBeInTheDocument();
 
       await afterTimers();
       expect(document.body).toHaveFocus();
@@ -207,7 +219,9 @@ describe('Eventos: âncora por evento', () => {
     await user.click(screen.getByRole('link', { name: 'ir ao evento' }));
 
     await waitFor(() => expect(natal()).toHaveFocus());
-    await afterTimers();
+    // Este teste usa a navegação real (userEvent + página carregada sob demanda), que trava com
+    // relógio falso; por isso a espera aqui continua em tempo real, de 10 ms.
+    await new Promise((resolve) => setTimeout(resolve, 10));
     expect(natal()).toHaveFocus();
   });
 
