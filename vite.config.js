@@ -15,6 +15,9 @@ export default defineConfig({
       reporter: ['text', 'html'],
       include: ['src/**/*.{js,jsx}'],
       exclude: ['src/main.jsx', 'src/test/**'],
+      // Piso, não meta: medido em 22/12/2026 (97,4% instruções, 95,75% ramos, 97,4% funções,
+      // 97,59% linhas); fica ~2 a 3 pontos abaixo para só barrar quedas reais. Suba junto com a cobertura.
+      thresholds: { statements: 95, branches: 92, functions: 95, lines: 95 },
     },
   },
 });
