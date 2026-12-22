@@ -1,0 +1,109 @@
+name: Gitleaks
+
+# Procura segredos no histórico do PR. Usa o binário oficial (MIT, gratuito) em
+# versão fixa, baixado do GitHub Releases e conferido por SHA-256 ANTES de ser
+# executado. Não usa a action gitleaks-action (que pede licença em organizações),
+# não usa segredos e não instala nada via npm.
+# Fonte: https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1
+# Checksum: gitleaks_8.30.1_checksums.txt da mesma release.
+
+on:
+  pull_request:
+  push:
+    branches: [main, staging]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitleaks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+
+jobs:
+  gitleaks:
+    name: Segredos no histórico (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Baixar gitleaks e conferir o SHA-256
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/gitleaks"
+          mkdir -p "$dir"
+          arquivo="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
+            --output "$dir/$arquivo" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${arquivo}"
+          # Falha (e para o job) se o hash não for exatamente o fixado acima.
+          echo "${GITLEAKS_SHA256}  $dir/$arquivo" | sha256sum --check --strict -
+          tar -xzf "$dir/$arquivo" -C "$dir" gitleaks
+          echo "$dir" >> "$GITHUB_PATH"
+
+      - name: Autoteste com segredo falso descartável
+        run: |
+          set -euo pipefail
+          gitleaks version
+          teste="$RUNNER_TEMP/autoteste"
+          mkdir -p "$teste"
+          cd "$teste"
+          git init --quiet
+          git config user.email "autoteste@example.invalid"
+          git config user.name "autoteste"
+          # Regra de teste própria: o valor falso é gerado agora, na memória do
+          # runner, só existe neste repositório temporário e não imita nenhum
+          # formato de chave real.
+          cat > config.toml <<'TOML'
+          title = "autoteste"
+          [[rules]]
+          id = "segredo-falso-de-teste"
+          description = "Valor falso gerado pelo autoteste"
+          regex = '''FALSO-AUTOTESTE-[A-Za-z0-9]{24}'''
+          TOML
+          echo "limpo" > limpo.txt
+          git add limpo.txt config.toml
+          git commit --quiet -m "arquivo limpo"
+          # 1) Sem segredo: precisa passar (exit 0).
+          gitleaks git --no-banner --redact --config config.toml --exit-code 1 .
+          # 2) Com segredo falso: precisa FALHAR (exit 1), senão a verificação não prova nada.
+          falso="FALSO-AUTOTESTE-$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 24)"
+          echo "valor = \"$falso\"" > falso.txt
+          git add falso.txt
+          git commit --quiet -m "segredo falso"
+          set +e
+          gitleaks git --no-banner --redact --config config.toml --exit-code 1 . > saida.txt 2>&1
+          codigo=$?
+          set -e
+          if [ "$codigo" -ne 1 ]; then
+            echo "Autoteste falhou: o gitleaks devia sair com 1 e saiu com $codigo."
+            exit 1
+          fi
+          echo "Autoteste ok: o segredo falso foi detectado e o gitleaks falhou como esperado."
+
+      - name: Procurar segredos nos commits do PR
+        env:
+          EVENTO: ${{ github.event_name }}
+          BASE_PR: ${{ github.event.pull_request.base.sha }}
+          HEAD_PR: ${{ github.event.pull_request.head.sha }}
+          ANTES_PUSH: ${{ github.event.before }}
+          DEPOIS_PUSH: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENTO" = "pull_request" ]; then
+            faixa="${BASE_PR}..${HEAD_PR}"
+          elif [ "$ANTES_PUSH" != "0000000000000000000000000000000000000000" ]; then
+            faixa="${ANTES_PUSH}..${DEPOIS_PUSH}"
+          else
+            faixa="$DEPOIS_PUSH"
+          fi
+          echo "Faixa verificada: $faixa"
+          # --redact: o valor do segredo não aparece no log.
+          gitleaks git --no-banner --redact --exit-code 1 --log-opts="$faixa" .
