@@ -152,6 +152,16 @@ describe('fotos de pet presas ao dono', () => {
     await assertSucceeds(apagar('dev', caminho));
   });
 
+  it('o caminho antigo pets/{petId}/{n} não lê nem apaga, nem para quem tem acesso', async () => {
+    for (const c of ['pets/pet1/1', 'pets/pet1/2']) {
+      await semear(c);
+      for (const uid of ['dono', 'outro', 'admin', 'dev', ...SEM_ACESSO]) {
+        await assertFails(ler(uid, c));
+        await assertFails(apagar(uid, c));
+      }
+    }
+  });
+
   it('não apaga fora dos índices 1 a 3', async () => {
     await semear('pets/dono/pet1/4');
     await assertFails(apagar('dono', 'pets/dono/pet1/4'));
