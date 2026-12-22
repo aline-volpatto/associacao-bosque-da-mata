@@ -1,34 +1,39 @@
 import { compareAlphabetically, normalizeText, slugify } from './text.js';
 import { normalizePhone } from './phone.js';
-import { isValidId } from './id.js';
+import { palavrasChaveListaSchema, profissionalBrutoSchema } from '../../schemas/profissional.js';
 
-const LIMITS = { name: 80, category: 40, description: 80, categories: 5, phones: 3, keyword: 40, keywords: 20 };
-
-function isText(value, maxLength) {
-  return typeof value === 'string' && value.trim().length > 0 && value.trim().length <= maxLength;
-}
-
-function isListOf(list, max, check) {
-  return Array.isArray(list) && list.length > 0 && list.length <= max && list.every(check);
-}
-
-/** Valida um cadastro vindo do JSON. Cadastros inválidos são descartados, não quebram a página. */
+/**
+ * Valida um cadastro vindo do JSON. Cadastros inválidos são descartados, não quebram a página
+ * (decisão AB-120: em produção o site segue no ar; quem acusa o erro é o teste do dado estático,
+ * que usa `explainProfessionals`). A regra mora em schemas/entidades.js.
+ */
 export function isValidProfessional(item) {
-  return (
-    item !== null &&
-    typeof item === 'object' &&
-    isValidId(typeof item.id === 'number' ? String(item.id) : item.id) &&
-    isText(item.nome, LIMITS.name) &&
-    isListOf(item.categorias, LIMITS.categories, (c) => isText(c, LIMITS.category)) &&
-    isListOf(item.telefones, LIMITS.phones, (t) => normalizePhone(t) !== '') &&
-    (item.descricao === undefined || isText(item.descricao, LIMITS.description)) &&
-    (item.whatsapp === undefined || typeof item.whatsapp === 'boolean') &&
-    (item.palavrasChave === undefined || isKeywordList(item.palavrasChave))
-  );
+  return profissionalBrutoSchema.safeParse(item).success;
+}
+
+/**
+ * Para testes e ferramentas: separa os cadastros e diz, sem citar nomes, por que cada um seria
+ * descartado (índice na lista, id e problemas) e quais ids se repetem.
+ */
+export function explainProfessionals(rawList) {
+  const list = Array.isArray(rawList) ? rawList : [];
+  const problems = [];
+  const seen = new Set();
+  list.forEach((item, index) => {
+    const result = profissionalBrutoSchema.safeParse(item);
+    const id = item?.id;
+    if (!result.success) {
+      problems.push({ index, id, problems: result.error.issues.map((i) => `${i.path.join('.') || '(cadastro)'}: ${i.message}`) });
+    } else {
+      if (seen.has(String(id))) problems.push({ index, id, problems: ['id repetido'] });
+      seen.add(String(id));
+    }
+  });
+  return problems;
 }
 
 function isKeywordList(list) {
-  return isListOf(list, LIMITS.keywords, (k) => isText(k, LIMITS.keyword));
+  return palavrasChaveListaSchema.safeParse(list).success;
 }
 
 /**
@@ -95,7 +100,10 @@ export function getCategories(professionals) {
 /** Endereço da página do profissional (rota /servicos-do-bosque/profissional/:id). */
 export const professionalPath = (id) => `/servicos-do-bosque/profissional/${id}`;
 
-export const findById = (professionals, id) => professionals.find((p) => p.id === String(id)) ?? null;
+// Contrato dos serviços (AB-120): não encontrado é sempre null. Só texto ou número pode ser id:
+// `undefined`, `null` ou objeto não podem virar o id "undefined", "null" ou "[object Object]".
+export const findById = (professionals, id) =>
+  typeof id === 'string' || typeof id === 'number' ? (professionals.find((p) => p.id === String(id)) ?? null) : null;
 
 export const findByCategory = (professionals, slug) =>
   professionals.filter((p) => p.categorias.some((c) => c.slug === slug));
