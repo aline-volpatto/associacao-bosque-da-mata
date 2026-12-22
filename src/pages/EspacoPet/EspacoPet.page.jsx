@@ -19,7 +19,7 @@ const especieLabel = (value) => ESPECIES_PET.find((option) => option.value === v
 
 export default function EspacoPet({ title, documentTitle }) {
   usePageTitle(documentTitle);
-  // null enquanto carrega: a lista vem do serviço (na Entrega 2, da API).
+  // null enquanto carrega: a lista vem do serviço (na Entrega 2, do Firebase).
   const [pets, setPets] = useState(null);
   const [failed, setFailed] = useState(false);
 

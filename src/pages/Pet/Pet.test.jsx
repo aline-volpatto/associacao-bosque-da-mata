@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getPets as getPetsForPrerender } from '../../entry-server.jsx';
+import { getPetsComTitulo } from '../../entry-server.jsx';
 import { documentTitleFor, notFoundRoute, routes } from '../../routes.js';
 import { getPet, getPets } from '../../services/index.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';
@@ -118,7 +118,7 @@ describe('Página do pet', () => {
   });
 
   it('entrega à pré-renderização um <title> próprio para cada pet', async () => {
-    const pages = await getPetsForPrerender();
+    const pages = await getPetsComTitulo();
 
     expect(pages.map(({ slug }) => slug)).toEqual((await getPets()).map(({ slug }) => slug));
     expect(pages.map(({ documentTitle }) => documentTitle)).toEqual(PETS.map(([, name]) => documentTitleFor(name)));

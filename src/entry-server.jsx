@@ -4,7 +4,7 @@ import { StaticRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { petName } from './pages/Pet/petName.js';
 import { documentTitleFor } from './routes.js';
-import { getPets as listPets } from './services/index.js';
+import { getPets } from './services/index.js';
 
 // O scripts/prerender.mjs lê as rotas, os pets, as categorias de serviços e os
 // profissionais por este bundle,
@@ -13,8 +13,8 @@ export { documentTitleFor, notFoundRoute, routes } from './routes.js';
 export { getCategoriasDeServicos, getProfissionais } from './services/index.js';
 
 // Cada pet leva o próprio <title> para a página pré-renderizada dele.
-export async function getPets() {
-  const pets = await listPets();
+export async function getPetsComTitulo() {
+  const pets = await getPets();
   return pets.map((pet) => ({ ...pet, documentTitle: documentTitleFor(petName(pet)) }));
 }
 

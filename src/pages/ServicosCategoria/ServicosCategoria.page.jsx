@@ -14,7 +14,7 @@ const NOT_FOUND_TITLE = 'Categoria não encontrada';
 
 export default function ServicosCategoria({ title, documentTitle }) {
   const { categoria: slug } = useParams();
-  // null enquanto carrega; na Entrega 2 o serviço passa a chamar a API.
+  // null enquanto carrega; na Entrega 2 o serviço passa a ler do Firebase.
   const [data, setData] = useState(null);
   const [failed, setFailed] = useState(false);
 
