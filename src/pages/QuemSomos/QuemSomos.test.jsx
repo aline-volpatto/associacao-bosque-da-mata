@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
 import { quemSomos } from '../../content/quem-somos.js';
 import { routes } from '../../routes.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';

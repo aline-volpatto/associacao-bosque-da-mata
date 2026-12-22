@@ -1,6 +1,5 @@
 // Protege o arquivo de dados: se um cadastro estiver errado, o CI falha.
 // Os títulos não citam nomes, porque a saída do CI é pública.
-import { describe, expect, it } from 'vitest';
 import raw from './profissionais.json';
 import keywords from './palavras-chave.json';
 import { isValidProfessional, prepareCategoryKeywords } from '../../lib/servicos/professionals.js';

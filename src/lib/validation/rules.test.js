@@ -10,7 +10,7 @@ import {
   phoneField,
   requiredText,
 } from './rules.js';
-import { maskCpf, syntheticCpf, withWrongCheckDigit } from './test-cpf.js';
+import { maskCpf, syntheticCpf, withWrongCheckDigit } from '../../test/cpf.js';
 
 const messageOf = (schema, value) => schema.safeParse(value).error?.issues[0].message;
 

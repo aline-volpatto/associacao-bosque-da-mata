@@ -1,6 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { telefones } from '../../data/telefones.js';
 import { routes } from '../../routes.js';
 import { getTelefones } from '../../services/index.js';

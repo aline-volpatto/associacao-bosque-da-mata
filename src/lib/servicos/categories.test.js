@@ -1,4 +1,3 @@
-import { expect, it } from 'vitest';
 import { groupByInitial } from './categories.js';
 
 it('agrupa por letra inicial ignorando acentos', () => {
