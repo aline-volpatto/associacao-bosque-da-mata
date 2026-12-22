@@ -13,8 +13,8 @@ export default function QuemSomos({ title, documentTitle }) {
       <h1 tabIndex={-1}>{title}</h1>
       <ProvisionalTextMark />
       <p className="quem-somos__lead">{quemSomos.lead}</p>
-      {quemSomos.paragraphs.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
+      {quemSomos.paragrafos.map((paragrafo) => (
+        <p key={paragrafo}>{paragrafo}</p>
       ))}
     </article>
   );

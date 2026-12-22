@@ -16,7 +16,7 @@ export default function Calendario({ title, documentTitle }) {
   usePageTitle(documentTitle);
   const [searchParams, setSearchParams] = useSearchParams();
   const today = useToday();
-  const { dias, carregando, falhou } = useDatas();
+  const { dias, carregando, failed } = useDatas();
   const year = parseYearParam(searchParams.get(YEAR_PARAM)) ?? initialYear(today);
 
   const previousRef = useRef(null);
@@ -65,7 +65,7 @@ export default function Calendario({ title, documentTitle }) {
 
       <Legend />
       {carregando && <p role="status">Carregando feriados e eventos…</p>}
-      {falhou && (
+      {failed && (
         <p role="alert">
           Não foi possível carregar os feriados e eventos. Tente novamente mais tarde.
         </p>

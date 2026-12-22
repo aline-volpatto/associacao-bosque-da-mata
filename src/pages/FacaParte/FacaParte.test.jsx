@@ -64,14 +64,14 @@ describe('Página Faça parte', () => {
 
     expect(path).toBe('/faca-parte');
     expect(screen.getByRole('heading', { level: 1, name: 'Faça parte' })).toBeInTheDocument();
-    for (const paragraph of facaParteTexto.paragraphs) {
-      expect(screen.getByText(paragraph)).toBeInTheDocument();
+    for (const paragrafo of facaParteTexto.paragrafos) {
+      expect(screen.getByText(paragrafo)).toBeInTheDocument();
     }
     expect(document.title).toBe(route.documentTitle);
   });
 
   it('não inventa fatos: o texto não traz números, e-mails nem links', () => {
-    expect(facaParteTexto.paragraphs.join(' ')).not.toMatch(/\d|@|https?:\/\//);
+    expect(facaParteTexto.paragrafos.join(' ')).not.toMatch(/\d|@|https?:\/\//);
   });
 
   it('avisa de forma visível que o formulário é um exemplo e liga o aviso ao formulário', () => {

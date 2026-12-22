@@ -90,9 +90,9 @@ describe('D3: erros dizem a rota e o bundle é validado', () => {
   });
 
   it('exportação faltando no bundle lista o nome', async () => {
-    const { getPets: _omitido, ...semGetPets } = entryServer;
-    const loadBundle = async () => semGetPets;
-    await expect(prerender({ distDir, ssrDir, loadBundle })).rejects.toThrow(/não exporta: getPets/);
+    const { getPetsComTitulo: _omitido, ...semGetPetsComTitulo } = entryServer;
+    const loadBundle = async () => semGetPetsComTitulo;
+    await expect(prerender({ distDir, ssrDir, loadBundle })).rejects.toThrow(/não exporta: getPetsComTitulo/);
   });
 
   it('bundle vazio lista tudo o que falta; bundle completo passa', () => {

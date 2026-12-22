@@ -58,8 +58,8 @@ export default function FacaParte({ title, documentTitle }) {
   return (
     <article className="faca-parte">
       <h1 tabIndex={-1}>{title}</h1>
-      {facaParteTexto.paragraphs.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
+      {facaParteTexto.paragrafos.map((paragrafo) => (
+        <p key={paragrafo}>{paragrafo}</p>
       ))}
       <ExampleFormNotice id={NOTICE_ID} />
       {/* Sem envio nativo antes de o JavaScript assumir: o botão sai desativado no HTML e,
