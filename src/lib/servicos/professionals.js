@@ -1,5 +1,6 @@
 import { compareAlphabetically, normalizeText, slugify } from './text.js';
 import { normalizePhone } from './phone.js';
+import { isValidId } from './id.js';
 
 const LIMITS = { name: 80, category: 40, description: 80, categories: 5, phones: 3, keyword: 40, keywords: 20 };
 
@@ -16,7 +17,7 @@ export function isValidProfessional(item) {
   return (
     item !== null &&
     typeof item === 'object' &&
-    /^[A-Za-z0-9_-]{1,36}$/.test(String(item.id ?? '')) &&
+    isValidId(typeof item.id === 'number' ? String(item.id) : item.id) &&
     isText(item.nome, LIMITS.name) &&
     isListOf(item.categorias, LIMITS.categories, (c) => isText(c, LIMITS.category)) &&
     isListOf(item.telefones, LIMITS.phones, (t) => normalizePhone(t) !== '') &&
