@@ -10,16 +10,16 @@ export default function Parceiros({ title, documentTitle }) {
   usePageTitle(documentTitle);
   // null enquanto carrega: é também o que sai na pré-renderização.
   const [parceiros, setParceiros] = useState(null);
-  const [falhou, setFalhou] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    let ativo = true;
+    let active = true;
     getParceiros().then(
-      (lista) => ativo && setParceiros(lista),
-      () => ativo && setFalhou(true),
+      (lista) => active && setParceiros(lista),
+      () => active && setFailed(true),
     );
     return () => {
-      ativo = false;
+      active = false;
     };
   }, []);
 
@@ -31,8 +31,8 @@ export default function Parceiros({ title, documentTitle }) {
         servem só para mostrar como a página vai funcionar.
       </p>
 
-      {falhou && <p role="alert">Não foi possível carregar os parceiros. Tente novamente.</p>}
-      {!falhou && !parceiros && <p role="status">Carregando parceiros…</p>}
+      {failed && <p role="alert">Não foi possível carregar os parceiros. Tente novamente.</p>}
+      {!failed && !parceiros && <p role="status">Carregando parceiros…</p>}
       {parceiros && (
         <ul className="parceiros__list">
           {parceiros.map(({ slug, nome, descricao, exemplo }) => (

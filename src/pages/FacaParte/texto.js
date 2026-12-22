@@ -2,7 +2,7 @@
 // atividades em andamento ou promessa de contato.
 
 export const facaParteTexto = {
-  paragraphs: [
+  paragrafos: [
     'Esta página é para quem mora no Bosque da Mata e quer ser voluntário do bairro.',
     'Marque as áreas em que você gostaria de ajudar e quando costuma ter tempo disponível.',
   ],

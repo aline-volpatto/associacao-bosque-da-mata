@@ -13,20 +13,20 @@ export default function Reunioes({ title, documentTitle }) {
   usePageTitle(documentTitle);
   // null enquanto carrega: é também o que sai na pré-renderização.
   const [reunioes, setReunioes] = useState(null);
-  const [falhou, setFalhou] = useState(false);
+  const [failed, setFailed] = useState(false);
   const today = useToday();
   // No próprio dia a reunião ainda aparece; depois dele, deixa de ser a "próxima".
   const proxima = reunioes?.proxima;
   const marcada = proxima && (!today || proxima.data >= toDayKey(today)) ? proxima : null;
 
   useEffect(() => {
-    let ativo = true;
+    let active = true;
     getReunioes().then(
-      (dados) => ativo && setReunioes(dados),
-      () => ativo && setFalhou(true),
+      (dados) => active && setReunioes(dados),
+      () => active && setFailed(true),
     );
     return () => {
-      ativo = false;
+      active = false;
     };
   }, []);
 
@@ -34,10 +34,10 @@ export default function Reunioes({ title, documentTitle }) {
     <div className="reunioes">
       <h1 tabIndex={-1}>{title}</h1>
 
-      {falhou && (
+      {failed && (
         <p role="alert">Não foi possível carregar as reuniões. Tente novamente mais tarde.</p>
       )}
-      {!falhou && !reunioes && <p role="status">Carregando reuniões…</p>}
+      {!failed && !reunioes && <p role="status">Carregando reuniões…</p>}
 
       {reunioes && (
         <>

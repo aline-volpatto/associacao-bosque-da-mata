@@ -192,6 +192,7 @@ Modo claro e escuro completos, consistentes, acessíveis e responsivos. O site a
 ## Qualidade
 
 - Clean Code, simplicidade e legibilidade.
+- Nomes: o domínio (dados, textos, campos do negócio) em português; a mecânica do código (`failed`, `active`) em inglês.
 - Componentes reutilizáveis apenas quando houver benefício real.
 - Validação de formulários no cliente (e no servidor quando existir servidor).
 - Erros e estados de carregamento/sucesso acessíveis.
