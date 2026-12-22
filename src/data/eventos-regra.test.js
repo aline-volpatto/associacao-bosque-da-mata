@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
 import { eventos } from './eventos.js';
 
 // Contrato manual (AB-124): a lista `hasOnly` de `eventos` em firestore.rules deve

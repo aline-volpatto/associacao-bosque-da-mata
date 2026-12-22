@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
 import { aceitePoliticaField } from '../../lib/validation/rules.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';
 import AceitePolitica from './AceitePolitica.jsx';
