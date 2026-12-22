@@ -74,7 +74,7 @@ jobs:
           # 1) Sem segredo: precisa passar (exit 0).
           gitleaks git --no-banner --redact --config config.toml --exit-code 1 .
           # 2) Com segredo falso: precisa FALHAR (exit 1), senão a verificação não prova nada.
-          falso="FALSO-AUTOTESTE-$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 24)"
+          falso="FALSO-AUTOTESTE-$(openssl rand -hex 12)"
           echo "valor = \"$falso\"" > falso.txt
           git add falso.txt
           git commit --quiet -m "segredo falso"
