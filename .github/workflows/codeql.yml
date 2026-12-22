@@ -4,7 +4,10 @@ on:
   pull_request:
     branches: [staging, main]
   push:
-    branches: [staging]
+    branches: [staging, main]
+  schedule:
+    # Toda segunda-feira, 06:17 UTC (pega vulnerabilidades novas sem commit novo)
+    - cron: '17 6 * * 1'
 
 permissions:
   contents: read

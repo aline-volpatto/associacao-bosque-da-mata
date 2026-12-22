@@ -73,6 +73,7 @@ Escopo aprovado e **autorizado em 15/12/2026** (Ondas 1 a 4). O texto completo e
 
 **CI/CD (staging → produção)**
 - PR: lint, testes, build, testes das regras no emulador do Firebase e verificações de segurança (Dependabot, CodeQL, `npm audit`, `gitleaks`), com link de prévia: o Deploy Preview do Netlify, ligado ao projeto de staging.
+- **Ainda não existe (AB-074):** o pipeline que publica regras e índices. Hoje o CI só testa as regras no emulador; até a AB-074, a publicação das regras é manual e feita pela responsável. O que segue descreve o desenho planejado.
 - O GitHub Actions não publica o site (o Netlify publica a `staging` e a `main`); publica só **regras e índices** do Firestore e do Storage: em staging ao mergear na `staging`, com testes de fumaça; em produção só depois da aprovação da responsável no GitHub Environment `production`. A mudança de regra deve ser compatível com a versão anterior do site e vai a produção antes da promoção.
 - GitHub Actions autenticado no Google Cloud por Workload Identity Federation, **sem chaves guardadas**, com uma conta de serviço por ambiente e permissões mínimas.
 - Staging só com dados fictícios (script de seed); nunca dados reais de moradores.
