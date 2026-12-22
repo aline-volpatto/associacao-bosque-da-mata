@@ -9,10 +9,10 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { ID_PATTERN as SAFE_SLUG, isValidId } from '../src/lib/servicos/id.js';
 
 const ROOT_ELEMENT = /<div id="root"><\/div>/;
 const TITLE_ELEMENT = /<title>[\s\S]*?<\/title>/;
-const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Caminho usado só para renderizar a página "não encontrada" (nenhuma rota o atende).
 export const NOT_FOUND_RENDER_URL = '/404';
 
@@ -25,14 +25,21 @@ export function escapeHtml(text) {
     .replaceAll("'", '&#39;');
 }
 
-// Uma página por item na rota dinâmica terminada em `param`. O slug vira nome de pasta,
-// então só aceita letras minúsculas, números e hífen.
+// Uma página por item na rota dinâmica terminada em `param`. O slug vira nome de pasta e segue
+// a regra única de id (src/lib/servicos/id.js). Se há itens e nenhuma rota dinâmica casa com
+// `param` (parâmetro renomeado), lança erro: devolver [] sumiria com as páginas em silêncio.
 function dynamicPages(routeList, { param, label, items, fixedPaths }) {
   const dynamicRoute = routeList.find((route) => route.dynamic && route.path.endsWith(`/${param}`));
-  if (!dynamicRoute) return [];
+  if (!dynamicRoute) {
+    if (items.length === 0) return [];
+    throw new Error(
+      `Nenhuma rota dinâmica termina em "/${param}", mas há ${items.length} ${label}(s) para pré-renderizar. ` +
+        'O parâmetro da rota foi renomeado? As páginas sumiriam do build.',
+    );
+  }
 
   return items.map(({ slug, documentTitle = dynamicRoute.documentTitle }) => {
-    if (!SAFE_SLUG.test(slug)) throw new Error(`Slug de ${label} inválido para pré-renderizar: ${JSON.stringify(slug)}`);
+    if (!isValidId(slug)) throw new Error(`Slug de ${label} inválido para pré-renderizar: ${JSON.stringify(slug)}`);
     const path = dynamicRoute.path.replace(param, slug);
     // Um pet com slug "registrar", por exemplo, sobrescreveria a página de registro.
     if (fixedPaths.has(path)) throw new Error(`Slug de ${label} coincide com uma rota fixa: ${JSON.stringify(slug)}`);
@@ -106,6 +113,33 @@ function writePage(file, html) {
   writeFileSync(file, html);
 }
 
+const REQUIRED_EXPORTS = [
+  'render',
+  'routes',
+  'notFoundRoute',
+  'documentTitleFor',
+  'getPets',
+  'getCategoriasDeServicos',
+  'getProfissionais',
+];
+
+/** Confere que o bundle SSR exporta o que o pré-renderizador usa; senão o erro seria "x is not a function". */
+export function assertBundleExports(bundle) {
+  const missing = REQUIRED_EXPORTS.filter((name) => bundle?.[name] === undefined || bundle[name] === null);
+  if (missing.length > 0) {
+    throw new Error(`O bundle SSR (dist-ssr/entry-server.js) não exporta: ${missing.join(', ')}.`);
+  }
+}
+
+/** Renderiza a rota; qualquer falha diz qual rota era. */
+function renderRoute(render, route) {
+  try {
+    return render(route);
+  } catch (error) {
+    throw new Error(`Falha ao renderizar a rota ${JSON.stringify(route)}: ${error?.message ?? error}`, { cause: error });
+  }
+}
+
 const loadSsrBundle = (ssrDir) => import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 
 /** `loadBundle` existe para os testes trocarem o bundle SSR. */
@@ -113,6 +147,7 @@ export async function prerender({ distDir, ssrDir, loadBundle = loadSsrBundle })
   try {
     const template = readFileSync(join(distDir, 'index.html'), 'utf8');
     const bundle = await loadBundle(ssrDir);
+    assertBundleExports(bundle);
     const { render, routes, notFoundRoute, documentTitleFor, getPets } = bundle;
     const { getCategoriasDeServicos, getProfissionais } = bundle;
     const categories = (await getCategoriasDeServicos()).map(({ slug, nome }) => ({
@@ -126,11 +161,11 @@ export async function prerender({ distDir, ssrDir, loadBundle = loadSsrBundle })
     const pages = pagesToRender(routes, await getPets(), categories, professionals);
 
     for (const page of pages) {
-      writePage(outputFileFor(page.path, distDir), injectPage(template, { ...page, html: render(page.path) }));
+      writePage(outputFileFor(page.path, distDir), injectPage(template, { ...page, html: renderRoute(render, page.path) }));
     }
     writePage(
       join(distDir, '404.html'),
-      injectPage(template, { html: render(NOT_FOUND_RENDER_URL), documentTitle: notFoundRoute.documentTitle }),
+      injectPage(template, { html: renderRoute(render, NOT_FOUND_RENDER_URL), documentTitle: notFoundRoute.documentTitle }),
     );
 
     return pages.length + 1;
