@@ -39,6 +39,7 @@ function usuario(papel, status) {
     status,
     aceitePoliticaEm: AGORA,
     criadoEm: AGORA,
+    comprovante: true,
   };
 }
 

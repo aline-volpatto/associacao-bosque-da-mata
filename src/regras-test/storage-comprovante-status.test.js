@@ -16,10 +16,11 @@ const JPEG = { contentType: 'image/jpeg' };
 let ambiente;
 
 const USUARIOS = {
-  pendente: { papel: 'morador', status: 'pendente' },
-  recusado: { papel: 'morador', status: 'recusado' },
-  aprovado: { papel: 'morador', status: 'aprovado' },
-  admin: { papel: 'administrador', status: 'aprovado' },
+  // AB-125: todos declaram o comprovante, para que só o status decida o resultado destes testes.
+  pendente: { papel: 'morador', status: 'pendente', comprovante: true },
+  recusado: { papel: 'morador', status: 'recusado', comprovante: true },
+  aprovado: { papel: 'morador', status: 'aprovado', comprovante: true },
+  admin: { papel: 'administrador', status: 'aprovado', comprovante: true },
 };
 
 beforeAll(async () => {
@@ -62,8 +63,8 @@ describe('comprovante: só com cadastro pendente', () => {
     await assertSucceeds(enviar('pendente', new Uint8Array(20)));
   });
 
-  it('quem ainda não tem documento em usuarios/ envia (momento do cadastro)', async () => {
-    await assertSucceeds(enviar('novato'));
+  it('quem ainda não tem documento em usuarios/ não envia (AB-125: o documento vem antes)', async () => {
+    await assertFails(enviar('novato'));
   });
 
   it('recusado não cria comprovante', async () => {

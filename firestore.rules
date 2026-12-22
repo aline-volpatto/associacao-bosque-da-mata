@@ -10,9 +10,15 @@ rules_version = '2';
 //   painel vale só entre morador e administrador (docs/firebase/CRIAR-DESENVOLVEDOR.md).
 // - Apagar a conta do Authentication, os arquivos do Storage e gravar a auditoria junto
 //   com cada decisão não é garantido por regras: fica para a camada de serviço/função.
-// - Recusa vale (AB-114, decisão de 18/12/2026: "se foi recusado, não há conta"): o recusado
-//   não apaga o próprio documento, e assim não volta como pendente com o mesmo uid. Só
-//   administrador ou desenvolvedor remove a recusa. Pendente e aprovado apagam a própria conta.
+// - Recusar é EXCLUIR (AB-125, decisão de 18/12/2026: "na hora que é recusado os dados são
+//   excluídos"): o cliente não grava status 'recusado'; o administrador apaga o documento e o
+//   comprovante (Storage) e registra a auditoria 'recusou' SEM o uid do recusado. Ordem: documento,
+//   arquivo, auditoria (sem documento o upload é negado, então o morador não deixa arquivo órfão). As regras não
+//   amarram essas três operações entre si nem apagam a conta do Authentication: isso é da camada
+//   de serviço (Admin SDK ou função). Substitui a regra da AB-114 (recusado não se apaga).
+// - Comprovante obrigatório (AB-125): o documento nasce com `comprovante == true` e a aprovação
+//   exige esse campo. É declaração: regras do Firestore não leem o Storage, então não provam que
+//   o arquivo existe; quem aprova confere o arquivo no painel.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -70,9 +76,10 @@ service cloud.firestore {
       allow create: if logado()
         && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['nome', 'email', 'telefone', 'endereco',
-             'voluntario', 'origem', 'papel', 'status', 'aceitePoliticaEm', 'criadoEm'])
+             'voluntario', 'origem', 'papel', 'status', 'aceitePoliticaEm', 'criadoEm', 'comprovante'])
         && request.resource.data.keys().hasAll(['nome', 'email', 'telefone', 'endereco',
-             'voluntario', 'origem', 'papel', 'status', 'aceitePoliticaEm', 'criadoEm'])
+             'voluntario', 'origem', 'papel', 'status', 'aceitePoliticaEm', 'criadoEm', 'comprovante'])
+        && request.resource.data.comprovante == true
         && request.resource.data.papel == 'morador'
         && request.resource.data.status == 'pendente'
         && request.resource.data.aceitePoliticaEm is timestamp
@@ -87,18 +94,21 @@ service cloud.firestore {
           && resource.data.status in ['pendente', 'aprovado']
           && mudou(['nome', 'telefone', 'endereco', 'voluntario'])
           && cadastroValido(request.resource.data))
-        // 2) Administrador aprova ou recusa moradores (nunca a si mesmo).
+        // 2) Administrador aprova moradores, só com comprovante declarado (nunca a si mesmo).
+        //    Recusar não é uma atualização: é a exclusão do documento (ver delete).
         || (ehAdmin()
           && request.auth.uid != uid
           && resource.data.papel == 'morador'
+          && resource.data.get('comprovante', false) == true
           && mudou(['status'])
-          && request.resource.data.status in ['aprovado', 'recusado'])
-        // 3) Desenvolvedor também decide sobre administradores (nunca sobre si nem sobre desenvolvedores).
+          && request.resource.data.status == 'aprovado')
+        // 3) Desenvolvedor também aprova administradores (nunca a si nem desenvolvedores), com a mesma exigência.
         || (ehDev()
           && request.auth.uid != uid
           && resource.data.papel in ['morador', 'administrador']
+          && resource.data.get('comprovante', false) == true
           && mudou(['status'])
-          && request.resource.data.status in ['aprovado', 'recusado'])
+          && request.resource.data.status == 'aprovado')
         // 4) Só desenvolvedor muda papel, e só entre morador e administrador; nunca o próprio,
         //    nunca o de outro desenvolvedor e nunca para desenvolvedor (isso é só por script).
         || (ehDev()
@@ -108,27 +118,32 @@ service cloud.firestore {
           && request.resource.data.papel in ['morador', 'administrador'])
       );
 
-      // Excluir: a própria conta (menos desenvolvedor e menos recusado), morador por administrador,
+      // Excluir: a própria conta (menos desenvolvedor), morador por administrador,
       // morador e administrador por desenvolvedor. Documento de desenvolvedor nunca cai por regra.
+      // É também assim que se recusa um cadastro (AB-125).
       allow delete: if logado() && (
-        (request.auth.uid == uid && resource.data.papel != 'desenvolvedor'
-          && resource.data.status != 'recusado')
+        (request.auth.uid == uid && resource.data.papel != 'desenvolvedor')
         || (ehAdmin() && request.auth.uid != uid && resource.data.papel == 'morador')
         || (ehDev() && request.auth.uid != uid && resource.data.papel in ['morador', 'administrador'])
       );
     }
 
     // Auditoria: só inclusão por administrador e desenvolvedor; leitura só deles; nunca update/delete.
+    // A recusa (AB-125) registra só quem e quando: sem `alvoUid`, porque o cadastro recusado é apagado.
     match /auditoria/{id} {
       allow get, list: if ehAdmin();
       allow create: if ehAdmin()
-        && request.resource.data.keys().hasOnly(['acao', 'alvoUid', 'porUid', 'em'])
-        && request.resource.data.keys().hasAll(['acao', 'alvoUid', 'porUid', 'em'])
-        && request.resource.data.acao in ['aprovou', 'recusou', 'excluiu', 'mudou_papel']
-        && request.resource.data.alvoUid is string
-        && request.resource.data.alvoUid.size() > 0
         && request.resource.data.porUid == request.auth.uid
-        && request.resource.data.em == request.time;
+        && request.resource.data.em == request.time
+        && (
+          (request.resource.data.keys().hasOnly(['acao', 'porUid', 'em'])
+            && request.resource.data.keys().hasAll(['acao', 'porUid', 'em'])
+            && request.resource.data.acao == 'recusou')
+          || (request.resource.data.keys().hasOnly(['acao', 'alvoUid', 'porUid', 'em'])
+            && request.resource.data.keys().hasAll(['acao', 'alvoUid', 'porUid', 'em'])
+            && request.resource.data.acao in ['aprovou', 'excluiu', 'mudou_papel']
+            && request.resource.data.alvoUid is string
+            && request.resource.data.alvoUid.size() > 0));
       allow update, delete: if false;
     }
 

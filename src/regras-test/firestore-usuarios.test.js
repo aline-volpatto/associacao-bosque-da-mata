@@ -48,6 +48,7 @@ function usuario(papel, status, extra = {}) {
     status,
     aceitePoliticaEm: AGORA,
     criadoEm: AGORA,
+    comprovante: true,
     ...extra,
   };
 }
@@ -75,6 +76,8 @@ beforeEach(async () => {
       'usuarios/alvoMorador': usuario('morador', 'aprovado'),
       'usuarios/alvoAdmin': usuario('administrador', 'aprovado'),
       'usuarios/alvoDev': usuario('desenvolvedor', 'aprovado'),
+      'usuarios/alvoAdminPendente': usuario('administrador', 'pendente'),
+      'usuarios/alvoDevPendente': usuario('desenvolvedor', 'pendente'),
       'eventos/aberto': { titulo: 'Evento aberto', visibilidade: 'aberto' },
       'eventos/moradores': { titulo: 'Evento de moradores', visibilidade: 'moradores' },
       'auditoria/a1': { acao: 'aprovou', alvoUid: 'alvoMorador', porUid: 'admin', em: AGORA },
@@ -205,20 +208,21 @@ describe('usuarios: aprovar e recusar', () => {
     await assertSucceeds(updateDoc(doc(como(uid), 'usuarios/alvoPendente'), { status: 'aprovado' }));
   });
 
-  it.each(['admin', 'dev'])('%s recusa morador pendente', async (uid) => {
-    await assertSucceeds(updateDoc(doc(como(uid), 'usuarios/alvoPendente'), { status: 'recusado' }));
+  // AB-125: recusar é excluir (testes em firestore-recusa-exclui.test.js); não há mais status 'recusado'.
+  it.each(['admin', 'dev'])('%s não grava status recusado (recusar é excluir)', async (uid) => {
+    await assertFails(updateDoc(doc(como(uid), 'usuarios/alvoPendente'), { status: 'recusado' }));
   });
 
-  it('desenvolvedor decide sobre administrador', async () => {
-    await assertSucceeds(updateDoc(doc(como('dev'), 'usuarios/alvoAdmin'), { status: 'recusado' }));
+  it('desenvolvedor aprova administrador pendente', async () => {
+    await assertSucceeds(updateDoc(doc(como('dev'), 'usuarios/alvoAdminPendente'), { status: 'aprovado' }));
   });
 
-  it('administrador não decide sobre outro administrador', async () => {
-    await assertFails(updateDoc(doc(como('admin'), 'usuarios/alvoAdmin'), { status: 'recusado' }));
+  it('administrador não aprova outro administrador', async () => {
+    await assertFails(updateDoc(doc(como('admin'), 'usuarios/alvoAdminPendente'), { status: 'aprovado' }));
   });
 
-  it.each(['admin', 'dev'])('%s não decide sobre um desenvolvedor', async (uid) => {
-    await assertFails(updateDoc(doc(como(uid), 'usuarios/alvoDev'), { status: 'recusado' }));
+  it.each(['admin', 'dev'])('%s não aprova um desenvolvedor pendente', async (uid) => {
+    await assertFails(updateDoc(doc(como(uid), 'usuarios/alvoDevPendente'), { status: 'aprovado' }));
   });
 
   it.each([null, 'pendente', 'recusado', 'morador', 'adminPendente'])('%s não aprova ninguém', async (uid) => {

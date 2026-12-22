@@ -21,7 +21,7 @@ const PAPEIS = {
   morador: { papel: 'morador', status: 'aprovado' },
   admin: { papel: 'administrador', status: 'aprovado' },
   dev: { papel: 'desenvolvedor', status: 'aprovado' },
-  pendente: { papel: 'morador', status: 'pendente' },
+  pendente: { papel: 'morador', status: 'pendente', comprovante: true }, // AB-125
   recusado: { papel: 'morador', status: 'recusado' },
   adminPendente: { papel: 'administrador', status: 'pendente' },
 };
@@ -68,11 +68,7 @@ const apagar = (uid, caminho) => deleteObject(ref(storageDe(uid), caminho));
 const TODOS = [null, 'pendente', 'recusado', 'adminPendente', 'morador', 'admin', 'dev'];
 
 describe('comprovante de residência', () => {
-  const caminho = 'comprovantes/novato/comprovante';
-
-  it('quem se cadastra envia o próprio comprovante (sem documento de papel ainda)', async () => {
-    await assertSucceeds(enviar('novato', caminho));
-  });
+  const caminho = 'comprovantes/pendente/comprovante';
 
   it('usuário pendente envia o próprio comprovante', async () => {
     await assertSucceeds(enviar('pendente', 'comprovantes/pendente/comprovante'));
@@ -89,24 +85,24 @@ describe('comprovante de residência', () => {
   });
 
   it('recusa nome ou caminho fora do padrão', async () => {
-    await assertFails(enviar('novato', 'comprovantes/novato/outro.jpg'));
-    await assertFails(enviar('novato', 'comprovantes/novato/sub/comprovante'));
-    await assertFails(enviar('novato', 'comprovantes/comprovante'));
+    await assertFails(enviar('pendente', 'comprovantes/pendente/outro.jpg'));
+    await assertFails(enviar('pendente', 'comprovantes/pendente/sub/comprovante'));
+    await assertFails(enviar('pendente', 'comprovantes/comprovante'));
   });
 
   it('recusa tipo que não é imagem', async () => {
     for (const contentType of ['application/pdf', 'text/html', 'application/octet-stream']) {
-      await assertFails(enviar('novato', caminho, bytes(), { contentType }));
+      await assertFails(enviar('pendente', caminho, bytes(), { contentType }));
     }
   });
 
   it('recusa SVG (pode carregar script)', async () => {
-    await assertFails(enviar('novato', caminho, bytes(), { contentType: 'image/svg+xml' }));
+    await assertFails(enviar('pendente', caminho, bytes(), { contentType: 'image/svg+xml' }));
   });
 
   it('aceita exatamente 2 MB e recusa 2 MB + 1 byte', async () => {
-    await assertSucceeds(enviar('novato', caminho, bytes(LIMITE)));
-    await assertFails(enviar('novato', caminho, bytes(LIMITE + 1)));
+    await assertSucceeds(enviar('pendente', caminho, bytes(LIMITE)));
+    await assertFails(enviar('pendente', caminho, bytes(LIMITE + 1)));
   });
 
   it('só administrador e desenvolvedor aprovados leem', async () => {
@@ -120,7 +116,8 @@ describe('comprovante de residência', () => {
 
   it('só administrador e desenvolvedor aprovados apagam', async () => {
     await semear(caminho);
-    for (const uid of [null, 'novato', 'pendente', 'recusado', 'adminPendente', 'morador']) {
+    // O dono pendente (aqui 'pendente') apaga o próprio arquivo desde a AB-125: ver storage-comprovante-obrigatorio.
+    for (const uid of [null, 'novato', 'recusado', 'adminPendente', 'morador']) {
       await assertFails(apagar(uid, caminho));
     }
     await assertSucceeds(apagar('admin', caminho));
