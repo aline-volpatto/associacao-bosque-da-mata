@@ -5,18 +5,6 @@ import App from '../../App.jsx';
 import { expectNoA11yViolations } from '../../test/a11y.js';
 import MenuDrawer from './MenuDrawer.jsx';
 
-// O jsdom não abre <dialog> como modal. Estes substitutos só ligam e desligam o atributo "open";
-// o foco preso e o fundo inerte são do navegador e não são testados aqui.
-beforeAll(() => {
-  HTMLDialogElement.prototype.showModal ??= function showModal() {
-    this.setAttribute('open', '');
-  };
-  HTMLDialogElement.prototype.close ??= function close() {
-    this.removeAttribute('open');
-    this.dispatchEvent(new Event('close'));
-  };
-});
-
 function NavigateElsewhere() {
   const navigate = useNavigate();
   return (
