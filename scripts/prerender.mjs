@@ -113,7 +113,7 @@ export async function prerender({ distDir, ssrDir, loadBundle = loadSsrBundle })
   try {
     const template = readFileSync(join(distDir, 'index.html'), 'utf8');
     const bundle = await loadBundle(ssrDir);
-    const { render, routes, notFoundRoute, documentTitleFor, getPets } = bundle;
+    const { render, routes, notFoundRoute, documentTitleFor, getPetsComTitulo } = bundle;
     const { getCategoriasDeServicos, getProfissionais } = bundle;
     const categories = (await getCategoriasDeServicos()).map(({ slug, nome }) => ({
       slug,
@@ -123,7 +123,7 @@ export async function prerender({ distDir, ssrDir, loadBundle = loadSsrBundle })
       slug: id,
       documentTitle: documentTitleFor(nome),
     }));
-    const pages = pagesToRender(routes, await getPets(), categories, professionals);
+    const pages = pagesToRender(routes, await getPetsComTitulo(), categories, professionals);
 
     for (const page of pages) {
       writePage(outputFileFor(page.path, distDir), injectPage(template, { ...page, html: render(page.path) }));

@@ -1,4 +1,4 @@
-// Único ponto de acesso a dados das páginas. Na Entrega 2, estes serviços chamam a API.
+// Único ponto de acesso a dados das páginas. Na Entrega 2, estes serviços passam a ler do Firebase (ver backend.js).
 export { getEventos, getEvento } from './eventos.js';
 export { getFeriados } from './feriados.js';
 export { getTelefones } from './telefones.js';
