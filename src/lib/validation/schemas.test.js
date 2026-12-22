@@ -10,7 +10,7 @@ import {
   presencaSchema,
 } from './schemas.js';
 import { MB } from './files.js';
-import { maskCpf, syntheticCpf, withWrongCheckDigit } from './test-cpf.js';
+import { maskCpf, syntheticCpf, withWrongCheckDigit } from '../../test/cpf.js';
 
 // CPF sintético (dígitos verificadores calculados no teste), não pertence a ninguém.
 const CPF = syntheticCpf('123456789');

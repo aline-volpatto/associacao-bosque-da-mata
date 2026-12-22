@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import {
   categoryNames,
   findByCategory,
@@ -75,7 +74,7 @@ describe('categorias', () => {
   it('categoryNames junta as categorias', () => expect(categoryNames(list[0])).toBe('Toldos · Serralheria'));
 });
 
-it('findById', () => {
+it('findById devolve o profissional do id e nulo quando não existe', () => {
   const list = prepareProfessionals([valid]);
   expect(findById(list, '1').nome).toBe('Zé');
   expect(findById(list, '99')).toBeNull();

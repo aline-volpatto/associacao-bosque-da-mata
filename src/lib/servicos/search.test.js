@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { searchProfessionals, stemWord, validateSearchTerm, SEARCH_MAX_LENGTH } from './search.js';
 import { prepareCategoryKeywords, prepareProfessionals } from './professionals.js';
 
