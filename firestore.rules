@@ -120,9 +120,11 @@ service cloud.firestore {
 
       // Excluir: a própria conta (menos desenvolvedor), morador por administrador,
       // morador e administrador por desenvolvedor. Documento de desenvolvedor nunca cai por regra.
-      // É também assim que se recusa um cadastro (AB-125).
+      // É também assim que se recusa um cadastro (AB-125). Um documento legado 'recusado' o dono não apaga
+      // (AB-128): senão recriaria o cadastro como pendente; quem o remove é administrador/desenvolvedor.
       allow delete: if logado() && (
-        (request.auth.uid == uid && resource.data.papel != 'desenvolvedor')
+        (request.auth.uid == uid && resource.data.papel != 'desenvolvedor'
+          && resource.data.get('status', '') != 'recusado')
         || (ehAdmin() && request.auth.uid != uid && resource.data.papel == 'morador')
         || (ehDev() && request.auth.uid != uid && resource.data.papel in ['morador', 'administrador'])
       );
