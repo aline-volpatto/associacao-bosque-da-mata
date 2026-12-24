@@ -5,14 +5,15 @@ import { palavrasChaveListaSchema, profissionalBrutoSchema } from '../../schemas
 /**
  * Valida um cadastro vindo do JSON. Cadastros inválidos são descartados, não quebram a página
  * (decisão AB-120: em produção o site segue no ar; quem acusa o erro é o teste do dado estático,
- * que usa `explainProfessionals`). A regra mora em schemas/entidades.js.
+ * que usa `explainProfessionals`). A regra mora em schemas/profissional.js.
  */
 export function isValidProfessional(item) {
   return profissionalBrutoSchema.safeParse(item).success;
 }
 
 /**
- * Para testes e ferramentas: separa os cadastros e diz, sem citar nomes, por que cada um seria
+ * SÓ PARA TESTES E FERRAMENTAS: o site não chama esta função (em produção vale `isValidProfessional`,
+ * que descarta o cadastro inválido sem avisar). Separa os cadastros e diz, sem citar nomes, por que cada um seria
  * descartado (índice na lista, id e problemas) e quais ids se repetem.
  */
 export function explainProfessionals(rawList) {
