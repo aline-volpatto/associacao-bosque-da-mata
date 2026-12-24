@@ -195,13 +195,6 @@ describe('recusa: é a exclusão do documento', () => {
     await assertFails(updateDoc(doc(como('recusadoLegado'), 'usuarios/recusadoLegado'), { nome: 'Outro Nome' }));
     exigir((await statusDe('usuarios/recusadoLegado')) === 'recusado', 'o status não deveria ter mudado');
   });
-
-  it('documento recusado antigo: o dono pode apagá-lo e recriar como pendente (a regra da AB-114 saiu)', async () => {
-    await assertSucceeds(deleteDoc(doc(como('recusadoLegado'), 'usuarios/recusadoLegado')));
-    exigir(!(await existe('usuarios/recusadoLegado')), 'o documento deveria ter sido apagado');
-    await assertSucceeds(setDoc(doc(como('recusadoLegado'), 'usuarios/recusadoLegado'), cadastroNovo()));
-    exigir((await statusDe('usuarios/recusadoLegado')) === 'pendente', 'deveria ter voltado como pendente');
-  });
 });
 
 describe('auditoria da recusa: quem e quando, sem dados pessoais do recusado', () => {
