@@ -2,7 +2,7 @@ import ConfirmarPresenca from './ConfirmarPresenca.jsx';
 import { formatData, formatHora } from './formatEvento.js';
 
 // O id é a âncora /eventos#<slug>; o tabIndex permite levar o foco até o evento.
-export default function EventoCard({ evento, aceitaPresenca }) {
+export default function EventoCard({ evento, aceitaPresenca, realizado = false }) {
   const { slug, titulo, data, hora, local, detalhes } = evento;
   const headingId = `${slug}-titulo`;
 
@@ -11,6 +11,7 @@ export default function EventoCard({ evento, aceitaPresenca }) {
       <h2 id={headingId} className="evento__titulo">
         {titulo}
       </h2>
+      {realizado && <p className="evento__selo">Evento realizado</p>}
 
       <dl className="evento__dados">
         <dt>Quando</dt>

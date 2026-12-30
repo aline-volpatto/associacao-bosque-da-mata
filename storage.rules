@@ -1,0 +1,100 @@
+rules_version = '2';
+
+// Regras do Storage (AB-079). Tudo o que não está descrito aqui é NEGADO.
+//
+// Em toda gravação: só imagem (image/*, exceto SVG, que pode carregar script),
+// no máximo 2 MB, em caminho e nome fixos. O papel e o status do usuário vêm do
+// documento usuarios/{uid} do Firestore (campos `papel` e `status`).
+//
+// Caminhos:
+//   comprovantes/{uid}/comprovante          envia: o próprio uid, com cadastro pendente que
+//                                           declara o comprovante (AB-125: o documento vem antes)
+//                                           apaga: também o próprio uid, só com cadastro pendente
+//                                           lê e apaga: administrador/desenvolvedor aprovado
+//   pets/{donoUid}/{petId}/{1|2|3}          lê: morador (ou superior) aprovado
+//                                           envia e apaga: o dono (uid no caminho, aprovado)
+//                                           ou administrador/desenvolvedor aprovado (AB-115)
+//   eventos/{eventoId}/fotos/{1..30}        envia e apaga: administrador/desenvolvedor aprovado
+//   eventos/{eventoId}/miniaturas/{1..30}   lê: morador (ou superior) aprovado
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function usuario() {
+      return firestore.get(/databases/(default)/documents/usuarios/$(request.auth.uid)).data;
+    }
+
+    function aprovado() {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/usuarios/$(request.auth.uid))
+        && usuario().status == 'aprovado';
+    }
+
+    function ehMorador() {
+      return aprovado() && usuario().papel in ['morador', 'administrador', 'desenvolvedor'];
+    }
+
+    function ehAdmin() {
+      return aprovado() && usuario().papel in ['administrador', 'desenvolvedor'];
+    }
+
+    // Dono do pet: o uid do caminho é o do usuário e ele é morador aprovado.
+    function ehDono(donoUid) {
+      return ehMorador() && request.auth.uid == donoUid;
+    }
+
+    function imagemValida() {
+      return request.resource.contentType != null
+        && request.resource.contentType.matches('image/.*')
+        && !request.resource.contentType.matches('image/svg.*')
+        && request.resource.size <= 2 * 1024 * 1024;
+    }
+
+    // Comprovante de residência (AB-125): "documento primeiro, arquivo depois". Só o próprio uid
+    // envia, e só se já existe o cadastro pendente com `comprovante == true`; não há mais a exceção
+    // "sem documento" (ela deixava arquivo com dado pessoal sem cadastro por trás). Depois da
+    // decisão (aprovado) não se reenvia; recusar apaga o documento e o arquivo. Só admin lê e apaga.
+    match /comprovantes/{uid}/comprovante {
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && firestore.exists(/databases/(default)/documents/usuarios/$(uid))
+        && firestore.get(/databases/(default)/documents/usuarios/$(uid)).data.status == 'pendente'
+        && firestore.get(/databases/(default)/documents/usuarios/$(uid)).data.get('comprovante', false) == true
+        && imagemValida();
+      allow read, delete: if ehAdmin();
+      // O dono apaga o próprio comprovante só enquanto o cadastro está pendente (exclusão da
+      // própria conta apaga também o arquivo). Só apagar: leitura continua só do administrador.
+      allow delete: if request.auth != null
+        && request.auth.uid == uid
+        && firestore.exists(/databases/(default)/documents/usuarios/$(uid))
+        && firestore.get(/databases/(default)/documents/usuarios/$(uid)).data.status == 'pendente';
+    }
+
+    // Pet: até 3 fotos por pet (1, 2 e 3), presas ao dono pelo uid no caminho
+    // (sem leitura extra no Firestore). Só o dono ou um administrador grava e apaga.
+    match /pets/{donoUid}/{petId}/{numero} {
+      allow create, update: if numero in ['1', '2', '3']
+        && (ehDono(donoUid) || ehAdmin())
+        && imagemValida();
+      allow read: if numero in ['1', '2', '3'] && ehMorador();
+      allow delete: if numero in ['1', '2', '3'] && (ehDono(donoUid) || ehAdmin());
+    }
+
+    // Evento: até 30 fotos e 30 miniaturas, índices 1 a 30.
+    match /eventos/{eventoId}/{pasta}/{indice} {
+      allow create, update: if pasta in ['fotos', 'miniaturas']
+        && indice.matches('([1-9]|[12][0-9]|30)')
+        && ehAdmin()
+        && imagemValida();
+      allow read: if pasta in ['fotos', 'miniaturas']
+        && indice.matches('([1-9]|[12][0-9]|30)')
+        && ehMorador();
+      allow delete: if pasta in ['fotos', 'miniaturas']
+        && indice.matches('([1-9]|[12][0-9]|30)')
+        && ehAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

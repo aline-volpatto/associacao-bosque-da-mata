@@ -1,6 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import { routes } from '../../routes.js';
 import * as services from '../../services/index.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';

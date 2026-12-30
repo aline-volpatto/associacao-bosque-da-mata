@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import {
+  aceitePoliticaField,
   choiceField,
   cpfField,
   emailField,
@@ -85,6 +86,7 @@ export const cadastroSchema = z.object({
   senha: newPasswordField,
   comprovante: comprovanteField,
   voluntario: optionalCheckbox,
+  aceitePolitica: aceitePoliticaField,
 });
 
 /** Ocorrências (CLAUDE.md, Entrega 1; fotos conforme D7). */

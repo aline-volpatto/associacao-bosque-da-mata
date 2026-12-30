@@ -2,11 +2,13 @@ import { useState, useSyncExternalStore } from 'react';
 import ExampleFormNotice, {
   ExampleSubmitStatus,
 } from '../../components/ExampleFormNotice/ExampleFormNotice.jsx';
+import AceitePolitica from '../../components/AceitePolitica/AceitePolitica.jsx';
 import CheckboxField from '../../components/Form/CheckboxField.jsx';
 import ErrorSummary from '../../components/Form/ErrorSummary.jsx';
 import FileField from '../../components/Form/FileField.jsx';
 import FormField from '../../components/Form/FormField.jsx';
 import PasswordField from '../../components/Form/PasswordField.jsx';
+import PhoneField from '../../components/Form/PhoneField.jsx';
 import usePageTitle from '../../hooks/usePageTitle.js';
 import { useZodForm } from '../../hooks/useZodForm.js';
 import { acceptAttribute, COMPROVANTE_RULES } from '../../lib/validation/files.js';
@@ -30,6 +32,7 @@ const INITIAL_VALUES = {
   senha: '',
   comprovante: [],
   voluntario: false,
+  aceitePolitica: false,
 };
 
 // Falso na pré-renderização e na hidratação, verdadeiro depois. Antes de o React assumir a
@@ -92,12 +95,10 @@ export default function Cadastro({ title, documentTitle }) {
         <ErrorSummary errors={form.errorList} submitCount={form.submitCount} />
         <FormField {...textField('nome')} label="Nome" autoComplete="name" />
         <FormField {...textField('email')} label="E-mail" type="email" autoComplete="email" />
-        <FormField
+        <PhoneField
           {...textField('telefone')}
           label="Telefone"
-          type="tel"
-          autoComplete="tel-national"
-          hint="Com DDD e sem o +55."
+          hint="Só números, com DDD e sem o +55. A máscara é automática."
         />
         <FormField
           {...textField('cpf')}
@@ -122,6 +123,11 @@ export default function Cadastro({ title, documentTitle }) {
           label="Quero ser voluntário"
           checked={form.values.voluntario}
           onChange={form.handleChange}
+        />
+        <AceitePolitica
+          checked={form.values.aceitePolitica}
+          onChange={form.handleChange}
+          error={form.errors.aceitePolitica}
         />
         <button type="submit" className="cadastro__submit" disabled={!ready}>
           Cadastrar

@@ -1,0 +1,184 @@
+{
+ "eventos": {
+  "celular-light": {
+   "selo": true,
+   "botaoPresenca": false,
+   "titulo": "Eventos",
+   "card": "Menu",
+   "fotos": true,
+   "axe": {
+    "v": [],
+    "inc": 0
+   },
+   "issues": []
+  },
+  "celular-dark": {
+   "selo": true,
+   "botaoPresenca": false,
+   "titulo": "Eventos",
+   "card": "Menu",
+   "fotos": true,
+   "axe": {
+    "v": [],
+    "inc": 0
+   },
+   "issues": []
+  },
+  "computador-light": {
+   "selo": true,
+   "botaoPresenca": false,
+   "titulo": "Eventos",
+   "card": "Menu",
+   "fotos": true,
+   "axe": {
+    "v": [],
+    "inc": 0
+   },
+   "issues": []
+  },
+  "computador-dark": {
+   "selo": true,
+   "botaoPresenca": false,
+   "titulo": "Eventos",
+   "card": "Menu",
+   "fotos": true,
+   "axe": {
+    "v": [],
+    "inc": 0
+   },
+   "issues": []
+  }
+ },
+ "fotos": {
+  "texto": "Voltar\nFotos\n\nAs fotos estarão disponíveis após o evento.\n\nNatal do Bosque",
+  "axe": {
+   "v": [],
+   "inc": 0
+  },
+  "issues": []
+ },
+ "calendario": {
+  "natal": {
+   "label": "Eventos",
+   "href": "/eventos"
+  },
+  "depoisDoClique": "/eventos",
+  "axe": null
+ },
+ "telefone": {
+  "celular": "(48) 99999-0000",
+  "fixo": "(48) 3333-4444",
+  "letras": "",
+  "coladoComPontuacao": "(48) 99999-0000",
+  "coladoMais55": "(48) 99999-0000",
+  "coladoSoNumeros": "(48) 99999-0000",
+  "apagarNoMeio": {
+   "valor": "(48) 9999-0000",
+   "cursor": 7
+  },
+  "invalido": {
+   "valor": "(48) 99",
+   "ariaInvalid": "true",
+   "msg": [
+    "Só números, com DDD e sem o +55. A máscara é automática.",
+    "Erro: Digite o telefone com DDD e sem o +55: 10 dígitos para fixo ou 11 para celular, no formato (00) 00000-0000."
+   ]
+  }
+ },
+ "senha": [
+  {
+   "nome": "7 caracteres",
+   "digitado": 7,
+   "valorTemTamanho": 7,
+   "ariaInvalid": "true",
+   "msg": [
+    "A senha precisa ter de 8 a 16 caracteres, com pelo menos uma letra maiúscula, uma minúscula e um caractere especial (como ! @ # $ ?).",
+    "Erro: A senha precisa ter pelo menos 8 caracteres; você digitou 7."
+   ]
+  },
+  {
+   "nome": "8 caracteres válida",
+   "digitado": 8,
+   "valorTemTamanho": 8,
+   "ariaInvalid": null,
+   "msg": [
+    "A senha precisa ter de 8 a 16 caracteres, com pelo menos uma letra maiúscula, uma minúscula e um caractere especial (como ! @ # $ ?)."
+   ]
+  },
+  {
+   "nome": "16 caracteres válida",
+   "digitado": 16,
+   "valorTemTamanho": 16,
+   "ariaInvalid": null,
+   "msg": [
+    "A senha precisa ter de 8 a 16 caracteres, com pelo menos uma letra maiúscula, uma minúscula e um caractere especial (como ! @ # $ ?)."
+   ]
+  },
+  {
+   "nome": "17 caracteres",
+   "digitado": 17,
+   "valorTemTamanho": 17,
+   "ariaInvalid": "true",
+   "msg": [
+    "A senha precisa ter de 8 a 16 caracteres, com pelo menos uma letra maiúscula, uma minúscula e um caractere especial (como ! @ # $ ?).",
+    "Erro: A senha pode ter no máximo 16 caracteres; você digitou 17."
+   ]
+  },
+  {
+   "nome": "sem maiúscula",
+   "digitado": 8,
+   "valorTemTamanho": 8,
+   "ariaInvalid": "true",
+   "msg": [
+    "A senha precisa ter de 8 a 16 caracteres, com pelo menos uma letra maiúscula, uma minúscula e um caractere especial (como ! @ # $ ?).",
+    "Erro: Faltou na senha: uma letra maiúscula."
+   ]
+  },
+  {
+   "nome": "sem minúscula",
+   "digitado": 8,
+   "valorTemTamanho": 8,
+   "ariaInvalid": "true",
+   "msg": [
+    "A senha precisa ter de 8 a 16 caracteres, com pelo menos uma letra maiúscula, uma minúscula e um caractere especial (como ! @ # $ ?).",
+    "Erro: Faltou na senha: uma letra minúscula."
+   ]
+  },
+  {
+   "nome": "sem especial",
+   "digitado": 8,
+   "valorTemTamanho": 8,
+   "ariaInvalid": "true",
+   "msg": [
+    "A senha precisa ter de 8 a 16 caracteres, com pelo menos uma letra maiúscula, uma minúscula e um caractere especial (como ! @ # $ ?).",
+    "Erro: Faltou na senha: um caractere especial (como ! @ # $ ?)."
+   ]
+  },
+  {
+   "nome": "digitada com 20, sem cortar",
+   "digitado": 20,
+   "valorTemTamanho": 20,
+   "ariaInvalid": "true",
+   "msg": [
+    "A senha precisa ter de 8 a 16 caracteres, com pelo menos uma letra maiúscula, uma minúscula e um caractere especial (como ! @ # $ ?).",
+    "Erro: A senha pode ter no máximo 16 caracteres; você digitou 20."
+   ]
+  }
+ ],
+ "cadastroAxe": {
+  "v": [],
+  "inc": 0
+ },
+ "cadastroIssues": [],
+ "login": {
+  "url": "/area-do-morador/",
+  "campoSenha": {
+   "maxlength": -1,
+   "id": "senha"
+  },
+  "axe": {
+   "v": [],
+   "inc": 0
+  }
+ }
+}

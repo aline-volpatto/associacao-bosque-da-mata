@@ -21,23 +21,23 @@ function agruparPorDia(eventos, feriados) {
  * `dias` fica vazio enquanto carrega, também na pré-renderização.
  */
 export default function useDatas() {
-  const [estado, setEstado] = useState({ dias: new Map(), carregando: true, falhou: false });
+  const [estado, setEstado] = useState({ dias: new Map(), carregando: true, failed: false });
 
   useEffect(() => {
-    let ativo = true;
+    let active = true;
     Promise.all([getEventos(), ...ANOS.map((ano) => getFeriados(ano))]).then(
       ([eventos, ...feriados]) => {
-        if (!ativo) return;
+        if (!active) return;
         setEstado({
           dias: agruparPorDia(eventos, feriados.flat()),
           carregando: false,
-          falhou: false,
+          failed: false,
         });
       },
-      () => ativo && setEstado({ dias: new Map(), carregando: false, falhou: true }),
+      () => active && setEstado({ dias: new Map(), carregando: false, failed: true }),
     );
     return () => {
-      ativo = false;
+      active = false;
     };
   }, []);
 

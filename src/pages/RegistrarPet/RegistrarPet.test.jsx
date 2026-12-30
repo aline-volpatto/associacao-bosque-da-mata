@@ -1,7 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import { petSchema } from '../../lib/validation/schemas.js';
 import { routes } from '../../routes.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';

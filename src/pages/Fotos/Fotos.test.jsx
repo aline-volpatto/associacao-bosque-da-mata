@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
 import { routes } from '../../routes.js';
 import { getEventos } from '../../services/index.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';

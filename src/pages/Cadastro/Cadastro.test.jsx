@@ -2,9 +2,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MB } from '../../lib/validation/files.js';
-import { maskCpf, syntheticCpf, withWrongCheckDigit } from '../../lib/validation/test-cpf.js';
+import { maskCpf, syntheticCpf, withWrongCheckDigit } from '../../test/cpf.js';
 import { routes } from '../../routes.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';
 import Cadastro, { path } from './Cadastro.page.jsx';
@@ -34,6 +33,8 @@ const field = {
   senha: () => screen.getByLabelText(/^Senha/),
   comprovante: () => screen.getByLabelText(/^Comprovante de residência/),
   voluntario: () => screen.getByRole('checkbox', { name: 'Quero ser voluntário' }),
+  aceitePolitica: () =>
+    screen.getByRole('checkbox', { name: /^Li e aceito a política de privacidade/ }),
 };
 const submitButton = () => screen.getByRole('button', { name: 'Cadastrar' });
 
@@ -48,8 +49,9 @@ async function fillValid(user, comprovante = makeFile()) {
   await user.type(field.email(), 'pessoa@exemplo.com');
   await user.type(field.telefone(), '(48) 99999-0000');
   await user.type(field.cpf(), maskCpf(CPF));
-  await user.type(field.senha(), 'senha-teste-1');
+  await user.type(field.senha(), 'Senha-teste-1');
   await user.upload(field.comprovante(), comprovante);
+  await user.click(field.aceitePolitica());
 }
 
 describe('Cadastro de moradores de exemplo', () => {
@@ -78,6 +80,7 @@ describe('Cadastro de moradores de exemplo', () => {
       'senha',
       'comprovante',
       'voluntario',
+      'aceitePolitica',
     ]);
   });
 
@@ -117,6 +120,7 @@ describe('Cadastro de moradores de exemplo', () => {
       cpf: /Preencha o CPF\./,
       senha: /Crie uma senha\./,
       comprovante: /Anexe o comprovante/,
+      aceitePolitica: /Marque a caixa para aceitar a política de privacidade/,
     };
     for (const [name, message] of Object.entries(messages)) {
       expect(field[name]()).toHaveAttribute('aria-invalid', 'true');
@@ -137,7 +141,8 @@ describe('Cadastro de moradores de exemplo', () => {
     ['cpf', '123', /precisa ter 11 dígitos/],
     ['cpf', maskCpf(withWrongCheckDigit(CPF)), /CPF inválido/],
     ['cpf', '111.111.111-11', /CPF inválido/],
-    ['senha', 'somenteletras', /Erro: A senha precisa ter/],
+    ['senha', 'somenteletras', /Erro: Faltou na senha: uma letra maiúscula e um caractere especial/],
+    ['senha', 'Aa!xxxxxxxxxxxxxx', /Erro: A senha pode ter no máximo 16 caracteres; você digitou 17/],
   ])('rejeita %s inválido: %s', async (name, value, message) => {
     const { user } = renderPage();
     await fillValid(user);
@@ -188,7 +193,7 @@ describe('Cadastro de moradores de exemplo', () => {
       ['email', 'pessoa@exemplo.com'],
       ['telefone', '48999990000'],
       ['cpf', CPF],
-      ['senha', 'senha-teste-1'],
+      ['senha', 'Senha-teste-1'],
     ];
     for (const [name, value] of typed) {
       await user.tab();
@@ -208,6 +213,12 @@ describe('Cadastro de moradores de exemplo', () => {
     expect(field.voluntario()).toHaveFocus();
     await user.keyboard(' ');
     expect(field.voluntario()).toBeChecked();
+    await user.tab();
+    expect(field.aceitePolitica()).toHaveFocus();
+    await user.keyboard(' ');
+    expect(field.aceitePolitica()).toBeChecked();
+    await user.tab();
+    expect(screen.getByRole('link', { name: 'política de privacidade' })).toHaveFocus();
     await user.tab();
     expect(submitButton()).toHaveFocus();
     await user.keyboard('{Enter}');
@@ -289,5 +300,43 @@ describe('Cadastro: nada é lido, enviado nem guardado', () => {
 
     for (const spy of Object.values(spies)) expect(spy).not.toHaveBeenCalled();
     expect(window.location.href).toBe(address);
+  });
+
+  describe('máscara do telefone', () => {
+    it('usa teclado numérico e mascara conforme a pessoa digita', async () => {
+      const { user } = renderPage();
+      expect(field.telefone()).toHaveAttribute('inputmode', 'numeric');
+      await user.type(field.telefone(), '48999990000');
+      expect(field.telefone()).toHaveValue('(48) 99999-0000');
+      await user.clear(field.telefone());
+      await user.type(field.telefone(), '4832650123');
+      expect(field.telefone()).toHaveValue('(48) 3265-0123');
+    });
+
+    it('aceita colar com e sem pontuação', async () => {
+      const { user } = renderPage();
+      await user.click(field.telefone());
+      await user.paste('+55 (48) 99999-0000');
+      expect(field.telefone()).toHaveValue('(48) 99999-0000');
+      await user.clear(field.telefone());
+      await user.paste('48999990000');
+      expect(field.telefone()).toHaveValue('(48) 99999-0000');
+    });
+
+    it('mantém o cursor ao apagar no meio do número', async () => {
+      const { user } = renderPage();
+      await user.type(field.telefone(), '48999990000');
+      field.telefone().setSelectionRange(6, 6);
+      await user.keyboard('{Backspace}');
+      expect(field.telefone()).toHaveValue('(48) 9999-0000');
+      expect(field.telefone().selectionStart).toBe(5);
+    });
+
+    it('apaga o dígito ao dar Backspace sobre um símbolo', async () => {
+      const { user } = renderPage();
+      await user.type(field.telefone(), '489');
+      await user.keyboard('{Backspace}{Backspace}');
+      expect(field.telefone()).toHaveValue('(4');
+    });
   });
 });

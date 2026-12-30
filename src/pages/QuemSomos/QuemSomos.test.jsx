@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
 import { quemSomos } from '../../content/quem-somos.js';
 import { routes } from '../../routes.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';
@@ -38,8 +37,8 @@ describe('Página Quem somos', () => {
       ),
     ).toBeInTheDocument();
     expect(screen.getByText(/algumas dessas partes ainda estão em preparação/i)).toBeInTheDocument();
-    for (const paragraph of quemSomos.paragraphs) {
-      expect(screen.getByText(paragraph)).toBeInTheDocument();
+    for (const paragrafo of quemSomos.paragrafos) {
+      expect(screen.getByText(paragrafo)).toBeInTheDocument();
     }
   });
 
@@ -52,7 +51,7 @@ describe('Página Quem somos', () => {
   });
 
   it('não inventa fatos: o texto não traz números, datas, telefones, e-mails nem links', () => {
-    const fullText = [quemSomos.lead, ...quemSomos.paragraphs].join(' ');
+    const fullText = [quemSomos.lead, ...quemSomos.paragrafos].join(' ');
 
     expect(fullText).not.toMatch(/\d/);
     expect(fullText).not.toMatch(/@|https?:\/\//);

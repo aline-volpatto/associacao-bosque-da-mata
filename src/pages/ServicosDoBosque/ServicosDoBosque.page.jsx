@@ -13,7 +13,7 @@ export const path = '/servicos-do-bosque';
 
 export default function ServicosDoBosque({ title, documentTitle }) {
   usePageTitle(documentTitle);
-  // null enquanto carrega; na Entrega 2 o serviço passa a chamar a API.
+  // null enquanto carrega; na Entrega 2 o serviço passa a ler do Firebase.
   const [data, setData] = useState(null);
   const [failed, setFailed] = useState(false);
   const { query, setQuery } = useSearchState();

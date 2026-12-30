@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "firebase": {
+      "command": "node",
+      "args": [
+        "node_modules/firebase-tools/lib/bin/firebase.js",
+        "mcp",
+        "--dir",
+        "<TROQUE-PELO-CAMINHO-ABSOLUTO-DO-REPOSITORIO>",
+        "--only",
+        "auth,firestore,storage"
+      ]
+    }
+  }
+}

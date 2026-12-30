@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { formatPhone, isMobilePhone, isValidBrazilianPhone, normalizePhone, toTelLink, toWhatsAppLink } from './phone.js';
 
 describe('normalizePhone', () => {

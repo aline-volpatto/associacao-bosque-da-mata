@@ -20,7 +20,7 @@ const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
 export default function TelefonesUteis({ title, documentTitle }) {
   usePageTitle(documentTitle);
-  // null enquanto carrega; na Entrega 2 o serviço passa a chamar a API.
+  // null enquanto carrega; na Entrega 2 o serviço passa a ler do Firebase.
   const [telefones, setTelefones] = useState(null);
   const [failed, setFailed] = useState(false);
 

@@ -35,7 +35,7 @@ describe('pagesToRender', () => {
     expect(page.documentTitle).toBe('Calendário · Associação de Moradores · Bosque da Mata');
   });
 
-  it('gera uma página por pet a partir de getPets()', () => {
+  it('gera uma página por pet a partir de getPetsComTitulo()', () => {
     const pets = [{ slug: 'pet-exemplo-1' }, { slug: 'gato-2' }];
     const petPages = pagesToRender(routes, pets).filter(({ path }) => path.startsWith('/espaco-pet/'));
     expect(petPages.map(({ path }) => path)).toEqual([
@@ -257,7 +257,7 @@ describe('prerender', () => {
 
     const total = await prerender({ distDir, ssrDir, loadBundle });
 
-    const pets = await entryServer.getPets();
+    const pets = await entryServer.getPetsComTitulo();
     const categories = await entryServer.getCategoriasDeServicos();
     expect(categories.length).toBeGreaterThan(0);
     const professionals = await entryServer.getProfissionais();

@@ -1,6 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ESPECIES_PET } from '../../lib/validation/schemas.js';
 import { routes } from '../../routes.js';
 import { getPets } from '../../services/index.js';

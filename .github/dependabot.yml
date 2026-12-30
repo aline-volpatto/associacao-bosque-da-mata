@@ -1,0 +1,32 @@
+# Dependabot: atualizações de VERSÃO (npm e github-actions) abrem PR contra a
+# `staging` (target-branch). Semanal, poucos PRs abertos, minor/patch agrupados.
+#
+# Atenção: as atualizações de SEGURANÇA (Dependabot security updates) não usam
+# o target-branch daqui: seguem a branch padrão do repositório (`main`).
+# Por enquanto esses PRs NÃO devem receber merge, porque o Netlify está sem
+# créditos até 29/12/2026 (um merge na `main` dispara deploy de produção).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: staging
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: staging
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "chore(ci)"

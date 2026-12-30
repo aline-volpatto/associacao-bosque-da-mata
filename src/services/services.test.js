@@ -83,19 +83,23 @@ describe('submitExemplo', () => {
 });
 
 describe('getToday', () => {
-  afterEach(() => setClock());
+  afterEach(() => {
+    setClock();
+    vi.useRealTimers();
+  });
 
-  it('usa o relógio real por padrão', () => {
-    const antes = Date.now();
-    const hoje = getToday().getTime();
-    expect(hoje).toBeGreaterThanOrEqual(antes);
-    expect(hoje).toBeLessThanOrEqual(Date.now());
+  it('usa o relógio do sistema por padrão', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-13T10:00:00'));
+    expect(getToday()).toEqual(new Date('2026-12-13T10:00:00'));
   });
 
   it('aceita uma data fixa em teste e volta ao relógio real', () => {
     setClock(() => new Date('2027-03-01T12:00:00'));
     expect(getToday().getFullYear()).toBe(2027);
     setClock();
-    expect(Math.abs(getToday().getTime() - Date.now())).toBeLessThan(1000);
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-13T10:00:00'));
+    expect(getToday()).toEqual(new Date('2026-12-13T10:00:00'));
   });
 });

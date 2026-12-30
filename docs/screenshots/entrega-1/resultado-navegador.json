@@ -1,0 +1,2730 @@
+{
+  "headers": {
+    "X-Robots-Tag": "noindex, nofollow",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+    "X-Frame-Options": "DENY",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin"
+  },
+  "pages": [
+    {
+      "slug": "inicio",
+      "path": "/",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/inicio/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Associação Moradores Bosque da Mata"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/inicio/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Associação Moradores Bosque da Mata"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/inicio/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Associação Moradores Bosque da Mata"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/inicio/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Associação Moradores Bosque da Mata"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "area-do-morador",
+      "path": "/area-do-morador",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/area-do-morador/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Área do morador · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Área do morador"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/area-do-morador/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Área do morador · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Área do morador"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/area-do-morador/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Área do morador · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Área do morador"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/area-do-morador/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Área do morador · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Área do morador"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "cadastro",
+      "path": "/cadastro",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/cadastro/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Cadastro · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Cadastro"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/cadastro/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Cadastro · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Cadastro"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/cadastro/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Cadastro · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Cadastro"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/cadastro/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Cadastro · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Cadastro"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "quem-somos",
+      "path": "/quem-somos",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/quem-somos/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Quem somos · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Quem somos"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/quem-somos/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Quem somos · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Quem somos"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/quem-somos/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Quem somos · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Quem somos"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/quem-somos/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Quem somos · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Quem somos"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "calendario",
+      "path": "/calendario",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/calendario/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Calendário · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Calendário"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 22,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/calendario/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Calendário · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Calendário"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 22,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/calendario/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Calendário · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Calendário"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 22,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/calendario/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Calendário · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Calendário"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 22,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "reunioes-e-atas",
+      "path": "/reunioes-e-atas",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/reunioes-e-atas/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Reuniões e atas · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Reuniões e atas"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 22,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/reunioes-e-atas/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Reuniões e atas · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Reuniões e atas"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 22,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/reunioes-e-atas/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Reuniões e atas · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Reuniões e atas"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 22,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/reunioes-e-atas/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Reuniões e atas · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Reuniões e atas"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 22,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "codigo-de-conduta",
+      "path": "/codigo-de-conduta",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/codigo-de-conduta/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Código de conduta · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Código de conduta"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/codigo-de-conduta/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Código de conduta · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Código de conduta"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/codigo-de-conduta/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Código de conduta · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Código de conduta"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/codigo-de-conduta/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Código de conduta · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Código de conduta"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "grupos-de-whatsapp",
+      "path": "/grupos-de-whatsapp",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/grupos-de-whatsapp/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Grupos de WhatsApp · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Grupos de WhatsApp"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/grupos-de-whatsapp/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Grupos de WhatsApp · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Grupos de WhatsApp"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/grupos-de-whatsapp/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Grupos de WhatsApp · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Grupos de WhatsApp"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/grupos-de-whatsapp/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Grupos de WhatsApp · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Grupos de WhatsApp"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "ocorrencias",
+      "path": "/ocorrencias",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/ocorrencias/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Ocorrências · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Ocorrências"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/ocorrencias/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Ocorrências · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Ocorrências"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/ocorrencias/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Ocorrências · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Ocorrências"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/ocorrencias/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Ocorrências · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Ocorrências"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "telefones-uteis",
+      "path": "/telefones-uteis",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/telefones-uteis/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Telefones úteis · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Telefones úteis"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 21,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/telefones-uteis/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Telefones úteis · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Telefones úteis"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 21,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/telefones-uteis/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Telefones úteis · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Telefones úteis"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 21,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/telefones-uteis/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Telefones úteis · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Telefones úteis"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 21,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "eventos",
+      "path": "/eventos",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/eventos/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Eventos · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Eventos"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 22,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/eventos/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Eventos · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Eventos"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 22,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/eventos/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Eventos · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Eventos"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 22,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/eventos/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Eventos · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Eventos"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 22,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "fotos",
+      "path": "/fotos",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/fotos/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Fotos · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Fotos"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 24,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/fotos/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Fotos · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Fotos"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 24,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/fotos/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Fotos · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Fotos"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 24,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/fotos/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Fotos · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Fotos"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 24,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "parceiros",
+      "path": "/parceiros",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/parceiros/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Parceiros · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Parceiros"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/parceiros/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Parceiros · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Parceiros"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/parceiros/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Parceiros · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Parceiros"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/parceiros/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Parceiros · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Parceiros"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "espaco-pet",
+      "path": "/espaco-pet",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/espaco-pet/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Espaço Pet · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Espaço Pet"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 21,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/espaco-pet/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Espaço Pet · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Espaço Pet"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 21,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/espaco-pet/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Espaço Pet · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Espaço Pet"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 21,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/espaco-pet/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Espaço Pet · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Espaço Pet"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 21,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "espaco-pet-registrar",
+      "path": "/espaco-pet/registrar",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/espaco-pet-registrar/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Registrar pet · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Registrar pet"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/espaco-pet-registrar/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Registrar pet · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Registrar pet"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/espaco-pet-registrar/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Registrar pet · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Registrar pet"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/espaco-pet-registrar/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Registrar pet · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Registrar pet"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "pet",
+      "path": "/espaco-pet/gato-perdido-exemplo",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/pet/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Gato perdido · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Gato perdido"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 24,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/pet/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Gato perdido · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Gato perdido"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 24,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/pet/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Gato perdido · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Gato perdido"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 24,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/pet/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Gato perdido · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Gato perdido"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 24,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "faca-parte",
+      "path": "/faca-parte",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/faca-parte/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Faça parte · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Faça parte"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 25,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/faca-parte/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Faça parte · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Faça parte"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 25,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/faca-parte/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Faça parte · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Faça parte"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 25,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/faca-parte/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Faça parte · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Faça parte"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 25,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "servicos-do-bosque",
+      "path": "/servicos-do-bosque",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/servicos-do-bosque/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Serviços do Bosque · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Serviços do Bosque"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/servicos-do-bosque/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Serviços do Bosque · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Serviços do Bosque"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/servicos-do-bosque/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Serviços do Bosque · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Serviços do Bosque"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/servicos-do-bosque/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Serviços do Bosque · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Serviços do Bosque"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 26,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "slug": "pagina-nao-encontrada",
+      "path": "/endereco-que-nao-existe",
+      "cases": [
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "claro",
+          "file": "paginas/pagina-nao-encontrada/celular-claro.jpg",
+          "theme": "claro",
+          "title": "Página não encontrada · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Página não encontrada"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "celular",
+          "w": 360,
+          "themeName": "escuro",
+          "file": "paginas/pagina-nao-encontrada/celular-escuro.jpg",
+          "theme": "escuro",
+          "title": "Página não encontrada · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Página não encontrada"
+          ],
+          "overflow": false,
+          "scrollW": 360,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "claro",
+          "file": "paginas/pagina-nao-encontrada/computador-claro.jpg",
+          "theme": "claro",
+          "title": "Página não encontrada · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Página não encontrada"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        },
+        {
+          "device": "computador",
+          "w": 1440,
+          "themeName": "escuro",
+          "file": "paginas/pagina-nao-encontrada/computador-escuro.jpg",
+          "theme": "escuro",
+          "title": "Página não encontrada · Associação de Moradores · Bosque da Mata",
+          "h1": [
+            "Página não encontrada"
+          ],
+          "overflow": false,
+          "scrollW": 1440,
+          "noindex": true,
+          "lang": "pt-BR",
+          "axe": {
+            "violations": [
+              {
+                "id": "label-content-name-mismatch",
+                "impact": "serious",
+                "count": 1,
+                "targets": [
+                  ".header__brand"
+                ],
+                "msg": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "incomplete": [],
+            "passes": 20,
+            "contrastMeasured": true
+          },
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "overflow": {
+    "320": [],
+    "360": [],
+    "768": [],
+    "1440": [],
+    "1920": []
+  },
+  "interactions": {
+    "ocorrencias-erros-celular": {
+      "errs": [
+        "Corrija os campos abaixo para continuar",
+        "Preencha o relato.",
+        "Selecione o assunto da ocorrência.",
+        "Selecione a prioridade: baixa, média, alta ou urgente.",
+        "Preencha o endereço da ocorrência."
+      ],
+      "focus": "DIV Corrija os campos abaixo para continuarPreencha o relato.Sel",
+      "file": "interacoes/ocorrencias-erros-celular.jpg"
+    },
+    "ocorrencias-erros-computador": {
+      "errs": [
+        "Corrija os campos abaixo para continuar",
+        "Preencha o relato.",
+        "Selecione o assunto da ocorrência.",
+        "Selecione a prioridade: baixa, média, alta ou urgente.",
+        "Preencha o endereço da ocorrência."
+      ],
+      "focus": "DIV Corrija os campos abaixo para continuarPreencha o relato.Sel",
+      "file": "interacoes/ocorrencias-erros-computador.jpg"
+    },
+    "tema": {
+      "prefereEscuro_antes": "escuro",
+      "temaNoDOMContentLoaded": "escuro",
+      "botaoAntes": "Tema claro",
+      "depoisDoClique": "claro",
+      "salvo": "claro",
+      "outraPagina": "claro",
+      "temaNoDCLoutraPagina": "claro",
+      "botaoDepois": "Tema escuro"
+    },
+    "tabInicio": [
+      {
+        "x": 8,
+        "y": 8,
+        "tag": "a",
+        "nome": "Pular para o conteúdo",
+        "indicadorDeFoco": true,
+        "dentroDoMenu": false
+      },
+      {
+        "x": 29,
+        "y": 12,
+        "tag": "button",
+        "nome": "Menu",
+        "indicadorDeFoco": true,
+        "dentroDoMenu": false
+      },
+      {
+        "x": 1125,
+        "y": 12,
+        "tag": "a",
+        "nome": "Área do morador",
+        "indicadorDeFoco": true,
+        "dentroDoMenu": false
+      },
+      {
+        "x": 1276,
+        "y": 12,
+        "tag": "button",
+        "nome": "Tema escuro",
+        "indicadorDeFoco": true,
+        "dentroDoMenu": false
+      },
+      {
+        "x": 485,
+        "y": 64,
+        "tag": "a",
+        "nome": "Parque Residencial Bosque da Mata, Associação de M",
+        "indicadorDeFoco": true,
+        "dentroDoMenu": false
+      },
+      {
+        "x": 1092,
+        "y": 840,
+        "tag": "a",
+        "nome": "GitHub de Aline Volpatto (abre em nova aba)",
+        "indicadorDeFoco": true,
+        "dentroDoMenu": false
+      },
+      {
+        "x": 1140,
+        "y": 840,
+        "tag": "a",
+        "nome": "Portfólio de Aline Volpatto (abre em nova aba)",
+        "indicadorDeFoco": true,
+        "dentroDoMenu": false
+      },
+      {
+        "x": 8,
+        "y": 8,
+        "tag": "a",
+        "nome": "Pular para o conteúdo",
+        "indicadorDeFoco": true,
+        "dentroDoMenu": false
+      },
+      {
+        "x": 29,
+        "y": 12,
+        "tag": "button",
+        "nome": "Menu",
+        "indicadorDeFoco": true,
+        "dentroDoMenu": false
+      }
+    ],
+    "menuTeclado": {
+      "achouBotaoComTab": true,
+      "ariaExpandedAposEnter": "true",
+      "focoAoAbrir": {
+        "x": 259,
+        "y": 12,
+        "tag": "button",
+        "nome": "Fechar menu",
+        "indicadorDeFoco": true,
+        "dentroDoMenu": true
+      },
+      "focoSempreDentroDuranteTab": false,
+      "amostraTab": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        null,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ariaExpandedAposEsc": "false",
+      "focoAoFechar": {
+        "x": 29,
+        "y": 12,
+        "tag": "button",
+        "nome": "Menu",
+        "indicadorDeFoco": true,
+        "dentroDoMenu": false
+      }
+    },
+    "arvoreAcessibilidadeInicio": [
+      "link: Pular para o conteúdo",
+      "banner: ",
+      "main: ",
+      "contentinfo: ",
+      "link: Área do morador",
+      "button: Tema escuro",
+      "link: Parque Residencial Bosque da Mata, Associação de Moradores: ",
+      "heading: Associação Moradores Bosque da Mata",
+      "button: Menu",
+      "link: GitHub de Aline Volpatto (abre em nova aba)",
+      "link: Portfólio de Aline Volpatto (abre em nova aba)"
+    ]
+  }
+}

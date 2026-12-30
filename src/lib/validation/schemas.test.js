@@ -10,7 +10,7 @@ import {
   presencaSchema,
 } from './schemas.js';
 import { MB } from './files.js';
-import { maskCpf, syntheticCpf, withWrongCheckDigit } from './test-cpf.js';
+import { maskCpf, syntheticCpf, withWrongCheckDigit } from '../../test/cpf.js';
 
 // CPF sintético (dígitos verificadores calculados no teste), não pertence a ninguém.
 const CPF = syntheticCpf('123456789');
@@ -56,9 +56,10 @@ describe('cadastroSchema (D12)', () => {
     email: 'maria@exemplo.com',
     telefone: '(48) 99999-0000',
     cpf: maskCpf(CPF),
-    senha: 'bosque2026',
+    senha: 'Bosque@2026',
     comprovante: [pdf],
     voluntario: true,
+    aceitePolitica: true,
   };
 
   it('aceita um cadastro completo e normaliza telefone e CPF para dígitos', () => {
@@ -93,8 +94,8 @@ describe('cadastroSchema (D12)', () => {
   });
 
   it('explica a regra da senha quando ela é fraca', () => {
-    for (const senha of ['curta1', 'somenteletras', '1234567890']) {
-      expect(errorsOf(cadastroSchema, { ...valido, senha }).senha).toMatch(/pelo menos uma letra e um número/);
+    for (const senha of ['Cur!a1', 'somenteletras', '1234567890', `Aa!${'x'.repeat(14)}`]) {
+      expect(errorsOf(cadastroSchema, { ...valido, senha }).senha).toMatch(/pelo menos 8|Faltou na senha|no máximo 16/);
     }
   });
 

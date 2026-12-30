@@ -1,11 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { act } from 'react';
-import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { hydratePrerendered } from '../../test/hydrate.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 
 const themeInitCode = readFileSync(resolve('public/theme-init.js'), 'utf8');
@@ -156,25 +155,17 @@ describe('ThemeToggle', () => {
     const html = renderToString(<ThemeToggle />);
     expect(html).toContain('Tema escuro');
 
-    const container = document.createElement('div');
-    container.innerHTML = html;
-    document.body.append(container);
-    const recoverableErrors = [];
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-
-    let root;
-    await act(async () => {
-      root = hydrateRoot(container, <ThemeToggle />, {
-        onRecoverableError: (error) => recoverableErrors.push(error),
-      });
-    });
+    const { container, recoverableErrors, consoleError, cleanup } = await hydratePrerendered(
+      html,
+      <ThemeToggle />,
+      { silenceConsole: true },
+    );
 
     expect(recoverableErrors).toEqual([]);
     expect(consoleError).not.toHaveBeenCalled();
     expect(within(container).getByRole('button')).toHaveAccessibleName('Tema claro');
 
-    act(() => root.unmount());
-    container.remove();
+    cleanup();
   });
 
   it('localStorage indisponível não quebra: alterna só nesta visita', async () => {

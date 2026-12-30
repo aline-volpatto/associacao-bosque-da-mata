@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
@@ -21,6 +21,12 @@ function openAt(path) {
 
 const backLink = () => screen.getByRole('link', { name: 'Voltar' });
 const findHeading = (name) => screen.findByRole('heading', { level: 1, name });
+
+// O foco vai para o título num efeito, depois de a página aparecer: achar o título não basta.
+async function expectFocusedHeading(name) {
+  const heading = await findHeading(name);
+  await waitFor(() => expect(heading).toHaveFocus());
+}
 
 async function goThroughMenu(user, label) {
   await user.click(screen.getByRole('button', { name: 'Menu' }));
@@ -60,7 +66,7 @@ describe('Seta Voltar', () => {
 
     await user.click(backLink());
 
-    expect(await findHeading('Quem somos')).toHaveFocus();
+    await expectFocusedHeading('Quem somos');
     expect(window.location.pathname).toBe('/quem-somos');
   });
 
@@ -71,7 +77,7 @@ describe('Seta Voltar', () => {
 
     await user.click(backLink());
 
-    expect(await findHeading(HOME)).toHaveFocus();
+    await expectFocusedHeading(HOME);
     expect(window.location.pathname).toBe('/');
     expect(go).not.toHaveBeenCalled();
   });

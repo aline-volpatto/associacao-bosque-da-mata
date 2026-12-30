@@ -30,6 +30,19 @@
   color: var(--color-primary);
 }
 
+/* Selo com texto: não depende só da cor (AB-062). */
+.evento__selo {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.125rem 0.75rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
 .evento__subtitulo {
   margin: 1rem 0 0.25rem;
   font-size: 1.1em;

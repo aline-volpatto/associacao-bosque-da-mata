@@ -4,9 +4,9 @@ Consolidado em 14/12/2026, sobre a `staging` em `680f05b` (a `main` está em `bd
 
 ## Resumo
 
-- **Entrega atual:** 1. O escopo da Entrega 2 foi aprovado e incorporado ao `CLAUDE.md` (AB-056), mas **não está autorizado para execução**; o diagnóstico dela ainda não foi feito.
-- **Issues:** 60 (AB-001 a AB-060). 54 fechadas. Abertas: AB-049 (#94, senha forte) e AB-050 (#95, máscaras de CPF e telefone), não iniciadas; AB-057 a AB-059 (#111 a #113), já mergeadas na `staging`, que o GitHub só fecha na promoção para a `main`; AB-060 (#117), esta atualização.
-- **PRs:** 57 com merge, feitos pela responsável. Os de AB-057 a AB-059 (#114 a #116) estão na `staging`; o resto está na `main`.
+- **Entrega atual:** 2, **autorizada em 15/12/2026** (Ondas 1 a 4). A Entrega 1 está encerrada (ver "Fechamento da Entrega 1"). Nenhuma issue de implementação da Entrega 2 nasce antes da aprovação do diagnóstico (AB-066).
+- **Issues:** 66 (AB-001 a AB-066). Abertas até a promoção ou o merge: Mergeadas só na `staging` (a issue só fecha na promoção): AB-049 (#94), AB-050 (#95), AB-062 (#123) e AB-063 (#124); AB-064 (#129) aguarda o merge do PR #130.
+- **PRs:** 65 com merge até a AB-063 (#125 a #128 entraram em 15/12/2026, só na `staging`). Abertos: #130 (AB-064), e os PRs desta AB-065 e da AB-066. Feitos pela responsável.
 - **CI:** verde nos PRs #114 a #116 e na `main`.
 - **Publicação:** o site público **já está no ar** no Netlify (projeto `associacao-moradores-bosque`) e é atualizado a cada merge na `main`.
 
@@ -26,7 +26,23 @@ Falta: AB-049, AB-050, as pendências abaixo e o fechamento formal da Entrega 1.
 
 **Natal do Bosque:** aconteceu em 13/12/2026. A página Eventos ainda o mostra sem aviso de que já passou.
 
+## Fechamento da Entrega 1 (15/12/2026)
+
+**Entregue:** as 17 páginas públicas (Início, Quem somos, Calendário 2026-2027, Código de conduta, Grupos de WhatsApp, Ocorrências, Telefones úteis, Eventos, Fotos, Parceiros, Espaço Pet, Reuniões e atas, Faça parte, Serviços do Bosque, Login e Cadastro de exemplo e página de erro), com formulários de exemplo validados com `zod`, tema claro por padrão (escuro opcional), CI, `noindex` e o site no Netlify.
+
+**Validação em navegador real** (Chrome, no site de teste e no público): 19 páginas × celular e computador × claro e escuro (76 combinações) com **0 violações do axe** (contraste medido), sem rolagem horizontal de 320 a 1920 px, cabeçalhos de segurança e `noindex` presentes. Prints em `docs/screenshots/entrega-1/` e `docs/screenshots/onda-0/` (AB-063 e AB-064).
+
+**Pendências reais, ditas sem esconder:**
+- **Promoção para a `main`:** as mudanças desde 14/12 (selo do Natal, senha forte, máscara de telefone) estão só na `staging`. Netlify sem créditos até 29/12/2026: não há promoção antes disso. As issues AB-049, AB-050, AB-062 e AB-063 só fecham na promoção.
+- **Não verificado:** leitor de tela, Safari, Firefox e celulares físicos; o texto da Lei 2.662/2016.
+- **Conteúdo que depende da responsável:** fotos do Natal do Bosque, link real do Código de conduta, contato oficial da associação.
+- **Fora do que foi feito:** o CPF saiu do escopo (a Entrega 2 não coleta CPF), e a máscara foi só de telefone (AB-050).
+- **Ruído de console só no site público:** avisos de CSP vindos de um script que o Netlify injeta na produção; o código do projeto não tem a causa.
+
 ## Autorizações recebidas
+
+**15/12/2026**
+- **Entrega 2 autorizada (Ondas 1 a 4).** O endereço do site **não muda** (a migração para o Firebase Hosting está em reavaliação). Os números de administradores dos grupos de WhatsApp ficam para a entrega da plataforma. Até 29/12/2026 o Netlify está sem créditos: tudo só na `staging`, sem promoção.
 
 **14/12/2026**
 - Escopo da Entrega 2 (`docs/ENTREGA-2.md`, incorporado ao `CLAUDE.md` na AB-056): Firebase, sem backend próprio. Execução **não autorizada** ainda.
@@ -189,7 +205,7 @@ O visual (claro/escuro, 360 px, leitor de tela) **não foi conferido em navegado
 
 ## Issues, branches e PRs
 
-Todos os PRs abaixo têm merge, exceto o da AB-060. AB-049 e AB-050 ainda não têm branch nem PR. "Commits" não conta o commit de merge. Nenhum passou de cinco.
+Todos os PRs abaixo têm merge, exceto os das AB-064 e AB-065. "Commits" não conta o commit de merge. Nenhum passou de cinco.
 
 | Issue | Onda | Branch (`feature/...`) | PR | Commits |
 |---|---|---|---|---|
@@ -252,6 +268,10 @@ Todos os PRs abaixo têm merge, exceto o da AB-060. AB-049 e AB-050 ainda não t
 | AB-057 (#111) | fluxo | `AB-057-fluxo-staging` | #116 (base `staging`) | 1 |
 | AB-058 (#112) | extra | `AB-058-nome-acessivel-logo` | #114 (base `staging`) | 1 |
 | AB-059 (#113) | extra | `AB-059-tema-claro-padrao` | #115 (base `staging`) | 1 |
-| AB-060 (#117) | doc | `AB-060-status-14-12` | este PR (base `staging`) | 1 |
+| AB-060 (#117) | doc | `AB-060-status-14-12` | #118 (base `staging`) | 1 |
+| AB-061 a AB-063 (#119, #123, #124) | extra e Onda 0 | ver `docs/status/` | #120, #126 e #125 (base `staging`) | 1 a 2 |
+| AB-049 e AB-050 (#94, #95) | Entrega 1 | `AB-049-senha-forte`, `AB-050-mascara-telefone` | #127 e #128 (base `staging`) | 2 |
+| AB-064 (#129) | validação | `AB-064-validacao-onda-0` | #130 (base `staging`) | 1 |
+| AB-065 (#131) | doc | `AB-065-fechar-entrega-1` | este PR (base `staging`) | 1 |
 
 "extra" são as issues criadas depois do backlog inicial; "doc" e "fluxo" não mudam o site.

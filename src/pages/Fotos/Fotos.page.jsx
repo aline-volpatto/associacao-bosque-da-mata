@@ -11,16 +11,16 @@ export default function Fotos({ title, documentTitle }) {
   usePageTitle(documentTitle);
   // null enquanto carrega, também na pré-renderização (o serviço é assíncrono).
   const [eventos, setEventos] = useState(null);
-  const [falhou, setFalhou] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    let ativo = true;
+    let active = true;
     getEventos().then(
-      (lista) => ativo && setEventos(lista),
-      () => ativo && setFalhou(true),
+      (lista) => active && setEventos(lista),
+      () => active && setFailed(true),
     );
     return () => {
-      ativo = false;
+      active = false;
     };
   }, []);
 
@@ -29,8 +29,8 @@ export default function Fotos({ title, documentTitle }) {
       <h1 tabIndex={-1}>{title}</h1>
       <p id="fotos-aviso">As fotos estarão disponíveis após o evento.</p>
 
-      {falhou && <p role="alert">Não foi possível carregar os eventos. Tente novamente mais tarde.</p>}
-      {!falhou && eventos === null && <p role="status">Carregando eventos…</p>}
+      {failed && <p role="alert">Não foi possível carregar os eventos. Tente novamente mais tarde.</p>}
+      {!failed && eventos === null && <p role="status">Carregando eventos…</p>}
 
       {eventos !== null && (
         <ul className="fotos__lista">

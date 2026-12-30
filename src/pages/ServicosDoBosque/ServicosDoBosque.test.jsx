@@ -1,12 +1,12 @@
 import { StrictMode } from 'react';
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { Link, MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import { routes } from '../../routes.js';
 import { getProfissionais } from '../../services/index.js';
 import { expectNoA11yViolations } from '../../test/a11y.js';
+import { hydratePrerendered } from '../../test/hydrate.jsx';
 import ServicosDoBosque, { path } from './ServicosDoBosque.page.jsx';
 
 // Dados fictícios: os testes não dependem dos cadastros reais.
@@ -169,26 +169,17 @@ describe('Página Serviços do Bosque', () => {
     // O primeiro render do navegador (com ?q=) precisa ser igual ao do servidor (sem).
     expect(renderToString(page(address, alone))).toBe(html);
 
-    const container = document.createElement('div');
-    container.innerHTML = html;
-    document.body.append(container);
-    const recoverableErrors = [];
-    const consoleError = vi.spyOn(console, 'error');
-    let root;
-    await act(async () => {
-      root = hydrateRoot(container, page(address, alone), {
-        onRecoverableError: (error) => recoverableErrors.push(error),
-      });
-    });
+    const { container, recoverableErrors, consoleError, cleanup } = await hydratePrerendered(
+      html,
+      page(address, alone),
+    );
 
     expect(recoverableErrors).toEqual([]);
     expect(consoleError).not.toHaveBeenCalled();
     expect(within(container).getByRole('searchbox')).toHaveValue('aulas');
     expect(container).toHaveTextContent('Exemplo Três');
 
-    act(() => root.unmount());
-    container.remove();
-    consoleError.mockRestore();
+    cleanup();
   });
 
   it.each([
