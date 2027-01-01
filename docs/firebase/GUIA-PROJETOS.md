@@ -22,11 +22,11 @@ Cada afirmação sobre o Firebase tem o link da documentação oficial e a **dat
 
 | Para que serve | Nome do projeto (sugerido) | ID do projeto (sugerido) |
 |---|---|---|
-| Testes (staging) | `Bosque da Mata - Staging` | `bosque-da-mata-staging` |
-| Uso real (produção) | `Bosque da Mata` | `bosque-da-mata` |
+| Testes (staging) | `Bosque da Mata - Staging` | `associacao-bmbf-staging` |
+| Uso real (produção) | `Bosque da Mata` | `associacao-bmbf` |
 
 - O Firebase cria um **ID único** a partir do nome. Você pode editar o ID na criação, mas **depois não dá mais para mudar** ([Configurar um projeto web](https://firebase.google.com/docs/web/setup), consultado em 16/12/2026).
-- O ID precisa ser único no mundo todo. Se `bosque-da-mata-staging` já existir, aceite o que o Firebase sugerir e **me conte qual ficou**. As regras exatas do ID (tamanho, caracteres): **a confirmar**.
+- O ID precisa ser único no mundo todo. Se `associacao-bmbf-staging` já existir, aceite o que o Firebase sugerir e **me conte qual ficou**. As regras exatas do ID (tamanho, caracteres): **a confirmar**.
 
 ## Quem precisa de acesso
 
@@ -178,7 +178,9 @@ O login do Firebase Authentication só funciona nos sites que estão numa **list
 
 ## Checklist final (marque aqui)
 
-**Staging** (`bosque-da-mata-staging` ou o ID que ficou)
+> **Situação em 30/12/2026.** Os projetos `associacao-bmbf-staging` e `associacao-bmbf` foram criados **no plano Spark**. Já estão feitos nos dois: Authentication com e-mail/senha, Firestore em `southamerica-east1` (modo de produção), domínios autorizados e app Web registrado, sem Hosting. **Ainda não foram feitos:** plano Blaze, Cloud Storage e os orçamentos (R$ 10 e R$ 50, que dependem do Blaze). Veja `docs/firebase/PLANO-SPARK.md`.
+
+**Staging** (`associacao-bmbf-staging` ou o ID que ficou)
 - [ ] Projeto criado, ID anotado
 - [ ] Plano Blaze ligado
 - [ ] Authentication: método E-mail/senha ligado (e nenhum outro)
@@ -187,7 +189,7 @@ O login do Firebase Authentication só funciona nos sites que estão numa **list
 - [ ] Orçamento de R$ 10 criado, restrito ao projeto, e-mail ligado
 - [ ] Domínio `staging--associacao-moradores-bosque.netlify.app` na lista de domínios autorizados do Authentication (Parte 7)
 
-**Produção** (`bosque-da-mata` ou o ID que ficou)
+**Produção** (`associacao-bmbf` ou o ID que ficou)
 - [ ] Projeto criado, ID anotado
 - [ ] Plano Blaze ligado
 - [ ] Authentication: método E-mail/senha ligado (e nenhum outro)

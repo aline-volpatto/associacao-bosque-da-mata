@@ -8,6 +8,7 @@ Decisões da responsável em 11/12/2026, adaptadas às de 15 e 16/12/2026 (hospe
 - **Dois projetos Firebase:** `staging` (alerta de R$ 10) e `produção` (alerta de R$ 50, com avisos em 50%, 90% e 100%). Os alertas são criados pela responsável; o agente fornece o passo a passo.
 - **O site continua no Netlify**, no mesmo endereço (`netlify.toml`, `noindex` e redirecionamentos não mudam). O Firebase é **só o backend**.
 - **Serviços usados:** Firebase Authentication (e-mail e senha), Firestore (dados, região `southamerica-east1`), Cloud Storage for Firebase (fotos e comprovantes, região dos EUA para valer a cota gratuita), App Check com reCAPTCHA (proteção contra cadastros automatizados).
+- **Situação dos projetos (30/12/2026):** criados no plano Spark, sem Cloud Storage. O que depende do Storage está bloqueado até o Blaze: ver `docs/firebase/PLANO-SPARK.md`.
 - **Sem backend próprio nesta entrega:** o site fala direto com o Firebase, e a segurança fica nas regras do Firestore e do Storage. FastAPI e Cloud Functions ficam para uma entrega futura, quando surgir algo que exija servidor (e-mail automático, tarefas agendadas, pagamentos).
 - **Sem Firebase Hosting:** não há migração do site. Sem trocar o endereço, o Hosting serviria em `web.app`.
 - **Ambientes por contexto do Netlify:** as variáveis de configuração do Firebase mudam por contexto. A branch `staging` e as prévias dos PRs (Deploy Preview) usam o projeto de **staging**; a `main` usa o de **produção**. As chaves web do Firebase são públicas por desenho; a segurança está nas regras e no App Check.
