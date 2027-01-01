@@ -6,7 +6,7 @@ Este guia ensina a criar, **nos dois projetos Firebase** (staging e produção),
 
 Como funciona, em uma frase: a cada execução, o GitHub entrega ao Google um "crachá" temporário que diz de qual repositório e de qual branch ele veio; o Google só aceita se bater com a regra que você vai cadastrar aqui, e então empresta, por alguns minutos, as permissões de uma **conta de serviço** pequena. Isso se chama **Workload Identity Federation (WIF)**. Não existe arquivo `.json` de chave em nenhum momento.
 
-> **Escopo desta etapa:** só o guia. O **workflow** (`.github/workflows/...`) **ainda não existe**: ele precisa dos IDs reais que você vai me devolver no fim deste guia. Quem escreve o workflow é o Claude, depois.
+> **Escopo desta etapa:** o guia. O workflow `.github/workflows/regras-staging.yml` já existe e lê as três variáveis do staging (Parte 3). **Enquanto o projeto estiver no Spark (decisão da responsável), ele publica só `firestore:rules` e `firestore:indexes`**: onde este guia fala de regras do Storage, isso só vale depois do Blaze.
 >
 > **Produção:** a `main` está congelada até **29/12/2026** e só recebe PR feito por você. Faça a parte de produção deste guia **depois** de a de staging funcionar, e só use a produção quando chegar a hora.
 

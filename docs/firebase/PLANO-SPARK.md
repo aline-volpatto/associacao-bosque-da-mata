@@ -2,6 +2,8 @@
 
 **Situação em 30/12/2026.** Os dois projetos existem no plano **Spark** (grátis): `associacao-bmbf-staging` e `associacao-bmbf`. Authentication (e-mail/senha) e Firestore (`southamerica-east1`) estão ligados. O **Cloud Storage não está ativo**, e para ativá-lo o projeto precisa ir para o plano **Blaze** (com cartão; o uso dentro da cota gratuita continua sem cobrança, e os alertas de orçamento do `GUIA-PROJETOS.md` protegem de surpresa).
 
+**Decisão da responsável (registrada em 01/01/2027):** ficar no plano Spark até tudo estar operacional em produção; o Blaze só entra quando não houver outra saída. Por isso o workflow `regras-staging.yml` (AB-074) publica só regras e índices do Firestore, nunca o `storage.rules`.
+
 ## Consequência mais importante
 
 A decisão da responsável é: **o comprovante é obrigatório; sem comprovante não há cadastro**. Como o comprovante é um arquivo no Storage, o **cadastro real (AB-082) e a aprovação (AB-091) não podem ser concluídos no Spark**. Sem elas, nenhum morador chega a existir, e o restante da área logada só pode ser testado com dados de teste.
