@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "associacao-bmbf-staging",
+    "staging": "associacao-bmbf-staging",
+    "production": "associacao-bmbf"
+  }
+}

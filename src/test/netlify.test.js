@@ -161,12 +161,48 @@ describe('netlify.toml: variáveis do Firebase por contexto (AB-071)', () => {
     'VITE_FIREBASE_MESSAGING_SENDER_ID',
   ];
 
-  it.each(['production', 'branch-deploy', 'deploy-preview'])('define as variáveis no contexto %s com placeholder', (contexto) => {
+  function valoresDoContexto(contexto) {
     const inicio = configuracao.indexOf(`[context.${contexto}.environment]`);
     expect(inicio).toBeGreaterThan(-1);
     const bloco = configuracao.slice(inicio).split(/^\[/m)[1] ?? '';
+    const valores = {};
     for (const variavel of variaveis) {
-      expect(bloco).toMatch(new RegExp(`^\\s*${variavel}\\s*=\\s*"COLOQUE_AQUI"`, 'm'));
+      const achado = bloco.match(new RegExp(`^\\s*${variavel}\\s*=\\s*"([^"]*)"`, 'm'));
+      expect(achado, `${variavel} ausente em ${contexto}`).not.toBeNull();
+      valores[variavel] = achado[1];
+    }
+    return valores;
+  }
+
+  // Produção fala só com o projeto de produção; staging e prévias, só com o de staging.
+  const projetoEsperado = {
+    production: 'associacao-bmbf',
+    'branch-deploy': 'associacao-bmbf-staging',
+    'deploy-preview': 'associacao-bmbf-staging',
+  };
+
+  it.each(Object.keys(projetoEsperado))('o contexto %s aponta para o projeto certo, sem placeholder', (contexto) => {
+    const v = valoresDoContexto(contexto);
+    const projeto = projetoEsperado[contexto];
+    for (const [nome, valor] of Object.entries(v)) {
+      expect(valor, nome).not.toBe('');
+      expect(valor, nome).not.toContain('COLOQUE_AQUI');
+    }
+    expect(v.VITE_FIREBASE_PROJECT_ID).toBe(projeto);
+    expect(v.VITE_FIREBASE_AUTH_DOMAIN).toBe(`${projeto}.firebaseapp.com`);
+    expect(v.VITE_FIREBASE_STORAGE_BUCKET).toBe(`${projeto}.firebasestorage.app`);
+    expect(v.VITE_FIREBASE_API_KEY).toMatch(/^AIza[\w-]{35}$/);
+    expect(v.VITE_FIREBASE_MESSAGING_SENDER_ID).toMatch(/^\d+$/);
+    // O appId leva o número do remetente: um appId de outro projeto não passa.
+    expect(v.VITE_FIREBASE_APP_ID).toMatch(new RegExp(`^1:${v.VITE_FIREBASE_MESSAGING_SENDER_ID}:web:[0-9a-f]+$`));
+  });
+
+  it('staging e prévias usam o mesmo projeto, e a produção não divide nada com eles', () => {
+    expect(valoresDoContexto('deploy-preview')).toEqual(valoresDoContexto('branch-deploy'));
+    const producao = valoresDoContexto('production');
+    const staging = valoresDoContexto('branch-deploy');
+    for (const variavel of variaveis) {
+      expect(producao[variavel], variavel).not.toBe(staging[variavel]);
     }
   });
 });

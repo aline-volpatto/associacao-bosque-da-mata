@@ -1,0 +1,22 @@
+# Configuração do gitleaks (AB-131). Mantém TODAS as regras padrão.
+#
+# Exceção única: as chaves "web" do Firebase (apiKey) dos dois projetos, que o
+# gitleaks confunde com chave secreta do Google (regra gcp-api-key). Elas são públicas
+# por desenho: vão para o navegador de qualquer visitante, e quem protege os dados são
+# as regras do Firestore/Storage e o App Check, não o sigilo da chave.
+#
+# A exceção é estreita: só vale no netlify.toml E só para estes dois valores exatos
+# (paths + regexes com condição AND). Qualquer outra chave, ou estas em outro arquivo,
+# continua sendo detectada. Os valores abaixo têm uma letra entre colchetes para que
+# este próprio arquivo não case com a regra que ele silencia.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "apiKey web do Firebase (pública) nos contextos do netlify.toml"
+condition = "AND"
+paths = ['''^netlify\.toml$''']
+regexes = [
+  '''AIzaSyBdUW55ImQ1fJcOER7JAv5FshSL[I]lRKpVk''',
+  '''AIzaSyCKeSyVs5aSsJxQeOB2PQ6y_yLn3swNXJ[A]''',
+]
